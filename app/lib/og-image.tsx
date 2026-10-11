@@ -16,11 +16,14 @@ const profileSrc = `data:image/png;base64,${profileImg.toString("base64")}`;
 export function renderPageOgImage({
 	title,
 	kicker,
+	subtitle,
 }: {
 	/** The page title (blog post or project title). */
 	title: string;
 	/** Small label above the title, e.g. "Blog" or "Project". */
 	kicker: string;
+	/** Optional line under the title, e.g. a talk's event. */
+	subtitle?: string;
 }) {
 	// Long titles need a smaller font to stay inside the frame.
 	const titleSize = title.length > 70 ? 44 : title.length > 40 ? 52 : 60;
@@ -46,11 +49,8 @@ export function renderPageOgImage({
 					flex: 1,
 				}}
 			>
-
 				<div
 					style={{
-						position: "relative",
-						zIndex: 1,
 						display: "flex",
 						flexDirection: "column",
 					}}
@@ -88,6 +88,20 @@ export function renderPageOgImage({
 					>
 						{title}
 					</div>
+
+					{subtitle && (
+						<div
+							style={{
+								fontSize: "26px",
+								color: "#8a4f00",
+								fontWeight: 500,
+								letterSpacing: "-0.3px",
+								marginBottom: "8px",
+							}}
+						>
+							{subtitle}
+						</div>
+					)}
 
 					<div
 						style={{

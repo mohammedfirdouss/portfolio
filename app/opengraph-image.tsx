@@ -35,11 +35,8 @@ export default function Image() {
 					flex: 1,
 				}}
 			>
-
 				<div
 					style={{
-						position: "relative",
-						zIndex: 1,
 						display: "flex",
 						flexDirection: "column",
 					}}
