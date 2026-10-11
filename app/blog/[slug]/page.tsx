@@ -118,6 +118,7 @@ export default async function PostPage({ params }: Props) {
 
 function formatDate(date: string) {
 	return new Date(date).toLocaleDateString("en-us", {
+		timeZone: "UTC",
 		year: "numeric",
 		month: "long",
 		day: "numeric",

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { allTalks } from "contentlayer/generated";
+import { formatMonth } from "@/app/components/post-layout";
 
 export const metadata = {
 	title: "Talks",
 	description:
-		"Talks and presentations on AWS, serverless, and cloud.",
+		"Talks on cloud, AWS, serverless, and open source, including LFX Mentorship and contributing to CNCF projects.",
 };
 
 export default function TalksPage() {
@@ -15,56 +16,46 @@ export default function TalksPage() {
 	return (
 		<div>
 			<h1 className="page-title">talks</h1>
-			<div className="text-lg text-[color:var(--fg)] mb-12">
-				<p>
-					I give talks on AWS, serverless and cloud infrastructure. Here are
-					some of my past presentations. If you&apos;d like me to speak at your
-					event, reach out on{" "}
-					<a
-						href="https://www.linkedin.com/in/mohammedfirdousaraoye/"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="prose-link"
-					>
-						LinkedIn
-					</a>
-					.
-				</p>
-			</div>
-			<div className="divide-y divide-[color:var(--rule)]">
-				{talks.map((talk) => (
-					<div key={talk.slug} className="pt-6 first:pt-0">
-						<div className="text-2xl leading-normal text-[color:var(--fg)]">
-							<Link href={`/talks/${talk.slug}`} className="prose-link">
-								{talk.title}
-							</Link>
-						</div>
-						<div className="flex items-center gap-1 flex-wrap text-[color:var(--muted)] text-sm mt-1">
-							<time>
-								{new Date(talk.date).toLocaleDateString("en-us", {
-									year: "numeric",
-									month: "short",
-								})}
-							</time>
-							<span>·</span>
-							<span>{talk.event}</span>
-							{talk.url && (
-								<>
-									<span>·</span>
-									<a
-										href={talk.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="prose-link text-sm"
-									>
-										watch ↗
-									</a>
-								</>
-							)}
-						</div>
-					</div>
-				))}
-			</div>
+			<p className="mb-7">
+				I talk about cloud, AWS and serverless, and lately about open source
+				and how mentorship got me contributing to CNCF projects. If you&apos;d
+				like me to speak at your event, reach out on{" "}
+				<a
+					href="https://www.linkedin.com/in/mohammedfirdousaraoye/"
+					target="_blank"
+					rel="noopener noreferrer"
+					className="prose-link"
+				>
+					LinkedIn
+				</a>
+				.
+			</p>
+			{talks.map((talk) => (
+				<article key={talk.slug}>
+					<h3 className="post-title">
+						<Link href={`/talks/${talk.slug}`} className="prose-link">
+							{talk.title}
+						</Link>
+					</h3>
+					<p className="post-meta">
+						{formatMonth(talk.date)}
+						{talk.event && ` │ ${talk.event}`}
+						{talk.url && (
+							<>
+								{" │ "}
+								<a
+									href={talk.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="prose-link"
+								>
+									watch ↗
+								</a>
+							</>
+						)}
+					</p>
+				</article>
+			))}
 		</div>
 	);
 }

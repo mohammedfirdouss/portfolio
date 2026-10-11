@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getTagIndex } from "@/app/lib/tags";
+import { Fragment } from "react";
+import { getTagIndex, slugifyTag } from "@/app/lib/tags";
+import { postLinks } from "@/app/lib/posts";
 
 type Props = {
 	params: Promise<{ tag: string }>;
@@ -38,43 +40,63 @@ export default async function TagPage({ params }: Props) {
 			<h1 className="page-title">
 				{entry.label}
 			</h1>
-			<ul>
-				{posts.map((post) => {
-					const isExternal = !!post.url;
-					const href = post.url || `/blog/${post.slug}`;
-					return (
-						<li key={post.slug} className="mb-6">
-							<div className="text-lg leading-tight flex flex-col gap-1">
-								{isExternal ? (
+			{posts.map((post) => {
+				const isExternal = !!post.url;
+				const href = post.url || `/blog/${post.slug}`;
+				return (
+					<article key={post.slug}>
+						<h3 className="post-title">
+							{isExternal ? (
+								<a
+									href={href}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="prose-link"
+								>
+									{post.title} ↗
+								</a>
+							) : (
+								<Link href={href} className="prose-link">
+									{post.title}
+								</Link>
+							)}
+						</h3>
+						{post.description && (
+							<p className="mb-[0.4375rem]">{post.description}</p>
+						)}
+						<p className="post-meta">
+							{new Date(post.publishedAt).toLocaleDateString("en-us", {
+								timeZone: "UTC",
+								year: "numeric",
+								month: "long",
+								day: "numeric",
+							})}
+							{post.tags && post.tags.length > 0 && " │ "}
+							{post.tags?.map((t, i) => (
+								<Fragment key={t}>
+									{i > 0 && ", "}
+									<Link href={`/tags/${slugifyTag(t)}`} className="prose-link">
+										{t}
+									</Link>
+								</Fragment>
+							))}
+							{postLinks(post).map((link, i) => (
+								<Fragment key={link.href}>
+									{i === 0 ? " │ " : ", "}
 									<a
-										href={href}
+										href={link.href}
 										target="_blank"
 										rel="noopener noreferrer"
-										className="prose-link text-2xl"
+										className="prose-link"
 									>
-										{post.title}
-										<span className="text-base ml-1 text-[color:var(--muted)]">↗</span>
+										{link.label} ↗
 									</a>
-								) : (
-									<Link href={href} className="prose-link text-2xl">
-										{post.title}
-									</Link>
-								)}
-								<div className="text-[color:var(--muted)] text-base">
-									{post.description}
-								</div>
-								<time className="text-[color:var(--muted)] text-sm">
-									{new Date(post.publishedAt).toLocaleDateString("en-us", {
-										year: "numeric",
-										month: "short",
-										day: "numeric",
-									})}
-								</time>
-							</div>
-						</li>
-					);
-				})}
-			</ul>
+								</Fragment>
+							))}
+						</p>
+					</article>
+				);
+			})}
 		</div>
 	);
 }

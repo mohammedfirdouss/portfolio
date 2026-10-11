@@ -22,6 +22,7 @@ type Entry = {
 
 function formatDate(date: string, style: Entry["dateStyle"]) {
 	return new Date(date).toLocaleDateString("en-us", {
+		timeZone: "UTC",
 		year: "numeric",
 		month: "long",
 		day: style === "day" ? "numeric" : undefined,
@@ -183,11 +184,12 @@ export default function Home() {
 			href: `/talks/${talk.slug}`,
 			date: talk.date,
 			dateStyle: "month",
+			tags: [{ label: talk.event }],
 		}));
 
 	return (
 		<div>
-			<p className="mb-7 text-justify text-pretty">
+			<p className="mb-7 text-left text-pretty">
 				I&apos;m Mohammed Firdous, a software engineer working on cloud
 				infrastructure and AI, with a focus on agents lately. I&apos;m a
 				maintainer of PipeCD, a CNCF project, and currently an LFX Mentor

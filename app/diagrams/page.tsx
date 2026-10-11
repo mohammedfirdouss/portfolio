@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { allDiagrams } from "contentlayer/generated";
 import { withBasePath } from "@/app/lib/asset-path";
+import { formatMonth } from "@/app/components/post-layout";
 
 export const metadata = {
 	title: "Diagrams",
@@ -19,47 +20,41 @@ export default function DiagramsPage() {
 	return (
 		<div>
 			<h1 className="page-title">diagrams</h1>
-			<div className="mb-12">
-				<p>
-					Architecture diagrams for projects I have built. They show how the
-					pieces fit together.
-				</p>
-			</div>
-			<div className="space-y-8">
-				{diagrams.map((diagram) => (
-					<Link
-						key={diagram.slug}
-						href={`/diagrams/${diagram.slug}`}
-						className="block group"
-					>
-						{diagram.screenshot && (
-							<div className="mb-3 overflow-hidden rounded-lg border border-[color:var(--rule)]">
-								<img
-									src={withBasePath(diagram.screenshot)}
-									alt={diagram.title}
-									className="w-full h-40 object-cover object-top group-hover:opacity-90 transition-opacity"
-								/>
-							</div>
-						)}
-						<div className="flex items-baseline gap-3 flex-wrap">
-							<span className="post-title prose-link">
-								{diagram.title}
-							</span>
-							{diagram.date && (
-								<span className="text-sm text-[color:var(--muted)]">
-									{new Date(diagram.date).toLocaleDateString("en-us", {
-										year: "numeric",
-										month: "short",
-									})}
-								</span>
-							)}
-						</div>
-						{diagram.summary && (
-							<p className="text-[color:var(--muted)] mt-1">{diagram.summary}</p>
-						)}
-					</Link>
-				))}
-			</div>
+			<p className="mb-7">
+				Architecture diagrams for projects I have built. They show how the
+				pieces fit together.
+			</p>
+			{diagrams.map((diagram) => (
+				<article key={diagram.slug}>
+					{diagram.screenshot && (
+						<Link
+							href={`/diagrams/${diagram.slug}`}
+							className="block mb-3 overflow-hidden rounded-lg border border-[color:var(--rule)]"
+							tabIndex={-1}
+							aria-hidden="true"
+						>
+							<img
+								src={withBasePath(diagram.screenshot)}
+								alt=""
+								className="w-full h-40 object-cover object-top hover:opacity-90 transition-opacity"
+							/>
+						</Link>
+					)}
+					<h3 className="post-title">
+						<Link href={`/diagrams/${diagram.slug}`} className="prose-link">
+							{diagram.title}
+						</Link>
+					</h3>
+					{diagram.summary && (
+						<p className={diagram.date ? "mb-[0.4375rem]" : "mb-7"}>
+							{diagram.summary}
+						</p>
+					)}
+					{diagram.date && (
+						<p className="post-meta">{formatMonth(diagram.date)}</p>
+					)}
+				</article>
+			))}
 		</div>
 	);
 }

@@ -89,6 +89,7 @@ export function neighbours<
 
 export function formatMonth(date: string) {
 	return new Date(date).toLocaleDateString("en-us", {
+		timeZone: "UTC",
 		year: "numeric",
 		month: "long",
 	});

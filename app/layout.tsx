@@ -59,6 +59,29 @@ const inter = LocalFont({
 	display: "swap",
 });
 
+// Body serif. Latin-subset variable files (wght 300-900) copied from
+// @fontsource-variable/merriweather; italic is used by .post-summary.
+const merriweather = LocalFont({
+	src: [
+		{
+			path: "../public/fonts/Merriweather-VariableFont.woff2",
+			weight: "300 900",
+			style: "normal",
+		},
+		{
+			path: "../public/fonts/Merriweather-Italic-VariableFont.woff2",
+			weight: "300 900",
+			style: "italic",
+		},
+	],
+	variable: "--font-merriweather",
+	display: "swap",
+	adjustFontFallback: "Times New Roman",
+});
+
+// Applies a saved theme choice before first paint so it never flashes.
+// Keep the "theme" key in sync with app/components/theme-toggle.tsx.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({
 	children,
@@ -66,7 +89,14 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en" className={inter.variable}>
+		<html
+			lang="en"
+			className={`${inter.variable} ${merriweather.variable}`}
+			suppressHydrationWarning
+		>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+			</head>
 			<body className="min-h-screen w-full">
 				<div className="site-shell">
 					<Navigation />

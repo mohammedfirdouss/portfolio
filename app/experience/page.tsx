@@ -16,11 +16,13 @@ export default function ExperiencePage() {
 			<div>
 				{experiences.map((exp) => {
 					const start = new Date(exp.startDate).toLocaleDateString("en-us", {
+						timeZone: "UTC",
 						year: "numeric",
 						month: "short",
 					});
 					const end = exp.endDate
 						? new Date(exp.endDate).toLocaleDateString("en-us", {
+								timeZone: "UTC",
 								year: "numeric",
 								month: "short",
 						  })

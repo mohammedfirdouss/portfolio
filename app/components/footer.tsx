@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { footerLinks } from "./navigation-links";
 import { SearchTrigger } from "./search-trigger";
+import { ThemeToggle } from "./theme-toggle";
 
 const socialLinks = [
 	{
@@ -50,6 +51,8 @@ export default function Footer() {
 					</Fragment>
 				))}
 				<SearchTrigger />
+				{sep}
+				<ThemeToggle />
 			</p>
 		</footer>
 	);

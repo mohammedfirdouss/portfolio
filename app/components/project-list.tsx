@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useRef } from "react";
 import { type Project } from "contentlayer/generated";
 import { withBasePath } from "@/app/lib/asset-path";
+import { formatMonth, repositoryUrl } from "@/app/components/post-layout";
 
 export function ProjectList({ projects }: { projects: Project[] }) {
 	const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
@@ -17,46 +18,36 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 	return (
 		<div onMouseMove={(e) => setMousePos({ x: e.clientX, y: e.clientY })}>
 			{projects.map((project) => (
-				<div
+				<article
 					key={project.slug}
-					className="my-8 mt-12 sm:mt-16 sm:mb-12"
 					onMouseEnter={() => setHoveredSlug(project.slug)}
 					onMouseLeave={() => setHoveredSlug(null)}
 				>
-					<div className="text-2xl leading-normal text-[color:var(--fg)]">
+					<h3 className="post-title">
 						<Link href={`/projects/${project.slug}`} className="prose-link">
 							{project.title}
 						</Link>
-					</div>
-					<div className="flex items-center gap-1 flex-wrap text-[color:var(--muted)] text-sm">
-						{project.date && (
-							<time>
-								{new Date(project.date).toLocaleDateString("en-us", {
-									year: "numeric",
-									month: "long",
-								})}
-							</time>
-						)}
+					</h3>
+					{project.description && (
+						<p className="mb-[0.4375rem]">{project.description}</p>
+					)}
+					<p className="post-meta">
+						{project.date && formatMonth(project.date)}
 						{project.repository && (
 							<>
-								<span>·</span>
+								{project.date && " │ "}
 								<a
-									href={
-										project.repository.startsWith("http")
-											? project.repository
-											: `https://github.com/${project.repository}`
-									}
+									href={repositoryUrl(project.repository)}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="prose-link text-sm"
+									className="prose-link"
 								>
-									source
+									source ↗
 								</a>
 							</>
 						)}
-					</div>
-					<div className="text-lg text-[color:var(--muted)] mt-2">{project.description}</div>
-				</div>
+					</p>
+				</article>
 			))}
 
 			<div
