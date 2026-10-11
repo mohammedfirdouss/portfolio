@@ -239,6 +239,10 @@ export default makeSource({
 		Certification,
 	],
 	mdx: {
+		// Always emit production JSX. Dev-mode output calls jsxDEV, which
+		// crashes under React 19 when next-contentlayer renders it, and the
+		// cached result then breaks `next build` too.
+		mdxOptions: (options) => ({ ...options, development: false }),
 		remarkPlugins: [remarkGfm],
 		rehypePlugins: [
 			rehypeSlug,
