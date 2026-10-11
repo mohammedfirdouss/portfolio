@@ -42,6 +42,7 @@ export default function TalksPage() {
 						<div className="flex items-center gap-1 flex-wrap text-[color:var(--muted)] text-sm mt-1">
 							<time>
 								{new Date(talk.date).toLocaleDateString("en-us", {
+									timeZone: "UTC",
 									year: "numeric",
 									month: "short",
 								})}

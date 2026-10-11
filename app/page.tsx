@@ -22,6 +22,7 @@ type Entry = {
 
 function formatDate(date: string, style: Entry["dateStyle"]) {
 	return new Date(date).toLocaleDateString("en-us", {
+		timeZone: "UTC",
 		year: "numeric",
 		month: "long",
 		day: style === "day" ? "numeric" : undefined,

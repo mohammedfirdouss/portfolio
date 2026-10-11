@@ -32,6 +32,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 						{project.date && (
 							<time>
 								{new Date(project.date).toLocaleDateString("en-us", {
+									timeZone: "UTC",
 									year: "numeric",
 									month: "long",
 								})}

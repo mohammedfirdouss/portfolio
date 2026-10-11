@@ -68,6 +68,7 @@ export default async function BlogPage() {
 							</h3>
 							<p className="post-meta">
 								{new Date(post.publishedAt).toLocaleDateString("en-us", {
+									timeZone: "UTC",
 									year: "numeric",
 									month: "long",
 									day: "numeric",

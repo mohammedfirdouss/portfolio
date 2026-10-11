@@ -65,6 +65,7 @@ export default async function TagPage({ params }: Props) {
 								</div>
 								<time className="text-[color:var(--muted)] text-sm">
 									{new Date(post.publishedAt).toLocaleDateString("en-us", {
+										timeZone: "UTC",
 										year: "numeric",
 										month: "short",
 										day: "numeric",

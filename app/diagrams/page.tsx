@@ -48,6 +48,7 @@ export default function DiagramsPage() {
 							{diagram.date && (
 								<span className="text-sm text-[color:var(--muted)]">
 									{new Date(diagram.date).toLocaleDateString("en-us", {
+										timeZone: "UTC",
 										year: "numeric",
 										month: "short",
 									})}

@@ -44,6 +44,7 @@ export default async function TalkDetailPage({ params }: Props) {
 				title={talk.title}
 				meta={[
 					new Date(talk.date).toLocaleDateString("en-us", {
+						timeZone: "UTC",
 						year: "numeric",
 						month: "long",
 						day: "numeric",

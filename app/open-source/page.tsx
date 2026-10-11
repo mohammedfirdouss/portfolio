@@ -66,6 +66,7 @@ function ContributionRow({ contrib }: { contrib: OpenSource }) {
 		contrib.project,
 		contrib.date &&
 			new Date(contrib.date).toLocaleDateString("en-us", {
+				timeZone: "UTC",
 				year: "numeric",
 				month: "long",
 			}),
