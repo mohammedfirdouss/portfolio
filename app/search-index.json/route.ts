@@ -81,6 +81,7 @@ export async function GET() {
 			description: talk.summary ?? "",
 			href: `/talks/${talk.slug}`,
 			type: "talk",
+			tags: [talk.event],
 		});
 	}
 
