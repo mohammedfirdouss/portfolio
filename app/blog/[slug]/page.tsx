@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/app/lib/metadata";
 import { Mdx } from "@/app/components/mdx";
 import { OutcomeProofBlock } from "@/app/components/outcome-proof-block";
 import {
@@ -22,6 +24,19 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
 	return allBlogs.map((blog) => ({
 		slug: blog.slug,
 	}));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const { slug } = await params;
+	const post = allBlogs.find((entry) => entry.slug === slug);
+	if (!post) return {};
+	return pageMetadata({
+		title: post.title,
+		description: post.description,
+		path: `/blog/${slug}`,
+		type: "article",
+		publishedTime: post.publishedAt,
+	});
 }
 
 export default async function PostPage({ params }: Props) {

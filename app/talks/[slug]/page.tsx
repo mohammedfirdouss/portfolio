@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/app/lib/metadata";
 import { Mdx } from "@/app/components/mdx";
 import {
 	PostHeader,
@@ -20,6 +22,17 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
 	return allTalks.map((talk) => ({
 		slug: talk.slug,
 	}));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const { slug } = await params;
+	const talk = allTalks.find((entry) => entry.slug === slug);
+	if (!talk) return {};
+	return pageMetadata({
+		title: talk.title,
+		description: talk.summary,
+		path: `/talks/${slug}`,
+	});
 }
 
 export default async function TalkDetailPage({ params }: Props) {

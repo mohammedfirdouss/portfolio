@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/app/lib/metadata";
 import { Mdx } from "@/app/components/mdx";
 import {
 	PostHeader,
@@ -19,6 +21,17 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
 	return allDiagrams.map((item) => ({
 		slug: item.slug,
 	}));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const { slug } = await params;
+	const item = allDiagrams.find((entry) => entry.slug === slug);
+	if (!item) return {};
+	return pageMetadata({
+		title: item.title,
+		description: item.summary,
+		path: `/diagrams/${slug}`,
+	});
 }
 
 export default async function DiagramDetailPage({ params }: Props) {

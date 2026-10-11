@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/app/lib/metadata";
 import { Mdx } from "@/app/components/mdx";
 import { OutcomeProofBlock } from "@/app/components/outcome-proof-block";
 import {
@@ -23,6 +25,17 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
 		.map((project) => ({
 			slug: project.slug,
 		}));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const { slug } = await params;
+	const project = allProjects.find((entry) => entry.slug === slug);
+	if (!project) return {};
+	return pageMetadata({
+		title: project.title,
+		description: project.description,
+		path: `/projects/${slug}`,
+	});
 }
 
 export default async function PostPage({ params }: Props) {

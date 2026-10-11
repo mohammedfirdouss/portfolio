@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/app/lib/metadata";
 import { Mdx } from "@/app/components/mdx";
 import {
 	PostHeader,
@@ -20,6 +22,17 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
 	return allOpenSources.map((item) => ({
 		slug: item.slug,
 	}));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const { slug } = await params;
+	const item = allOpenSources.find((entry) => entry.slug === slug);
+	if (!item) return {};
+	return pageMetadata({
+		title: item.title,
+		description: item.summary,
+		path: `/open-source/${slug}`,
+	});
 }
 
 export default async function OpenSourceDetailPage({ params }: Props) {
