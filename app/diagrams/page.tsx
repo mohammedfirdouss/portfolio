@@ -46,7 +46,9 @@ export default function DiagramsPage() {
 						</Link>
 					</h3>
 					{diagram.summary && (
-						<p className="mb-[0.4375rem]">{diagram.summary}</p>
+						<p className={diagram.date ? "mb-[0.4375rem]" : "mb-7"}>
+							{diagram.summary}
+						</p>
 					)}
 					{diagram.date && (
 						<p className="post-meta">{formatMonth(diagram.date)}</p>
