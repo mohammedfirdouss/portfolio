@@ -225,6 +225,9 @@ export const Blog = defineDocumentType(() => ({
 
 export default makeSource({
 	contentDirPath: "./content",
+	// The "contentlayer/generated" path alias resolves without a tsconfig
+	// baseUrl under "moduleResolution": "bundler", so the warning is noise.
+	disableImportAliasWarning: true,
 	documentTypes: [
 		Project,
 		OpenSource,
