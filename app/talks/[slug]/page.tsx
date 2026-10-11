@@ -6,7 +6,7 @@ import {
 	neighbours,
 } from "@/app/components/post-layout";
 import { OutcomeProofBlock } from "@/app/components/outcome-proof-block";
-import { getYoutubeEmbedId } from "@/app/lib/youtube";
+import { getYoutubeEmbedId, getYoutubeStartSeconds } from "@/app/lib/youtube";
 import { allTalks } from "contentlayer/generated";
 
 type Props = {
@@ -30,6 +30,7 @@ export default async function TalkDetailPage({ params }: Props) {
 	}
 
 	const embedId = talk.url ? getYoutubeEmbedId(talk.url) : null;
+	const embedStart = talk.url ? getYoutubeStartSeconds(talk.url) : null;
 
 	const { previous, next } = neighbours(
 		allTalks.filter((t) => t.published !== false),
@@ -60,7 +61,7 @@ export default async function TalkDetailPage({ params }: Props) {
 				<div className="mb-7">
 					<div className="relative w-full aspect-video overflow-hidden">
 						<iframe
-							src={`https://www.youtube-nocookie.com/embed/${embedId}`}
+							src={`https://www.youtube-nocookie.com/embed/${embedId}${embedStart ? `?start=${embedStart}` : ""}`}
 							title={talk.title}
 							className="absolute inset-0 w-full h-full"
 							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
