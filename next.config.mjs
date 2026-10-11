@@ -16,6 +16,13 @@ const nextConfig = {
 	compress: true,
 	productionBrowserSourceMaps: false,
 	poweredByHeader: false,
+	webpack(config) {
+		// Contentlayer loads its generated data through a dynamic import that
+		// webpack's cache cannot trace, which prints a harmless warning on
+		// every dev compile. Only surface cache errors.
+		config.infrastructureLogging = { level: "error" };
+		return config;
+	},
 	images: {
 		// Static export has no image optimization server.
 		unoptimized: true,
