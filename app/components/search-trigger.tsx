@@ -74,9 +74,9 @@ export function SearchTrigger() {
 		const previouslyFocused = document.activeElement as HTMLElement | null;
 		const previousOverflow = document.body.style.overflow;
 		document.body.style.overflow = "hidden";
-		const id = requestAnimationFrame(() => inputRef.current?.focus());
+		// The input is mounted by the time this effect runs.
+		inputRef.current?.focus();
 		return () => {
-			cancelAnimationFrame(id);
 			document.body.style.overflow = previousOverflow;
 			if (previouslyFocused && document.contains(previouslyFocused)) {
 				previouslyFocused.focus();
