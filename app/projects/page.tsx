@@ -22,32 +22,32 @@ export default async function ProjectsPage() {
 	return (
 		<div>
 			<h1 className="page-title">projects</h1>
-			<div className="text-lg text-[color:var(--fg)]">
-				<p>
-					These are projects I have built and finished. Some are polished,
-					some are quick experiments. If you want to talk about any of them,{" "}
-					<a href="mailto:mohammedfirdous682@gmail.com" className="prose-link">
-						send me an email
-					</a>
-					.
-				</p>
-			</div>
+			<p className="mb-7">
+				These are projects I have built and finished. Some are polished,
+				some are quick experiments. If you want to talk about any of them,{" "}
+				<a href="mailto:mohammedfirdous682@gmail.com" className="prose-link">
+					send me an email
+				</a>
+				.
+			</p>
+			<hr />
 
 			{featured.length > 0 && (
-				<div className="mt-12">
+				<section>
 					<h2 className="section-title">featured</h2>
 					<ProjectList projects={featured} />
-				</div>
+					<hr />
+				</section>
 			)}
 
 			{archive.length > 0 && (
-				<div className="mt-12">
+				<section>
 					<h2 className="section-title">archive</h2>
-					<p className="text-[color:var(--muted)]">
+					<p className="post-meta">
 						Earlier projects, experiments and hackathon builds.
 					</p>
 					<ProjectList projects={archive} />
-				</div>
+				</section>
 			)}
 		</div>
 	);

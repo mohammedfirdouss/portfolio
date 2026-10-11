@@ -17,8 +17,12 @@
   --code-bg: rgba(31, 41, 51, 0.07);
 }
 
+/*
+ * Dark theme: follows the OS unless the footer toggle set data-theme on
+ * <html> ("light" opts out here, "dark" forces it below).
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #1e1c17;
     --fg: #eae6cd;
     --muted: rgba(234, 230, 205, 0.75);
@@ -28,6 +32,17 @@
     --selection: rgba(232, 163, 61, 0.3);
     --code-bg: rgba(234, 230, 205, 0.08);
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #1e1c17;
+  --fg: #eae6cd;
+  --muted: rgba(234, 230, 205, 0.75);
+  --rule: rgba(234, 230, 205, 0.2);
+  --link: #e8a33d;
+  --accent: #b8791f;
+  --selection: rgba(232, 163, 61, 0.3);
+  --code-bg: rgba(234, 230, 205, 0.08);
 }
 
 @layer base {
@@ -41,7 +56,7 @@
   body {
     background-color: var(--bg);
     color: var(--fg);
-    font-family: "Merriweather", Georgia, serif;
+    font-family: var(--font-merriweather), "Merriweather", Georgia, serif;
     font-kerning: normal;
   }
 
@@ -50,6 +65,15 @@
     height: 1px;
     background: var(--rule);
     margin: 0 0 1.75rem;
+  }
+
+  /* One keyboard focus ring site-wide; :focus-visible skips mouse clicks. */
+  a:focus-visible,
+  button:focus-visible,
+  .link-button:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 
   ::selection {

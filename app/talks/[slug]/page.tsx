@@ -6,6 +6,7 @@ import {
 	neighbours,
 } from "@/app/components/post-layout";
 import { OutcomeProofBlock } from "@/app/components/outcome-proof-block";
+import { YoutubeEmbed } from "@/app/components/youtube-embed";
 import { getYoutubeEmbedId, getYoutubeStartSeconds } from "@/app/lib/youtube";
 import { allTalks } from "contentlayer/generated";
 
@@ -60,15 +61,7 @@ export default async function TalkDetailPage({ params }: Props) {
 			/>
 			{embedId && (
 				<div className="mb-7">
-					<div className="relative w-full aspect-video overflow-hidden">
-						<iframe
-							src={`https://www.youtube-nocookie.com/embed/${embedId}${embedStart ? `?start=${embedStart}` : ""}`}
-							title={talk.title}
-							className="absolute inset-0 w-full h-full"
-							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-							allowFullScreen
-						/>
-					</div>
+					<YoutubeEmbed id={embedId} title={talk.title} start={embedStart} />
 					<p className="post-meta mt-2">
 						<a href={talk.url} target="_blank" rel="noopener noreferrer" className="prose-link">
 							watch on YouTube ↗
