@@ -1,0 +1,16 @@
+---
+title: "Kubernetes Multi-Cluster Plugin for PipeCD, Part 2: Per-Cluster Filtering, SDK Extensions and Production Hardening"
+description: "The second half of the multi-cluster plugin work: per-stage cluster filtering, per-cluster failure reporting, plan preview, Helm and OCI registry auth, config validation, rollback, health checks and drift detection, shown with real output from a two-cluster setup."
+publishedAt: "2026-10-14"
+draft: true
+featured: true
+source: "PipeCD Blog"
+url: "https://pipecd.dev/blog/2026/10/06/kubernetes-multi-cluster-plugin-for-pipecd-part-2-per-cluster-filtering-sdk-extensions-and-production-hardening/"
+tags: ["kubernetes", "pipecd", "lfx", "mentorship"]
+---
+
+This post was published on the official PipeCD blog as the follow-up to [Building the Kubernetes Multi-Cluster Plugin for PipeCD](/blog/pipecd-kubernetes-multi-cluster-plugin-lfx). Part 1 covered the six progressive delivery stages. Part 2 covers what came after: making the stages selective, making failures legible, and finding out what breaks when you run the plugin end to end.
+
+It walks through per-stage cluster filtering with `multiTargets`, per-cluster status reporting in the plugin SDK, plan preview with one diff per cluster, Helm repository and OCI registry authentication at piped startup, config validation, a rollback that removes leftover canary and baseline workloads, health checks for every workload type, drift detection, and Kustomize settings that can differ per cluster. Every feature is shown with a screenshot from a local setup with two kind clusters, including the gaps that only showed up while taking them.
+
+Read the full article on the [PipeCD Blog](https://pipecd.dev/blog/2026/10/06/kubernetes-multi-cluster-plugin-for-pipecd-part-2-per-cluster-filtering-sdk-extensions-and-production-hardening/).
