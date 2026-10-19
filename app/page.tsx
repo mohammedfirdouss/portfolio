@@ -191,8 +191,8 @@ export default function Home() {
 		<div>
 			<p className="mb-7 text-left text-pretty">
 				I&apos;m Mohammed Firdous, a software engineer working on cloud
-				infrastructure and AI, with a focus on AI and agentic systems
-				lately. I&apos;m a
+				infrastructure, with a focus on AI and agentic systems lately.
+				I&apos;m a
 				maintainer of PipeCD, a CNCF project, and currently an LFX Mentor
 				there. I also contribute to open source and have won three
 				hackathons so far.
