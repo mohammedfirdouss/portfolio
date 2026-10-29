@@ -15,5 +15,10 @@ module.exports = {
 			},
 		},
 	},
+	// hover: variants only apply on devices that can hover, so taps on
+	// phones don't leave hover styles stuck.
+	future: {
+		hoverOnlyWhenSupported: true,
+	},
 	plugins: [],
 };

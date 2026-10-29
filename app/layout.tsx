@@ -1,7 +1,7 @@
 import "../global.css";
 import LocalFont from "next/font/local";
 import Script from "next/script";
-import { Metadata } from "next";
+import { Metadata, Viewport } from "next";
 import { Navigation } from "./components/nav";
 import Footer from "./components/footer";
 import { siteUrl } from "./lib/site";
@@ -52,6 +52,15 @@ export const metadata: Metadata = {
 		},
 	},
 };
+// Tints the mobile browser bar to match --bg in global.css. Follows the OS
+// scheme only; the footer theme toggle doesn't change it.
+export const viewport: Viewport = {
+	themeColor: [
+		{ media: "(prefers-color-scheme: light)", color: "#eae6cd" },
+		{ media: "(prefers-color-scheme: dark)", color: "#1e1c17" },
+	],
+};
+
 const inter = LocalFont({
 	src: "../public/fonts/Inter-VariableFont.woff2",
 	weight: "100 900",

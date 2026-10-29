@@ -7,6 +7,7 @@
  * column, a heavy sans name, "│"-separated link rows and hairline rules.
  */
 :root {
+  color-scheme: light;
   --bg: #eae6cd;
   --fg: #1f2933;
   --muted: rgba(31, 41, 51, 0.7);
@@ -23,6 +24,7 @@
  */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #1e1c17;
     --fg: #eae6cd;
     --muted: rgba(234, 230, 205, 0.75);
@@ -35,6 +37,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #1e1c17;
   --fg: #eae6cd;
   --muted: rgba(234, 230, 205, 0.75);
@@ -65,6 +68,12 @@
     height: 1px;
     background: var(--rule);
     margin: 0 0 1.75rem;
+  }
+
+  /* No grey flash on tap; links and buttons have their own feedback. */
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* One keyboard focus ring site-wide; :focus-visible skips mouse clicks. */
@@ -134,9 +143,16 @@
     text-underline-offset: 0.2em;
   }
 
-  .site-nav a:hover,
-  .site-footer a:hover,
-  .link-button:hover,
+  /* Hover rules sit behind (hover: hover) so a tap on a phone doesn't
+     leave the underline stuck off. */
+  @media (hover: hover) {
+    .site-nav a:hover,
+    .site-footer a:hover,
+    .link-button:hover {
+      text-decoration: none;
+    }
+  }
+
   .site-nav a[aria-current="page"] {
     text-decoration: none;
   }
@@ -157,6 +173,7 @@
     font-weight: 900;
     font-size: 2.5rem;
     line-height: 1.1;
+    text-wrap: balance;
     margin: 0 0 1.75rem;
   }
 
@@ -175,6 +192,7 @@
     font-weight: 900;
     font-size: 1.44rem;
     line-height: 1.1;
+    text-wrap: balance;
     margin: 0 0 0.4375rem;
   }
 
@@ -274,8 +292,10 @@
     text-underline-offset: 0.2em;
   }
 
-  .post-body a:hover {
-    text-decoration: none;
+  @media (hover: hover) {
+    .post-body a:hover {
+      text-decoration: none;
+    }
   }
 
   .post-body strong {
@@ -393,8 +413,10 @@
     text-underline-offset: 0.2em;
   }
 
-  .post-nav a:hover {
-    text-decoration: none;
+  @media (hover: hover) {
+    .post-nav a:hover {
+      text-decoration: none;
+    }
   }
 
   /* rehype-pretty-code blocks inside MDX articles. */
@@ -439,8 +461,10 @@
     text-underline-offset: 0.2em;
   }
 
-  .prose-link:hover {
-    text-decoration: none;
+  @media (hover: hover) {
+    .prose-link:hover {
+      text-decoration: none;
+    }
   }
 
   .post-title .prose-link,
@@ -455,10 +479,15 @@
     transition: color 0.15s;
   }
 
-  .post-title a:hover,
-  .post-title a:focus-visible,
-  .group:hover .post-title.prose-link {
+  .post-title a:focus-visible {
     color: var(--link);
+  }
+
+  @media (hover: hover) {
+    .post-title a:hover,
+    .group:hover .post-title.prose-link {
+      color: var(--link);
+    }
   }
 
   .nav-link {
