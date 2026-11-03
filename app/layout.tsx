@@ -88,10 +88,10 @@ const merriweather = LocalFont({
 	adjustFontFallback: "Times New Roman",
 });
 
-// Applies saved theme and dyslexia-mode choices before first paint so they
-// never flash. Keep the keys in sync with app/components/theme-toggle.tsx
-// and app/components/dyslexia-toggle.tsx.
-const themeScript = `try{var d=document.documentElement,t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t;if(localStorage.getItem("dyslexia")==="on")d.dataset.dyslexia="on"}catch(e){}`;
+// Applies saved theme and reading-settings choices before first paint so
+// they never flash. Keep the keys and allowed values in sync with
+// app/components/theme-toggle.tsx and app/components/reading-settings.tsx.
+const themeScript = `try{var d=document.documentElement,t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t;var r=JSON.parse(localStorage.getItem("reading")||"{}"),o={font:["dyslexic","plain"],size:["large","larger"],spacing:["wide"]};for(var k in o)if(o[k].indexOf(r[k])>-1)d.dataset["read"+k[0].toUpperCase()+k.slice(1)]=r[k]}catch(e){}`;
 
 export default function RootLayout({
 	children,
@@ -108,9 +108,14 @@ export default function RootLayout({
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 			</head>
 			<body className="min-h-screen w-full">
-				<div className="site-shell">
+				<a href="#content" className="skip-link">
+					skip to content
+				</a>
+				<div id="top" className="site-shell">
 					<Navigation />
-					<main>{children}</main>
+					<main id="content" tabIndex={-1}>
+						{children}
+					</main>
 					<Footer />
 				</div>
 				{process.env.NEXT_PUBLIC_CF_BEACON_TOKEN && (

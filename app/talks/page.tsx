@@ -32,11 +32,11 @@ export default function TalksPage() {
 			</p>
 			{talks.map((talk) => (
 				<article key={talk.slug}>
-					<h3 className="post-title">
+					<h2 className="post-title">
 						<Link href={`/talks/${talk.slug}`} className="prose-link">
 							{talk.title}
 						</Link>
-					</h3>
+					</h2>
 					<p className="post-meta">
 						{formatMonth(talk.date)}
 						{talk.event && ` │ ${talk.event}`}

@@ -1,4 +1,5 @@
 import type { Blog } from "contentlayer/generated";
+import { slugifyTag } from "./tags";
 
 export type ExternalLink = { label: string; href: string };
 
@@ -15,4 +16,29 @@ export function postLinks(post: Blog): ExternalLink[] {
 		links.push({ label: d.label, href: d.href });
 	}
 	return links;
+}
+
+/**
+ * Up to `limit` other published posts that share a tag with `post`, most
+ * shared tags first, newest first on a tie.
+ */
+export function relatedPosts(post: Blog, all: Blog[], limit = 3): Blog[] {
+	const tags = new Set((post.tags ?? []).map(slugifyTag));
+	if (tags.size === 0) return [];
+	return all
+		.filter((other) => other.slug !== post.slug && !other.draft)
+		.map((other) => ({
+			other,
+			shared: (other.tags ?? []).filter((tag) => tags.has(slugifyTag(tag)))
+				.length,
+		}))
+		.filter(({ shared }) => shared > 0)
+		.sort(
+			(a, b) =>
+				b.shared - a.shared ||
+				new Date(b.other.publishedAt).getTime() -
+					new Date(a.other.publishedAt).getTime(),
+		)
+		.slice(0, limit)
+		.map(({ other }) => other);
 }

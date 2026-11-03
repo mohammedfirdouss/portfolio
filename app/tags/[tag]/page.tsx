@@ -45,7 +45,7 @@ export default async function TagPage({ params }: Props) {
 				const href = post.url || `/blog/${post.slug}`;
 				return (
 					<article key={post.slug}>
-						<h3 className="post-title">
+						<h2 className="post-title">
 							{isExternal ? (
 								<a
 									href={href}
@@ -60,7 +60,7 @@ export default async function TagPage({ params }: Props) {
 									{post.title}
 								</Link>
 							)}
-						</h3>
+						</h2>
 						{post.description && (
 							<p className="mb-[0.4375rem]">{post.description}</p>
 						)}

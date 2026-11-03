@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/app/lib/metadata";
 import { Mdx } from "@/app/components/mdx";
-import { DyslexiaToggle } from "@/app/components/dyslexia-toggle";
+import { ReadingSettings } from "@/app/components/reading-settings";
 import { OutcomeProofBlock } from "@/app/components/outcome-proof-block";
 import {
 	PostHeader,
@@ -64,8 +64,8 @@ export default async function PostPage({ params }: Props) {
 							source
 						</a>
 					),
-					<DyslexiaToggle key="dyslexia" />,
 				]}
+				actions={<ReadingSettings />}
 				summary={project.description}
 			/>
 			{project.banner && (
