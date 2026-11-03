@@ -88,9 +88,10 @@ const merriweather = LocalFont({
 	adjustFontFallback: "Times New Roman",
 });
 
-// Applies a saved theme choice before first paint so it never flashes.
-// Keep the "theme" key in sync with app/components/theme-toggle.tsx.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}`;
+// Applies saved theme and dyslexia-mode choices before first paint so they
+// never flash. Keep the keys in sync with app/components/theme-toggle.tsx
+// and app/components/dyslexia-toggle.tsx.
+const themeScript = `try{var d=document.documentElement,t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.dataset.theme=t;if(localStorage.getItem("dyslexia")==="on")d.dataset.dyslexia="on"}catch(e){}`;
 
 export default function RootLayout({
 	children,
