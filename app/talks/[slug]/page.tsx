@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/app/lib/metadata";
 import { Mdx } from "@/app/components/mdx";
+import { DyslexiaToggle } from "@/app/components/dyslexia-toggle";
 import {
 	PostHeader,
 	PostFooter,
@@ -53,7 +54,7 @@ export default async function TalkDetailPage({ params }: Props) {
 	);
 
 	return (
-		<div>
+		<div className="reading-page">
 			<PostHeader
 				title={talk.title}
 				meta={[
@@ -69,6 +70,7 @@ export default async function TalkDetailPage({ params }: Props) {
 							watch
 						</a>
 					),
+					<DyslexiaToggle key="dyslexia" />,
 				]}
 				summary={talk.summary}
 			/>

@@ -13,6 +13,7 @@ import { Fragment } from "react";
 import { PostHeader, PostFooter } from "@/app/components/post-layout";
 import { slugifyTag } from "@/app/lib/tags";
 import { postLinks } from "@/app/lib/posts";
+import { DyslexiaToggle } from "@/app/components/dyslexia-toggle";
 
 type Props = {
 	params: Promise<{ slug: string }>;
@@ -66,7 +67,7 @@ export default async function PostPage({ params }: Props) {
 			: null;
 
 	return (
-		<div>
+		<div className="reading-page">
 			<PostHeader
 				title={blog.title}
 				meta={[
@@ -101,6 +102,7 @@ export default async function PostPage({ params }: Props) {
 							))}
 						</>
 					),
+					<DyslexiaToggle key="dyslexia" />,
 				]}
 			/>
 			<OutcomeProofBlock
