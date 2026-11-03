@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/app/lib/metadata";
 import { Mdx } from "@/app/components/mdx";
-import { DyslexiaToggle } from "@/app/components/dyslexia-toggle";
+import { ReadingSettings } from "@/app/components/reading-settings";
 import {
 	PostHeader,
 	PostFooter,
@@ -70,8 +70,8 @@ export default async function TalkDetailPage({ params }: Props) {
 							watch
 						</a>
 					),
-					<DyslexiaToggle key="dyslexia" />,
 				]}
+				actions={<ReadingSettings />}
 				summary={talk.summary}
 			/>
 			{embedId && (

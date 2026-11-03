@@ -40,11 +40,11 @@ export default function DiagramsPage() {
 							/>
 						</Link>
 					)}
-					<h3 className="post-title">
+					<h2 className="post-title">
 						<Link href={`/diagrams/${diagram.slug}`} className="prose-link">
 							{diagram.title}
 						</Link>
-					</h3>
+					</h2>
 					{diagram.summary && (
 						<p className={diagram.date ? "mb-[0.4375rem]" : "mb-7"}>
 							{diagram.summary}

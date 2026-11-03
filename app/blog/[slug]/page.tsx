@@ -12,8 +12,9 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { PostHeader, PostFooter } from "@/app/components/post-layout";
 import { slugifyTag } from "@/app/lib/tags";
-import { postLinks } from "@/app/lib/posts";
-import { DyslexiaToggle } from "@/app/components/dyslexia-toggle";
+import { postLinks, relatedPosts } from "@/app/lib/posts";
+import { ReadingProgress } from "@/app/components/reading-progress";
+import { ReadingSettings } from "@/app/components/reading-settings";
 
 type Props = {
 	params: Promise<{ slug: string }>;
@@ -50,6 +51,9 @@ export default async function PostPage({ params }: Props) {
 
 	const wordCount = blog.body.raw.split(/\s+/).filter(Boolean).length;
 	const readingTime = wordCount > 100 ? Math.ceil(wordCount / 200) : null;
+	// Progress bar and back-to-top link only earn their place on long reads.
+	const isLongRead = wordCount > 800;
+	const related = relatedPosts(blog, allBlogs);
 
 	// Only cycle through posts that actually live on this site — cross-posted
 	// entries link out, so they don't belong in an on-site reading sequence.
@@ -68,6 +72,7 @@ export default async function PostPage({ params }: Props) {
 
 	return (
 		<div className="reading-page">
+			{isLongRead && <ReadingProgress />}
 			<PostHeader
 				title={blog.title}
 				meta={[
@@ -102,8 +107,8 @@ export default async function PostPage({ params }: Props) {
 							))}
 						</>
 					),
-					<DyslexiaToggle key="dyslexia" />,
 				]}
+				actions={<ReadingSettings />}
 			/>
 			<OutcomeProofBlock
 				outcomes={blog.outcomes}
@@ -121,6 +126,41 @@ export default async function PostPage({ params }: Props) {
 					</div>
 				</aside>
 			</div>
+			{isLongRead && (
+				<p className="back-to-top">
+					<a href="#top" className="prose-link">
+						↑ back to top
+					</a>
+				</p>
+			)}
+			{related.length > 0 && (
+				<section className="related-posts" aria-labelledby="related-posts">
+					<h2 id="related-posts" className="section-title">
+						related posts
+					</h2>
+					{related.map((post) => (
+						<article key={post.slug}>
+							<h3 className="post-title">
+								{post.url ? (
+									<a
+										href={post.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="prose-link"
+									>
+										{post.title} ↗
+									</a>
+								) : (
+									<Link href={`/blog/${post.slug}`} className="prose-link">
+										{post.title}
+									</Link>
+								)}
+							</h3>
+							<p className="post-meta">{formatDate(post.publishedAt)}</p>
+						</article>
+					))}
+				</section>
+			)}
 			<PostFooter
 				previous={
 					olderPost && { href: `/blog/${olderPost.slug}`, label: olderPost.title }

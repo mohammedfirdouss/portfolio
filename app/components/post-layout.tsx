@@ -13,10 +13,13 @@ export function PostHeader({
 	title,
 	meta,
 	summary,
+	actions,
 }: {
 	title: string;
 	meta: React.ReactNode[];
 	summary?: string;
+	/** Controls shown under the meta line, e.g. reading settings. */
+	actions?: React.ReactNode;
 }) {
 	const items = meta.filter(Boolean);
 	return (
@@ -33,6 +36,7 @@ export function PostHeader({
 					))}
 				</p>
 			)}
+			{actions}
 			{summary && <p className="post-summary">{summary}</p>}
 		</header>
 	);

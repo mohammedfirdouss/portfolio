@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Dyslexia mode font. Only downloaded once a page actually uses it. */
+/* Reading settings "dyslexic" font. Only downloaded once a page uses it. */
 @font-face {
   font-family: "OpenDyslexic";
   src: url("./public/fonts/OpenDyslexic-Regular.woff2") format("woff2");
@@ -96,6 +96,7 @@
   /* One keyboard focus ring site-wide; :focus-visible skips mouse clicks. */
   a:focus-visible,
   button:focus-visible,
+  summary:focus-visible,
   .link-button:focus-visible {
     outline: 2px solid var(--link);
     outline-offset: 2px;
@@ -282,16 +283,16 @@
     scroll-margin-top: 1.75rem;
   }
 
-  .post-body h1 { font-size: 2rem; }
-  .post-body h2 { font-size: 1.73rem; }
-  .post-body h3 { font-size: 1.44rem; }
+  .post-body h1 { font-size: 2em; }
+  .post-body h2 { font-size: 1.73em; }
+  .post-body h3 { font-size: 1.44em; }
   .post-body h4 {
-    font-size: 1rem;
+    font-size: 1em;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
   .post-body h5,
-  .post-body h6 { font-size: 1rem; }
+  .post-body h6 { font-size: 1em; }
 
   .post-body h1 a,
   .post-body h2 a,
@@ -513,42 +514,174 @@
   }
 
   /*
-   * Dyslexia mode (toggle in blog, project and talk headers). Follows the British
-   * Dyslexia Association style guide: a heavier-bottomed sans, extra letter
-   * and word spacing, looser lines, no italics or justified text. Code keeps
-   * its monospace face.
+   * Reading settings (menu under the title on blog, project and talk
+   * pages). Each choice is a data-read-* attribute on <html>, set by
+   * app/components/reading-settings.tsx and the pre-paint script in
+   * app/layout.tsx. The dyslexic font and wide spacing follow the British
+   * Dyslexia Association style guide.
    */
-  :root[data-dyslexia="on"] .reading-page {
-    font-family: "OpenDyslexic", var(--font-inter), Verdana, sans-serif;
-    font-size: 1.05rem;
-    line-height: 1.9;
-    letter-spacing: 0.05em;
-    word-spacing: 0.16em;
-    text-align: left;
-    hyphens: none;
+  .reading-settings {
+    margin-top: 0.4375rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--muted);
   }
 
-  :root[data-dyslexia="on"] .reading-page :is(em, i, .post-summary) {
+  .reading-settings summary {
+    display: inline;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .reading-settings summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .reading-settings summary::after {
+    content: " ▾";
+  }
+
+  .reading-settings[open] summary::after {
+    content: " ▴";
+  }
+
+  .reading-settings__panel {
+    display: grid;
+    gap: 0.4375rem;
+    margin-top: 0.875rem;
+    padding: 0.875rem 1.1rem;
+    border-left: 0.2rem solid var(--rule);
+  }
+
+  .reading-settings__label {
+    display: inline-block;
+    min-width: 5.5em;
+  }
+
+  .reading-settings__panel > .link-button {
+    justify-self: start;
+  }
+
+  /* The current choice reads as plain text, like the nav's current page. */
+  .reading-settings .link-button[aria-pressed="true"] {
+    color: var(--fg);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* OpenDyslexic is built very wide, with big gaps between letters and
+     words; pull it in so lines read as text rather than separate letters. */
+  :root[data-read-font="dyslexic"] .reading-page {
+    font-family: "OpenDyslexic", var(--font-inter), Verdana, sans-serif;
+    letter-spacing: -0.04em;
+    word-spacing: -0.15em;
+  }
+
+  /* OpenDyslexic ships no italic here, and slanted text is harder to read:
+     emphasis becomes bold instead. */
+  :root[data-read-font="dyslexic"] .reading-page :is(em, i, .post-summary) {
     font-style: normal;
   }
 
-  :root[data-dyslexia="on"] .reading-page em {
+  :root[data-read-font="dyslexic"] .reading-page em {
     font-weight: 700;
   }
 
-  :root[data-dyslexia="on"] .reading-page :is(h1, h2, h3, h4, h5, h6, .page-title) {
+  :root[data-read-font="plain"] .reading-page {
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+
+  :root:is([data-read-font="dyslexic"], [data-read-font="plain"])
+    .reading-page
+    :is(h1, h2, h3, h4, h5, h6, .page-title) {
     font-weight: 700;
     line-height: 1.35;
-    letter-spacing: 0.02em;
   }
 
-  :root[data-dyslexia="on"] .reading-page .post-body h4 {
+  :root[data-read-font="dyslexic"] .reading-page :is(h1, h2, h3, .page-title) {
+    letter-spacing: -0.08em;
+    word-spacing: -0.2em;
+  }
+
+  /* The menu itself keeps normal spacing whatever the reader picks. */
+  :root .reading-page .reading-settings {
+    letter-spacing: normal;
+    word-spacing: normal;
+  }
+
+  :root[data-read-size="large"] .reading-page .post-body {
+    font-size: 1.125rem;
+  }
+
+  :root[data-read-size="larger"] .reading-page .post-body {
+    font-size: 1.25rem;
+  }
+
+  :root[data-read-spacing="wide"] .reading-page {
+    line-height: 1.9;
+    letter-spacing: 0.05em;
+    word-spacing: 0.16em;
+  }
+
+  /* Wide spacing on top of the already-wide dyslexic font: add less. */
+  :root[data-read-font="dyslexic"][data-read-spacing="wide"] .reading-page {
+    letter-spacing: 0;
+    word-spacing: 0;
+  }
+
+  :root[data-read-spacing="wide"] .reading-page .post-body h4 {
+    letter-spacing: 0.05em;
     text-transform: none;
   }
 
-  :root[data-dyslexia="on"] .reading-page :is(code, pre) {
+  :root[data-read-spacing="wide"] .reading-page :is(code, pre) {
     letter-spacing: normal;
     word-spacing: normal;
+  }
+
+  /* Long-read extras on blog posts. */
+  .reading-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  .reading-progress__bar {
+    height: 100%;
+    background: var(--link);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .back-to-top {
+    margin: 0 0 1.75rem;
+    font-size: 0.9rem;
+  }
+
+  .related-posts {
+    margin-top: 3.5rem;
+  }
+
+  /* Hidden until keyboard focus, then pinned top-left. */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    z-index: 60;
+    padding: 0.5rem 0.875rem;
+    background: var(--bg);
+    color: var(--link);
+    border: 1px solid var(--rule);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  main:focus {
+    outline: none;
   }
 }
 
