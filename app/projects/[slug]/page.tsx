@@ -59,6 +59,7 @@ export default async function PostPage({ params }: Props) {
 				title={project.title}
 				meta={[
 					project.date && formatMonth(project.date),
+					project.role,
 					project.repository && (
 						<a href={repositoryUrl(project.repository)} target="_blank" rel="noopener noreferrer" className="prose-link">
 							source
@@ -74,6 +75,12 @@ export default async function PostPage({ params }: Props) {
 					alt={project.title}
 					className="w-full mb-7"
 				/>
+			)}
+			{project.problem && (
+				<section className="post-body">
+					<h2 className="proof-heading">The problem</h2>
+					<p>{project.problem}</p>
+				</section>
 			)}
 			<OutcomeProofBlock
 				outcomes={project.outcomes}

@@ -5,3 +5,10 @@ export const siteUrl =
 // page (e.g. "https://buttondown.com/<name>") once you have one; until then
 // the link falls back to the RSS feed.
 export const newsletterUrl: string | null = null;
+
+// Shown in the footer with the current local time. `timeZone` is an IANA
+// zone name; `label` is what readers see.
+export const siteLocation = {
+	label: "Lagos, UTC+1",
+	timeZone: "Africa/Lagos",
+};

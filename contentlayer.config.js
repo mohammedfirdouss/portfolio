@@ -76,6 +76,13 @@ export const Project = defineDocumentType(() => ({
 		repository: { type: "string" },
 		banner: { type: "string" },
 		screenshot: { type: "string" },
+		// One line with a concrete result, shown under the title in the
+		// homepage's "selected work" list.
+		highlight: { type: "string" },
+		// Who built it, shown in the page header, e.g. "Solo, end to end".
+		role: { type: "string" },
+		// Short problem statement shown first on the project page.
+		problem: { type: "string" },
 		outcomes: { type: "list", of: { type: "string" } },
 		roleHighlights: { type: "list", of: { type: "string" } },
 		proofLinks: {
@@ -99,6 +106,7 @@ export const OpenSource = defineDocumentType(() => ({
 		published: { type: "boolean" },
 		project: { type: "string" },
 		featured: { type: "boolean" },
+		highlight: { type: "string" },
 		outcomes: { type: "list", of: { type: "string" } },
 		roleHighlights: { type: "list", of: { type: "string" } },
 		proofLinks: {

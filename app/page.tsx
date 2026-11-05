@@ -5,6 +5,7 @@ import {
 	allBlogs,
 	allTalks,
 	allOpenSources,
+	allExperiences,
 	type Blog,
 } from "contentlayer/generated";
 import { slugifyTag } from "./lib/tags";
@@ -16,6 +17,8 @@ type Entry = {
 	href: string;
 	date?: string;
 	dateStyle: "day" | "month";
+	// One-line result shown under the title (selected work only).
+	summary?: string;
 	tags?: { label: string; href?: string }[];
 	links?: ExternalLink[];
 };
@@ -48,6 +51,7 @@ function Section({
 							{entry.title}
 						</Link>
 					</h3>
+					{entry.summary && <p className="entry-summary">{entry.summary}</p>}
 					<p className="post-meta">
 						{entry.date && formatDate(entry.date, entry.dateStyle)}
 						{entry.date && entry.tags && entry.tags.length > 0 && " │ "}
@@ -91,10 +95,6 @@ function Section({
 	);
 }
 
-// `featured` on open source means "notable" on /open-source, so the home
-// page picks its one open source entry by slug.
-const FEATURED_OPEN_SOURCE = "pipecd-kubernetes-multicluster-plugin";
-
 const byDateDesc = (a?: string, b?: string) =>
 	new Date(b ?? 0).getTime() - new Date(a ?? 0).getTime();
 
@@ -118,11 +118,12 @@ export default function Home() {
 		.slice(0, 8)
 		.map(toBlogEntry);
 
-	// Hand-picked with `featured: true`, like the "popular" list on
-	// seangoedecke.com. Open source first, then projects, then writing.
-	const featured: Entry[] = [
+	// Selected work: anything with a one-line `highlight` in its frontmatter.
+	// Open source first, then projects, newest first.
+	const selected: Entry[] = [
 		...allOpenSources
-			.filter((c) => c.slug === FEATURED_OPEN_SOURCE)
+			.filter((c) => c.published !== false && c.highlight)
+			.sort((a, b) => byDateDesc(a.date, b.date))
 			.map(
 				(contrib): Entry => ({
 					key: `open-source-${contrib.slug}`,
@@ -130,11 +131,12 @@ export default function Home() {
 					href: `/open-source/${contrib.slug}`,
 					date: contrib.date,
 					dateStyle: "month",
+					summary: contrib.highlight,
 					tags: [{ label: "open source", href: "/open-source" }],
 				}),
 			),
 		...allProjects
-			.filter((p) => p.published && p.featured)
+			.filter((p) => p.published && p.highlight)
 			.sort((a, b) => byDateDesc(a.date, b.date))
 			.map(
 				(project): Entry => ({
@@ -143,26 +145,25 @@ export default function Home() {
 					href: `/projects/${project.slug}`,
 					date: project.date,
 					dateStyle: "month",
+					summary: project.highlight,
 					tags: [{ label: "project", href: "/projects" }],
 				}),
 			),
-		...allBlogs
-			.filter((p) => !p.draft && p.featured)
-			.sort((a, b) => byDateDesc(a.publishedAt, b.publishedAt))
-			.map((post) => ({
-				...toBlogEntry(post),
-				key: `blog-${post.slug}`,
-				dateStyle: "month" as const,
-				tags: [{ label: "writing", href: "/blog" }],
-			})),
 	];
 
-	// No "projects" section: non-featured projects are archived on /projects.
+	// Current roles first, then by when they ended.
+	const now = new Date().toISOString();
+	const experience = [...allExperiences].sort(
+		(a, b) =>
+			byDateDesc(a.endDate ?? now, b.endDate ?? now) ||
+			byDateDesc(a.startDate, b.startDate),
+	);
+
+	// Other projects live on /projects; selected ones are listed above.
 	const openSource: Entry[] = allOpenSources
 		.filter(
 			(c) =>
-				c.published !== false &&
-				c.slug !== FEATURED_OPEN_SOURCE,
+				c.published !== false && !c.highlight,
 		)
 		.sort((a, b) => byDateDesc(a.date, b.date))
 		.slice(0, 3)
@@ -189,19 +190,114 @@ export default function Home() {
 
 	return (
 		<div>
-			<p className="mb-7 text-left text-pretty">
-				I&apos;m Mohammed Firdous, a software engineer working on cloud
-				infrastructure, with a focus on AI and agentic systems lately.
-				I&apos;m a
-				maintainer of PipeCD, a CNCF project, and currently an LFX Mentor
-				there. I also contribute to open source and have won three
-				hackathons so far.
-			</p>
+			<div className="home-intro">
+				<p>
+					I&apos;m Mohammed Firdous, a software engineer working on cloud
+					infrastructure and, lately, AI agents: how they&apos;re built,
+					deployed and kept reliable in production.
+				</p>
+				<p>
+					Most of my open source work runs through{" "}
+					<a href="https://pipecd.dev" target="_blank" rel="noopener noreferrer" className="prose-link">
+						PipeCD
+					</a>
+					, a CNCF continuous delivery project. I started with{" "}
+					<Link href="/open-source/pipecd-template-fix" className="prose-link">
+						one bug fix
+					</Link>{" "}
+					in July 2025, then built most of its{" "}
+					<Link href="/open-source/pipecd-kubernetes-multicluster-plugin" className="prose-link">
+						Kubernetes multi-cluster plugin
+					</Link>{" "}
+					as an LFX Mentee. I&apos;m now a maintainer and an LFX Mentor there,
+					and in October I turned the plugin into a{" "}
+					<Link href="/projects/PipecdMulticlusterWorkshop" className="prose-link">
+						hands-on workshop
+					</Link>{" "}
+					for Pre-DevFest Ibadan.
+				</p>
+				<p>
+					Outside PipeCD I build things to see how they behave when something
+					goes wrong: a{" "}
+					<Link href="/projects/Netpulse" className="prose-link">
+						network prober
+					</Link>{" "}
+					tested against real injected faults, and a{" "}
+					<Link href="/projects/Eto" className="prose-link">
+						tenancy-rights tool
+					</Link>{" "}
+					that refuses to answer without citing the law. I&apos;ve also won
+					three hackathons.
+				</p>
+			</div>
 			<hr />
-			{featured.length > 0 && <Section title="featured" entries={featured} />}
+			{selected.length > 0 && (
+				<Section title="selected work" entries={selected} viewAll="/projects" />
+			)}
+			<section>
+				<h2 className="section-title">experience</h2>
+				<ul className="experience-list">
+					{experience.map((exp) => (
+						<li key={exp.slug}>
+							<p className="experience-row">
+								<span className="experience-role">
+									{exp.role},{" "}
+									{exp.companyUrl ? (
+										<a href={exp.companyUrl} target="_blank" rel="noopener noreferrer" className="prose-link">
+											{exp.company}
+										</a>
+									) : (
+										exp.company
+									)}
+								</span>
+								<span className="experience-dates">
+									{formatYearSpan(exp.startDate, exp.endDate)}
+								</span>
+							</p>
+							<p className="experience-summary">{exp.description}</p>
+						</li>
+					))}
+				</ul>
+				<p className="view-all">
+					<Link href="/experience" className="prose-link">
+						Full history →
+					</Link>
+				</p>
+				<hr />
+			</section>
 			<Section title="writing" entries={blogs} viewAll="/blog" />
 			<Section title="open source" entries={openSource} viewAll="/open-source" />
 			<Section title="talks" entries={talks} viewAll="/talks" />
+			<section>
+				<h2 className="section-title">connect</h2>
+				<p>
+					I&apos;m always happy to talk about cloud infrastructure, running
+					agents in production, and getting into open source or LFX
+					Mentorship. Email me at{" "}
+					<a href="mailto:mohammedfirdous682@gmail.com" className="prose-link">
+						mohammedfirdous682@gmail.com
+					</a>
+					, or find me on{" "}
+					<a href="https://github.com/mohammedfirdouss" target="_blank" rel="noopener noreferrer" className="prose-link">
+						GitHub
+					</a>{" "}
+					and{" "}
+					<a href="https://www.linkedin.com/in/mohammedfirdousaraoye/" target="_blank" rel="noopener noreferrer" className="prose-link">
+						LinkedIn
+					</a>
+					.
+				</p>
+			</section>
 		</div>
 	);
+}
+
+function formatYearSpan(start: string, end?: string) {
+	const fmt = (d: string) =>
+		new Date(d).toLocaleDateString("en-us", {
+			timeZone: "UTC",
+			year: "numeric",
+			month: "short",
+		});
+	return `${fmt(start)} – ${end ? fmt(end) : "now"}`;
 }
