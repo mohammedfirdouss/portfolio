@@ -763,13 +763,6 @@
 
   /* Breakout: wider than the text column, centred on it. The .post-body
      selector outranks `.post-body figure { margin: ... }` above. */
-  .cover-band,
-  .post-body .field-figure--wide {
-    width: min(64rem, 100vw - 2.625rem);
-    margin-left: 50%;
-    transform: translateX(-50%);
-  }
-
   .post-body .field-figure--wide {
     clear: both;
   }
