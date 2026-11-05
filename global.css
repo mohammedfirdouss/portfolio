@@ -268,8 +268,9 @@
      background (white, brand colour), so it reads as a small tile. */
   .company-logo {
     display: inline-block;
-    width: auto;
+    width: 1.5rem;
     height: 1.5rem;
+    object-fit: cover;
     margin-right: 0.5rem;
     vertical-align: -0.35rem;
     border-radius: 4px;
@@ -689,15 +690,17 @@
     margin: 0 calc((100% - 100vw) / 2) 0 0;
     padding: 0.25rem calc((100vw - 100%) / 2) 1rem 0;
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 0;
-    scrollbar-width: thin;
+    /* Free scrolling with no visible bar; the ← → buttons and swipe drive it. */
+    scrollbar-width: none;
+  }
+
+  .scroll-row__list::-webkit-scrollbar {
+    display: none;
   }
 
   .work-card {
     flex: none;
     width: min(16.5rem, 78vw);
-    scroll-snap-align: start;
   }
 
   .work-card__link {
@@ -910,6 +913,13 @@
 
   .photo-strip .field-figure {
     margin: 0;
+  }
+
+  /* Same 3:2 crop for every photo in a strip, so the row lines up. */
+  .photo-strip img,
+  .photo-strip .photo-slot {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
   }
 
   /*
