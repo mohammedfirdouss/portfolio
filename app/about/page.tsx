@@ -8,19 +8,24 @@ export const metadata = {
 
 const startHere = [
 	{
-		title: "PipeCD: Slimming the Codegen Image",
-		href: "/open-source/pipecd-security-hardening",
-		note: "Fixed a reverted attempt to slim a CNCF Sandbox project's codegen image (~800MB to ~500MB), clearing Snyk-flagged base-image CVEs.",
+		title: "PipeCD: Kubernetes Multi-Cluster Plugin",
+		href: "/open-source/pipecd-kubernetes-multicluster-plugin",
+		note: "Built most of the plugin as an LFX Mentee: 6 of its 8 deployment stages, across 30+ merged PRs.",
 	},
 	{
-		title: "PipeCD: Analysis Stage Template Rendering Fix",
-		href: "/open-source/pipecd-template-fix",
-		note: "Root-caused a bug where template variables leaked raw into logs instead of being rendered.",
+		title: "Kubernetes Multi-Cluster Plugin for PipeCD, Part 2",
+		href: "/blog/pipecd-kubernetes-multi-cluster-plugin-part-2",
+		note: "What came after the stages: per-cluster filtering, failure reporting, plan preview and drift detection, shown with real output from two clusters.",
 	},
 	{
-		title: "GitLab AI Gateway Contribution",
-		href: "/open-source/gitlab-ai-assist",
-		note: "Refactored middleware in GitLab's AI Gateway without breaking existing behavior.",
+		title: "BountyPay",
+		href: "/projects/BountyPay",
+		note: "Claude judges whether a merged PR really fixes a bounty, and code enforces the payout limits before PayPal pays.",
+	},
+	{
+		title: "NetPulse",
+		href: "/projects/Netpulse",
+		note: "A Go network prober tested against injected faults. Its BGP lab cut failover after a silent link failure from 170s to 1.9s.",
 	},
 ];
 
@@ -46,16 +51,14 @@ export default function AboutPage() {
 				about
 			</h1>
 
-			<div className="text-[color:var(--fg)] space-y-4 text-justify text-pretty">
+			<div className="text-[color:var(--fg)] space-y-4 text-pretty">
 				<p>
 					I&apos;m a software engineer working on cloud infrastructure and
 					AI. I like working on new problems, especially building software,
 					pipelines, deployments and the systems around them. Lately my
-					focus has been on AI and everything that comes with it,
-					specifically agents: how they&apos;re built, deployed and run in
+					focus has been on agents: how they&apos;re built, deployed and run in
 					production, and the infrastructure that keeps them reliable and
-					observable. I&apos;m also learning more about how to build reliable
-					systems. I write when I have the time, and my full work
+					observable. I write when I have the time, and my full work
 					history is on the{" "}
 					<Link href="/experience" className="prose-link">
 						experience
@@ -72,7 +75,7 @@ export default function AboutPage() {
 						href="/blog/pipecd-kubernetes-multi-cluster-plugin-lfx"
 						className="prose-link"
 					>
-						built the Kubernetes multi-cluster plugin for PipeCD
+						built most of PipeCD&apos;s Kubernetes multi-cluster plugin
 					</Link>
 					. I&apos;m now a
 					maintainer of PipeCD and an{" "}
@@ -85,8 +88,11 @@ export default function AboutPage() {
 						LFX Mentor for Term 3
 					</a>
 					, guiding work on a PipeCD plugin for Headlamp, the Kubernetes UI.
-					I also contribute to GitLab&apos;s AI Gateway and CLI, and I&apos;ve
-					given{" "}
+					I also contribute to GitLab&apos;s AI Gateway and CLI.
+				</p>
+				<p>
+					I like talking a lot, be it at workshops, conferences or meetups,
+					and I&apos;ve given{" "}
 					<Link href="/talks" className="prose-link">
 						talks
 					</Link>{" "}
