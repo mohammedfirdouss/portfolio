@@ -46,7 +46,7 @@ export default function AboutPage() {
 				about
 			</h1>
 
-			<div className="text-lg text-[color:var(--fg)] space-y-4 text-justify text-pretty">
+			<div className="text-[color:var(--fg)] space-y-4 text-justify text-pretty">
 				<p>
 					I&apos;m a software engineer working on cloud infrastructure and
 					AI. I like working on new problems, especially building software,
@@ -101,7 +101,7 @@ export default function AboutPage() {
 				<ul className="mt-8">
 					{hackathonWins.map((item) => (
 						<li key={item.title} className="mb-6">
-							<span className="text-xl text-[color:var(--fg)]">
+							<span className="text-lg text-[color:var(--fg)]">
 								{item.title}
 							</span>
 							<p className="text-[color:var(--muted)] mt-1">{item.note}</p>
@@ -117,7 +117,7 @@ export default function AboutPage() {
 				<ul className="mt-8">
 					{startHere.map((item) => (
 						<li key={item.href} className="mb-6">
-							<Link href={item.href} className="prose-link text-xl">
+							<Link href={item.href} className="prose-link text-lg">
 								{item.title}
 							</Link>
 							<p className="text-[color:var(--muted)] mt-1">{item.note}</p>

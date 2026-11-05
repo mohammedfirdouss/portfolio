@@ -128,19 +128,19 @@
   .site-title {
     font-family: var(--font-inter), "Montserrat", sans-serif;
     font-weight: 900;
-    font-size: 2.5rem;
+    font-size: 2rem;
     line-height: 1.1;
     margin: 0 0 0.875rem;
   }
 
   @media (min-width: 640px) {
     .site-title {
-      font-size: 3.95rem;
+      font-size: 2.75rem;
     }
   }
 
   .site-title--small {
-    font-size: 1.75rem;
+    font-size: 1.4rem;
   }
 
   .site-title a {
@@ -196,8 +196,8 @@
 
   .page-title {
     font-weight: 900;
-    font-size: 2.5rem;
-    line-height: 1.1;
+    font-size: clamp(1.65rem, 4vw, 2rem);
+    line-height: 1.15;
     text-wrap: balance;
     margin: 0 0 1.75rem;
   }
@@ -208,14 +208,14 @@
     font-family: var(--font-inter), "Montserrat", sans-serif;
     color: var(--link);
     font-weight: 900;
-    font-size: 1.73rem;
+    font-size: 1.35rem;
     line-height: 1.1;
-    margin: 0 0 1.75rem;
+    margin: 0 0 1.3125rem;
   }
 
   .post-title {
     font-weight: 900;
-    font-size: 1.44rem;
+    font-size: 1.15rem;
     line-height: 1.1;
     text-wrap: balance;
     margin: 0 0 0.4375rem;
@@ -346,9 +346,9 @@
     scroll-margin-top: 1.75rem;
   }
 
-  .post-body h1 { font-size: 2em; }
-  .post-body h2 { font-size: 1.73em; }
-  .post-body h3 { font-size: 1.44em; }
+  .post-body h1 { font-size: 1.6em; }
+  .post-body h2 { font-size: 1.4em; }
+  .post-body h3 { font-size: 1.2em; }
   .post-body h4 {
     font-size: 1em;
     letter-spacing: 0.14em;
@@ -741,7 +741,7 @@
 
   .work-card__title {
     font-weight: 900;
-    font-size: 1.1rem;
+    font-size: 1rem;
     line-height: 1.2;
   }
 
@@ -756,7 +756,7 @@
     display: block;
     font-family: var(--font-inter), sans-serif;
     font-weight: 900;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     line-height: 1.1;
     color: var(--link);
   }
@@ -818,7 +818,7 @@
     margin: 0;
     font-family: var(--font-inter), sans-serif;
     font-weight: 900;
-    font-size: clamp(1.6rem, 4vw, 2.25rem);
+    font-size: clamp(1.35rem, 3.2vw, 1.75rem);
     line-height: 1;
     color: var(--link);
     letter-spacing: -0.02em;
