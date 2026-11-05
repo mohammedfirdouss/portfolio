@@ -580,6 +580,7 @@
    * callouts, margin notes, wide figures and photo slots.
    * Components live in app/components/{cover-art,field-notes,scroll-row}.tsx.
    */
+  /* Portrait beside the first intro paragraph. */
   .home-hero {
     display: flex;
     align-items: center;
@@ -587,11 +588,7 @@
     margin: 0 0 1.75rem;
   }
 
-  .home-headline {
-    font-weight: 900;
-    font-size: clamp(1.5rem, 4.2vw, 2.25rem);
-    line-height: 1.15;
-    text-wrap: balance;
+  .home-intro .home-hero p {
     margin: 0;
   }
 

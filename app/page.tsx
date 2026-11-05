@@ -198,19 +198,15 @@ export default function Home() {
 
 	return (
 		<div>
-			<div className="home-hero">
-				<Portrait src="/photos/me.jpg" alt="Mohammed Firdous" />
-				<p className="home-headline">
-					I fixed one bug in PipeCD. Then I built the plugin. Now I mentor
-					the people who come next.
-				</p>
-			</div>
 			<div className="home-intro">
-				<p>
-					I&apos;m Mohammed Firdous, a software engineer working on cloud
-					infrastructure and, lately, AI agents: how they&apos;re built,
-					deployed and kept reliable in production.
-				</p>
+				<div className="home-hero">
+					<Portrait src="/photos/me.jpg" alt="Mohammed Firdous" />
+					<p>
+						I&apos;m Mohammed Firdous, a software engineer working on cloud
+						infrastructure and lately AI agents: how they&apos;re built,
+						deployed and kept reliable in production.
+					</p>
+				</div>
 				<p>
 					Most of my open source work runs through{" "}
 					<a href="https://pipecd.dev" target="_blank" rel="noopener noreferrer" className="prose-link">
@@ -229,7 +225,7 @@ export default function Home() {
 					<Link href="/projects/PipecdMulticlusterWorkshop" className="prose-link">
 						hands-on workshop
 					</Link>{" "}
-					for Pre-DevFest Ibadan.
+					for Pre-DevFest Ibadan 2026.
 				</p>
 				<p>
 					Outside PipeCD I build things to see how they behave when something
