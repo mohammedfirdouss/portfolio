@@ -31,16 +31,16 @@ const startHere = [
 
 const hackathonWins = [
 	{
-		title: "Solana Students Africa Hackathon — 1st place",
-		note: "My team won the Campus Tools with Solana Pay track of this month-long hackathon with Konnect, a campus payments product.",
+		title: "Solana Students Africa Hackathon 2025 — 1st place, Campus Tools track",
+		note: "My team won the Campus Tools with Solana Pay track ($1,500) with Konnect, a campus marketplace where students pay each other for goods and services through Solana Pay. The three-week Solana x AI Students Hack ran five tracks with a $10,000 prize pool, drew students from UNILAG, LASU, Babcock, Unilorin and Caleb, and ended at the Solana Students Africa Summit at the University of Lagos in October 2025.",
 	},
 	{
-		title: "Festival of Change Hackathon 2025 — 1st place",
-		note: "Won first place at this edtech hackathon.",
+		title: "Festival of Change 2025 Ed-Tech Hackathon — 1st place",
+		note: "Won the Ed-Tech Solutions Hackathon at Festival of Change '25, an education and technology festival at the University of Lagos whose first edition drew 500+ participants.",
 	},
 	{
-		title: "ECX 5.0 Hackathon — 2nd place",
-		note: "Placed 2nd out of more than 40 teams at the 5th edition of the Engineering Career Expo.",
+		title: "ECX 5.0 HackX — 2nd place",
+		note: "Placed 2nd out of more than 40 teams at HackX, the hackathon of the 5th Engineering Career Expo at the University of Lagos, after pitching as one of five finalist teams at the Grand Finale in August 2025.",
 	},
 ];
 
