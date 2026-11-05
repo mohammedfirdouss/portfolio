@@ -36,7 +36,7 @@ const hackathonWins = [
 	},
 	{
 		title: "Festival of Change 2025 Ed-Tech Hackathon — 1st place",
-		note: "Won the Ed-Tech Solutions Hackathon at Festival of Change '25, an education and technology festival at the University of Lagos whose first edition drew 500+ participants. I took part remotely.",
+		note: "Won the Ed-Tech Solutions Hackathon at Festival of Change '25, an education and technology festival. I took part remotely.",
 	},
 	{
 		title: "ECX 5.0 HackX — 2nd place",
