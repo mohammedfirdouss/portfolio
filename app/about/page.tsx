@@ -36,11 +36,11 @@ const hackathonWins = [
 	},
 	{
 		title: "Festival of Change 2025 Ed-Tech Hackathon — 1st place",
-		note: "Won the Ed-Tech Solutions Hackathon at Festival of Change '25, an education and technology festival at the University of Lagos whose first edition drew 500+ participants.",
+		note: "Won the Ed-Tech Solutions Hackathon at Festival of Change '25, an education and technology festival at the University of Lagos whose first edition drew 500+ participants. I took part remotely.",
 	},
 	{
 		title: "ECX 5.0 HackX — 2nd place",
-		note: "Placed 2nd out of more than 40 teams at HackX, the hackathon of the 5th Engineering Career Expo at the University of Lagos, after pitching as one of five finalist teams at the Grand Finale in August 2025.",
+		note: "Placed 2nd out of more than 40 teams with Insurely at HackX, the hackathon of the 5th Engineering Career Expo at the University of Lagos, after pitching as one of five finalist teams at the Grand Finale in August 2025.",
 	},
 ];
 
