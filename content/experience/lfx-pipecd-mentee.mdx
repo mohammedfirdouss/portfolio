@@ -1,0 +1,14 @@
+---
+role: LFX Mentee
+company: PipeCD (CNCF)
+logo: "/logos/pipecd.png"
+companyUrl: https://pipecd.dev
+startDate: 2026-03-01
+endDate: 2026-05-31
+location: Remote
+description: Built most of PipeCD's Kubernetes multi-cluster plugin through the LFX Mentorship (Term 1, 2026), after contributing to PipeCD since July 2025.
+---
+
+*   Built 6 of the plugin's 8 Go deployment stages, including canary, baseline and traffic routing, in 30+ PRs merged through code review.
+*   Gave operators a pass/fail for each cluster across all 5 parallel deployment stages, instead of one status for the whole rollout, by adding a `DeployTargetStatus` API to the plugin SDK ([piped-plugin-sdk-go#6](https://github.com/pipe-cd/piped-plugin-sdk-go/pull/6)) and consolidating 4 duplicated `errgroup` fan-out blocks into one shared helper.
+*   Surfaced drift between Git and live cluster state across 5 workload types, verified by 125+ unit tests, by fixing drift detection and adding health checks for DaemonSet, ReplicaSet and Pod.
