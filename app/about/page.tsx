@@ -40,7 +40,7 @@ const hackathonWins = [
 	},
 	{
 		title: "ECX 5.0 HackX — 2nd place",
-		note: "Placed 2nd out of more than 40 teams with Insurely at HackX, the hackathon of the 5th Engineering Career Expo at the University of Lagos, after pitching as one of five finalist teams at the Grand Finale in August 2025.",
+		note: "Placed 2nd out of more than 40 teams with Insurely, an insurance claims app for small businesses, at HackX, the hackathon of the 5th Engineering Career Expo at the University of Lagos, after pitching as one of five finalist teams at the Grand Finale in August 2025.",
 	},
 ];
 
