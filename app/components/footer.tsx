@@ -3,6 +3,8 @@ import { Fragment } from "react";
 import { footerLinks } from "./navigation-links";
 import { SearchTrigger } from "./search-trigger";
 import { ThemeToggle } from "./theme-toggle";
+import { LocalTime } from "./local-time";
+import { siteLocation } from "../lib/site";
 
 const socialLinks = [
 	{
@@ -53,6 +55,10 @@ export default function Footer() {
 				<SearchTrigger />
 				{sep}
 				<ThemeToggle />
+			</p>
+			<p className="site-footer__meta">
+				{siteLocation.label}
+				<LocalTime timeZone={siteLocation.timeZone} />
 			</p>
 		</footer>
 	);

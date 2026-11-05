@@ -2,6 +2,10 @@
 title: NetPulse
 description: A network prober in Go that measures latency, jitter and packet loss over ICMP, TCP and DNS, with Prometheus alerts tested against real injected faults and a BGP failover lab.
 date: "2026-09-28"
+highlight: "A Go network prober tested against injected faults. Its BGP lab cut failover after a silent link failure from 170s to 1.9s."
+role: "Solo, end to end"
+problem: "Most uptime checks answer one question: is it up? They miss the failures that hurt more: added latency, packet loss that TCP quietly hides, and links that stay \"up\" while carrying nothing."
+featured: true
 repository: mohammedfirdouss/netpulse
 published: true
 banner: /netpulse-grafana-fault.webp
