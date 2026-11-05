@@ -24,10 +24,11 @@ export default async function ProjectsPage() {
 			<h1 className="page-title">projects</h1>
 			<p className="mb-7">
 				These are projects I have built and finished. Some are polished,
-				some are quick experiments. If you want to talk about any of them,{" "}
-				<a href="mailto:mohammedfirdous682@gmail.com" className="prose-link">
-					send me an email
-				</a>
+				some are quick experiments. If you want to talk about any of them,
+				email me at{" "}
+				<span className="whitespace-nowrap">
+					mohammedfirdous682 [at] gmail [dot] com
+				</span>
 				.
 			</p>
 			<hr />

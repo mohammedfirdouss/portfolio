@@ -3,6 +3,13 @@ title: PipeCD - Kubernetes Multi-Cluster Plugin
 summary: "Built out the kubernetes_multicluster plugin for PipeCD during my LFX Mentorship, across 30+ merged PRs: canary, primary and baseline rollouts, traffic routing, rollback, plan preview, drift detection and per-cluster deploy status."
 date: 2026-07-14
 highlight: "Built most of PipeCD's Kubernetes multi-cluster plugin as an LFX Mentee: canary, baseline and traffic routing across clusters, in 30+ merged PRs."
+stats:
+  - value: "30+"
+    label: "merged PRs during the mentorship"
+  - value: "6 of 8"
+    label: "deployment stages built"
+  - value: "170+"
+    label: "PRs reviewed since, as a maintainer"
 published: true
 project: PipeCD
 repository: pipe-cd/pipecd
@@ -28,12 +35,18 @@ I built out the `kubernetes_multicluster` plugin for PipeCD as my LFX Mentorship
 
 ## Stages
 
+<Note>Canary is the new version on a small slice of traffic. Baseline is the old version at the same small scale, so the two can be compared fairly before the primary rollout.</Note>
+
 I implemented the core deployment stages one at a time:
 
 - **Canary:** rollout and clean ([#6583](https://github.com/pipe-cd/pipecd/pull/6583), [#6589](https://github.com/pipe-cd/pipecd/pull/6589))
 - **Primary:** rollout ([#6591](https://github.com/pipe-cd/pipecd/pull/6591))
 - **Baseline:** rollout and clean ([#6606](https://github.com/pipe-cd/pipecd/pull/6606), [#6607](https://github.com/pipe-cd/pipecd/pull/6607))
 - **Traffic routing:** splitting traffic between variants, plus log updates ([#6629](https://github.com/pipe-cd/pipecd/pull/6629), [#6648](https://github.com/pipe-cd/pipecd/pull/6648))
+
+<Figure src="/photos/pipecd-canary-pipeline.png" alt="A PipeCD pipeline: K8S_CANARY_ROLLOUT then K8S_CANARY_CLEAN, both green on cluster-eu and cluster-us" caption="A canary rollout and clean-up, run on both clusters from one pipeline." wide />
+
+<Figure src="/photos/pipecd-kubectl-both-clusters.png" alt="kubectl output confirming the app is 2/2 updated in both cluster-eu and cluster-us" caption="And the check from outside PipeCD: both clusters updated." />
 
 ## Correctness and operations
 
@@ -50,6 +63,8 @@ I implemented the core deployment stages one at a time:
 - Config validation for `KubernetesApplicationSpec` ([#6747](https://github.com/pipe-cd/pipecd/pull/6747))
 - An initializer hook for Helm repo and OCI registry auth ([#6723](https://github.com/pipe-cd/pipecd/pull/6723))
 
+<Figure src="/photos/pipecd-istio-pipeline.png" alt="A PipeCD pipeline with all 7 stages green on cluster-eu and cluster-us" caption="Istio traffic routing: all seven stages green across both clusters." wide />
+
 ## Per-cluster deploy status
 
 When a stage deploys to several clusters and one fails, operators used to see only "stage failed". I added a `DeployTargetStatus` type to the plugin SDK and extended `ExecuteStageResponse` with per-target statuses, in both PipeCD and the standalone Go SDK. The plugin now reports which cluster failed ([#6861](https://github.com/pipe-cd/pipecd/pull/6861), [piped-plugin-sdk-go #6](https://github.com/pipe-cd/piped-plugin-sdk-go/pull/6), [#6812](https://github.com/pipe-cd/pipecd/pull/6812)).
@@ -65,3 +80,5 @@ I also renamed stages to avoid conflicts with the single-cluster plugin, added t
 - Part 2 of the blog post, covering the work after the first six stages ([#7464](https://github.com/pipe-cd/pipecd/pull/7464))
 
 **Links:** [LFX issue #6446](https://github.com/pipe-cd/pipecd/issues/6446) • [Merged PRs](https://github.com/pipe-cd/pipecd/pulls?q=is%3Apr+author%3Amohammedfirdouss+is%3Amerged+%22Multi_K8s-Plugin%22) • [Repository](https://github.com/pipe-cd/pipecd)
+
+<Figure src="/photos/talk-bolivia.jpg" alt="Speaking about LFX Mentorship at AWS Student Community Day Bolivia" caption="Telling the story of this mentorship at AWS Student Community Day Bolivia, October 2026." wide />

@@ -1,6 +1,11 @@
 ---
 title: InfraAlert
 description: A city service where citizens report potholes, leaks and broken streetlights on a map, and staff triage them and send repair crews. A language model reads each report, code sets the priority, and a person decides who goes.
+stats:
+  - value: "0"
+    label: "decisions made by the model"
+  - value: "1"
+    label: "incident per problem, however many reports"
 date: "2026-09-26"
 highlight: "City issue reporting where a model only extracts facts and a published formula sets priority, so staff can see why each incident ranks where it does."
 role: "Solo, end to end"
@@ -22,9 +27,11 @@ proofLinks:
 
 InfraAlert has two sides. Citizens drop a pin on the map, describe the problem in their own words and add photos, with no account needed. City staff get a control room: a queue of incidents on a map, and the tools to triage them and dispatch a repair crew.
 
-![The staff queue: incidents ranked by priority, with the suggested team for each and a map of where they are](/infraalert-queue.webp)
+<Figure src="/infraalert-queue.webp" alt="The staff queue: incidents ranked by priority, with the suggested team for each and a map of where they are" caption="The staff control room: incidents ranked by priority, with the suggested team and a map." wide />
 
 ## Who decides what
+
+<Note>The model's job ends at turning free text into structured facts. Everything after that is a published formula or a person.</Note>
 
 The model reads each report and pulls out the issue type, any hazards, and how confident it is. It decides nothing. Priority comes from a fixed formula that weighs the hazard, the issue type, nearby sensitive places such as hospitals and clinics, and how many people reported the problem. Any life-safety hazard lifts the score to critical, whatever the sum. Staff see exactly how each score was built.
 

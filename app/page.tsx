@@ -10,6 +10,10 @@ import {
 } from "contentlayer/generated";
 import { slugifyTag } from "./lib/tags";
 import { postLinks, type ExternalLink } from "./lib/posts";
+import { CoverArt } from "./components/cover-art";
+import { Portrait } from "./components/field-notes";
+import { ScrollRow } from "./components/scroll-row";
+import { withBasePath } from "./lib/asset-path";
 
 type Entry = {
 	key: string;
@@ -19,6 +23,8 @@ type Entry = {
 	dateStyle: "day" | "month";
 	// One-line result shown under the title (selected work only).
 	summary?: string;
+	// Headline number for the work card, e.g. { value: "1.9s", label: "..." }.
+	stat?: { value: string; label: string };
 	tags?: { label: string; href?: string }[];
 	links?: ExternalLink[];
 };
@@ -132,6 +138,7 @@ export default function Home() {
 					date: contrib.date,
 					dateStyle: "month",
 					summary: contrib.highlight,
+					stat: contrib.stats?.[0],
 					tags: [{ label: "open source", href: "/open-source" }],
 				}),
 			),
@@ -146,6 +153,7 @@ export default function Home() {
 					date: project.date,
 					dateStyle: "month",
 					summary: project.highlight,
+					stat: project.stats?.[0],
 					tags: [{ label: "project", href: "/projects" }],
 				}),
 			),
@@ -190,6 +198,13 @@ export default function Home() {
 
 	return (
 		<div>
+			<div className="home-hero">
+				<Portrait src="/photos/me.jpg" alt="Mohammed Firdous" />
+				<p className="home-headline">
+					I fixed one bug in PipeCD. Then I built the plugin. Now I mentor
+					the people who come next.
+				</p>
+			</div>
 			<div className="home-intro">
 				<p>
 					I&apos;m Mohammed Firdous, a software engineer working on cloud
@@ -232,7 +247,39 @@ export default function Home() {
 			</div>
 			<hr />
 			{selected.length > 0 && (
-				<Section title="selected work" entries={selected} viewAll="/projects" />
+				<section>
+					<h2 className="section-title">work</h2>
+					<ScrollRow label="work">
+						{selected.map((entry) => (
+							<li key={entry.key} className="work-card">
+								<Link href={entry.href} className="work-card__link">
+									<CoverArt
+										seed={entry.key}
+										label={entry.date ? new Date(entry.date).getUTCFullYear().toString() : undefined}
+										className="work-card__art"
+									/>
+									<span className="work-card__body">
+										<span className="work-card__kind">{entry.tags?.[0]?.label}</span>
+										<span className="work-card__title">{entry.title}</span>
+										{entry.stat ? (
+											<span className="work-card__stat">
+												<strong>{entry.stat.value}</strong> {entry.stat.label}
+											</span>
+										) : (
+											<span className="work-card__summary">{entry.summary}</span>
+										)}
+									</span>
+								</Link>
+							</li>
+						))}
+					</ScrollRow>
+					<p className="view-all">
+						<Link href="/projects" className="prose-link">
+							All projects →
+						</Link>
+					</p>
+					<hr />
+				</section>
 			)}
 			<section>
 				<h2 className="section-title">experience</h2>
@@ -241,6 +288,10 @@ export default function Home() {
 						<li key={exp.slug}>
 							<p className="experience-row">
 								<span className="experience-role">
+									{exp.logo && (
+										// eslint-disable-next-line @next/next/no-img-element
+										<img src={withBasePath(exp.logo)} alt="" className="company-logo" />
+									)}
 									{exp.role},{" "}
 									{exp.companyUrl ? (
 										<a href={exp.companyUrl} target="_blank" rel="noopener noreferrer" className="prose-link">
@@ -274,9 +325,9 @@ export default function Home() {
 					I&apos;m always happy to talk about cloud infrastructure, running
 					agents in production, and getting into open source or LFX
 					Mentorship. Email me at{" "}
-					<a href="mailto:mohammedfirdous682@gmail.com" className="prose-link">
-						mohammedfirdous682@gmail.com
-					</a>
+					<span className="whitespace-nowrap">
+						mohammedfirdous682 [at] gmail [dot] com
+					</span>
 					, or find me on{" "}
 					<a href="https://github.com/mohammedfirdouss" target="_blank" rel="noopener noreferrer" className="prose-link">
 						GitHub

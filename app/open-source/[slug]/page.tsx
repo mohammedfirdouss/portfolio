@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/app/lib/metadata";
 import { Mdx } from "@/app/components/mdx";
+import { CoverArt } from "@/app/components/cover-art";
+import { StatRow } from "@/app/components/field-notes";
 import {
 	PostHeader,
 	PostFooter,
@@ -63,6 +65,13 @@ export default async function OpenSourceDetailPage({ params }: Props) {
 				]}
 				summary={item.summary}
 			/>
+			<div className="cover-band">
+				<CoverArt
+					seed={`open-source-${item.slug}`}
+					label={item.date ? new Date(item.date).getUTCFullYear().toString() : undefined}
+				/>
+			</div>
+			<StatRow stats={item.stats} />
 			<OutcomeProofBlock
 				outcomes={item.outcomes}
 				roleHighlights={item.roleHighlights}

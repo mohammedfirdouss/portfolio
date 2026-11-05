@@ -1,6 +1,13 @@
 ---
 title: NetPulse
 description: A network prober in Go that measures latency, jitter and packet loss over ICMP, TCP and DNS, with Prometheus alerts tested against real injected faults and a BGP failover lab.
+stats:
+  - value: "170s → 1.9s"
+    label: "BGP failover after a silent link failure"
+  - value: "136–161s"
+    label: "to the first alert under injected faults"
+  - value: "3ms"
+    label: "ICMP error on 100ms of added delay"
 date: "2026-09-28"
 highlight: "A Go network prober tested against injected faults. Its BGP lab cut failover after a silent link failure from 170s to 1.9s."
 role: "Solo, end to end"
@@ -22,7 +29,7 @@ proofLinks:
     href: https://github.com/mohammedfirdouss/netpulse
 ---
 
-Most uptime checks answer one question: is it up? NetPulse asks how well the network is working. It probes each target over ICMP, TCP or DNS and exports latency, jitter and packet loss to Prometheus, with Grafana dashboards and alerts for outages, loss and slow p95 latency.
+NetPulse asks how well the network is working, not just whether it's up. It probes each target over ICMP, TCP or DNS and exports latency, jitter and packet loss to Prometheus, with Grafana dashboards and alerts for outages, loss and slow p95 latency.
 
 ## Testing it against real faults
 
@@ -36,7 +43,9 @@ ICMP matched the fault closely. TCP was the surprise: the probes showed no loss 
 
 The second part is a lab with three FRRouting routers in an eBGP triangle, with NetPulse probing across it. I black-holed the direct link while leaving it "up", which is the hard kind of failure to detect, and measured how long traffic took to move to the backup path.
 
-![Outages for default timers, tuned timers, BFD and BFD strict, to scale](/netpulse-bgp-all-modes.webp)
+<Note>BFD (Bidirectional Forwarding Detection) sends fast hello packets along a link, so a router notices a dead path in well under a second instead of waiting for the BGP hold timer to expire.</Note>
+
+<Figure src="/netpulse-bgp-all-modes.webp" alt="Outages for default timers, tuned timers, BFD and BFD strict, to scale" caption="Outage length for each timer setting, drawn to scale." wide />
 
 Default timers took 170s. Tuned timers took 6.5s. Turning on BFD alone took 31s, because FRR waits a 30s hold time after BFD spots the failure, and adding a strict hold time brought it down to 1.9s. The lab also showed that `ping` can't be trusted to time outages, because it slows down while replies go missing.
 
