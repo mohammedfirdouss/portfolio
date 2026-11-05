@@ -11,7 +11,7 @@ the `.webp` name in the content file).
 | File | What | Shown on |
 | --- | --- | --- |
 | ✅ `me.jpg` | A portrait of you, square crop, face centred | Homepage, next to the headline |
-| ✅ `talk-bolivia.jpg` | Livestream of your remote talk at AWS Student Community Day Cochabamba (attendee tiles blurred); `talk-bolivia-lineup.jpg` is the speaker line-up | PipeCD multi-cluster plugin page; talk page |
+| ✅ `talk-bolivia.jpg` | Livestream of your remote talk at AWS Student Community Day Cochabamba (attendee tiles blurred); `talk-bolivia-lineup.jpg` is the speaker line-up | Talk page |
 | `devfest-ibadan-session.jpg` | You running the PipeCD workshop at Pre-DevFest Ibadan | Workshop page |
 | `devfest-ibadan-attendees.jpg` | Attendees at laptops during the exercises | Workshop page |
 | `pipecd-maintainers.jpg` | A PipeCD community or maintainers call screenshot | Experience → PipeCD |
