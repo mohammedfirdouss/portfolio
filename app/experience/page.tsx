@@ -1,13 +1,19 @@
 import { allExperiences } from "contentlayer/generated";
 import { Mdx } from "@/app/components/mdx";
+import { PhotoStrip } from "@/app/components/field-notes";
+import { withBasePath } from "@/app/lib/asset-path";
 
 export const metadata = {
 	title: "Experience",
 };
 
 export default function ExperiencePage() {
-	const experiences = allExperiences.sort(
-		(a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime(),
+	// Current roles first, then by when they ended, then by when they started.
+	const time = (d?: string) => (d ? new Date(d).getTime() : Date.now());
+	const experiences = [...allExperiences].sort(
+		(a, b) =>
+			time(b.endDate) - time(a.endDate) ||
+			time(b.startDate) - time(a.startDate),
 	);
 
 	return (
@@ -34,6 +40,10 @@ export default function ExperiencePage() {
 								{exp.role}
 							</h2>
 							<p className="post-meta !mb-0">
+								{exp.logo && (
+									// eslint-disable-next-line @next/next/no-img-element
+									<img src={withBasePath(exp.logo)} alt="" className="company-logo" />
+								)}
 								{exp.companyUrl ? (
 									<a
 										href={exp.companyUrl}
@@ -52,6 +62,7 @@ export default function ExperiencePage() {
 								{start} – {end}
 							</p>
 							<p className="mb-4">{exp.description}</p>
+							<PhotoStrip photos={exp.photos} />
 							{exp.body?.code && (
 								<div>
 									<Mdx code={exp.body.code} />

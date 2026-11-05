@@ -1,6 +1,13 @@
 ---
 title: Ẹ̀tọ́
 description: A Lagos tenancy-rights tool that keeps the law in force separate from the bill still in committee, with every sentence cited to its section.
+stats:
+  - value: "49 + 45"
+    label: "statute sections and bill clauses, each cited"
+  - value: "41"
+    label: "unit tests on dates and notice periods"
+  - value: "736 KB"
+    label: "whole app, offline after the first visit"
 date: "2026-09-15"
 highlight: "A Lagos tenancy-rights tool where every answer cites one of 49 statute sections. A 736 KB offline app with no AI at runtime."
 role: "Solo, end to end"
@@ -32,13 +39,15 @@ You pick your situation (a rent increase, a quit notice, a lock-out, an agency f
 
 Every answer shows two panels that are never mixed: green for the law in force and amber for the bill. Each panel is stamped with the date its status was last checked, and every point links to the exact section text and its official source.
 
-![A quit notice answer: the law in force and the bill in separate panels, every point cited to its section](/eto-dual-panel.webp)
+<Figure src="/eto-dual-panel.webp" alt="A quit notice answer: the law in force and the bill in separate panels, every point cited to its section" caption="Green for the law in force, amber for the bill. They never share a panel." wide />
 
 Every answer ends with something you can act on: a computed date, the right office with a verified address, and a letter or case file you can download.
 
 ![A generated reply to a short quit notice, filled in with the user's dates and the exact shortfall](/eto-letter.webp)
 
 ## How it stays accurate
+
+<Note>There is no AI model in the app at runtime. Dates and notice periods come from plain code covered by 41 unit tests.</Note>
 
 - The statute and the bill live in the repository with SHA-256 hashes and full provenance. Answers never come from a live web search.
 - Status is a data field (`IN_FORCE`, `PROPOSED_COMMITTEE`), not a turn of phrase.

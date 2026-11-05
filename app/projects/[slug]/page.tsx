@@ -13,6 +13,8 @@ import {
 } from "@/app/components/post-layout";
 import { allProjects } from "contentlayer/generated";
 import { withBasePath } from "@/app/lib/asset-path";
+import { CoverArt } from "@/app/components/cover-art";
+import { StatRow } from "@/app/components/field-notes";
 
 type Props = {
 	params: Promise<{ slug: string }>;
@@ -69,13 +71,17 @@ export default async function PostPage({ params }: Props) {
 				actions={<ReadingSettings />}
 				summary={project.description}
 			/>
-			{project.banner && (
-				<img
-					src={withBasePath(project.banner)}
-					alt={project.title}
-					className="w-full mb-7"
-				/>
-			)}
+			<div className="cover-band">
+				{project.banner ? (
+					<img src={withBasePath(project.banner)} alt={project.title} />
+				) : (
+					<CoverArt
+						seed={`project-${project.slug}`}
+						label={project.date ? new Date(project.date).getUTCFullYear().toString() : undefined}
+					/>
+				)}
+			</div>
+			<StatRow stats={project.stats} />
 			{project.problem && (
 				<section className="post-body">
 					<h2 className="proof-heading">The problem</h2>

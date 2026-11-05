@@ -6,6 +6,7 @@ import { useMDXComponent } from "next-contentlayer/hooks";
 import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
 import { withBasePath } from "@/app/lib/asset-path";
+import { Figure, Note } from "@/app/components/field-notes";
 
 function clsx(...args: (string | undefined | null | false)[]): string {
 	return args.filter(Boolean).join(" ");
@@ -56,6 +57,8 @@ const components = {
 			<p {...props}>{children}</p>
 		),
 	Image,
+	Note,
+	Figure,
 };
 
 interface MdxProps {

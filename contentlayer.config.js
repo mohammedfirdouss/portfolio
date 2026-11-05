@@ -54,6 +54,26 @@ const computedFields = {
 	},
 };
 
+// A headline number on a case study, e.g. { value: "1.9s", label: "BGP failover" }.
+const Stat = defineNestedType(() => ({
+	name: "Stat",
+	fields: {
+		value: { type: "string", required: true },
+		label: { type: "string", required: true },
+	},
+}));
+
+// A photo for an experience entry. Files live in public/photos/; a missing
+// file renders as a marked slot in dev and is skipped in production.
+const Photo = defineNestedType(() => ({
+	name: "Photo",
+	fields: {
+		src: { type: "string", required: true },
+		alt: { type: "string", required: true },
+		caption: { type: "string" },
+	},
+}));
+
 const ProofLink = defineNestedType(() => ({
 	name: "ProofLink",
 	fields: {
@@ -79,6 +99,7 @@ export const Project = defineDocumentType(() => ({
 		// One line with a concrete result, shown under the title in the
 		// homepage's "selected work" list.
 		highlight: { type: "string" },
+		stats: { type: "list", of: Stat },
 		// Who built it, shown in the page header, e.g. "Solo, end to end".
 		role: { type: "string" },
 		// Short problem statement shown first on the project page.
@@ -107,6 +128,7 @@ export const OpenSource = defineDocumentType(() => ({
 		project: { type: "string" },
 		featured: { type: "boolean" },
 		highlight: { type: "string" },
+		stats: { type: "list", of: Stat },
 		outcomes: { type: "list", of: { type: "string" } },
 		roleHighlights: { type: "list", of: { type: "string" } },
 		proofLinks: {
@@ -145,6 +167,9 @@ export const Experience = defineDocumentType(() => ({
 		endDate: { type: "date" },
 		location: { type: "string" },
 		description: { type: "string", required: true },
+		photos: { type: "list", of: Photo },
+		// Small square company logo in public/, e.g. "/logos/swype.jpeg".
+		logo: { type: "string" },
 	},
 	computedFields,
 }));

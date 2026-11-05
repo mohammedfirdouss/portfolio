@@ -1,6 +1,13 @@
 ---
 title: PipeCD Multi-Cluster Workshop
 description: A hands-on workshop for Pre-DevFest Ibadan 2026. Attendees run PipeCD and two Kubernetes clusters on their own laptop, deploy one app to both, and practise previewing, canary rollouts and rolling back.
+stats:
+  - value: "2"
+    label: "Kubernetes clusters on one laptop"
+  - value: "4"
+    label: "hands-on exercises"
+  - value: "1"
+    label: "setup script"
 date: "2026-10-25"
 highlight: "PipeCD and two Kubernetes clusters on one laptop, with four hands-on exercises. Ran it at Pre-DevFest Ibadan 2026."
 role: "Designed and ran it"
@@ -25,6 +32,10 @@ I ran this workshop at the Pre-DevFest Ibadan 2026 Cloud Session on 31 October 2
 
 Each attendee forks the repo and runs one setup script. It starts the PipeCD console and two kind clusters, and a small agent called piped deploys the same app, `hello-ibadan`, to both clusters whenever they push to their fork.
 
+<Note>kind runs each Kubernetes cluster as a Docker container, which is how two clusters fit on one laptop.</Note>
+
+<Figure src="/photos/devfest-ibadan-session.jpg" alt="Running the PipeCD multi-cluster workshop at Pre-DevFest Ibadan 2026" caption="The Cloud Session at Pre-DevFest Ibadan, 31 October 2026." wide />
+
 ## The exercises
 
 Every exercise follows the same loop: make a branch, edit the app, preview what will change, then merge to deploy and check both clusters.
@@ -37,3 +48,5 @@ Every exercise follows the same loop: make a branch, edit the app, preview what 
 The setup downloads about 1.2 GB, so the guide tells attendees to start it straight away and follow along on the projector until it finishes. Anyone without Docker, or with a struggling laptop, can use the no-install path and still work through every exercise. The workshop was tested end to end on macOS with OrbStack, and on Windows it runs inside WSL2.
 
 Built with PipeCD, Kubernetes, kind and shell scripts.
+
+<Figure src="/photos/devfest-ibadan-attendees.jpg" alt="Attendees working through the exercises on their laptops" caption="Attendees working through the exercises." />
