@@ -24,12 +24,7 @@ export default async function ProjectsPage() {
 			<h1 className="page-title">projects</h1>
 			<p className="mb-7">
 				These are projects I have built and finished. Some are polished,
-				some are quick experiments. If you want to talk about any of them,
-				email me at{" "}
-				<span className="whitespace-nowrap">
-					mohammedfirdous682 [at] gmail [dot] com
-				</span>
-				.
+				some are quick experiments.
 			</p>
 			<hr />
 

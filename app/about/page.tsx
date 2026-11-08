@@ -161,6 +161,10 @@ export default function AboutPage() {
 					>
 						GitHub
 					</a>
+					. You can also email me at{" "}
+					<span className="whitespace-nowrap">
+						mohammedfirdous682 [at] gmail [dot] com
+					</span>
 					.
 				</p>
 			</div>
