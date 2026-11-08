@@ -16,7 +16,6 @@ the `.webp` name in the content file).
 | `devfest-ibadan-attendees.jpg` | Attendees at laptops during the exercises | Workshop page |
 | `pipecd-maintainers.jpg` | A PipeCD community or maintainers call screenshot | Experience → PipeCD |
 | ✅ `pipecd-istio-pipeline.png` | PipeCD console: Istio pipeline, all 7 stages green (from your PipeCD blog post) | PipeCD multi-cluster plugin page |
-| ✅ `nithub.jpg` | NitHub's co-working space (their photo, credited in the caption) | Experience → NitHub |
 
 Photos of other people: ask before posting. Photos taken by an event's or a
 company's photographer: ask them, or credit them in the caption.
