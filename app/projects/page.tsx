@@ -5,7 +5,7 @@ import { ProjectList } from "@/app/components/project-list";
 export const metadata = {
 	title: "Projects",
 	description:
-		"Cloud infrastructure, AI systems, and automation projects, from prototype to production.",
+		"Things I've built, from production systems to hackathon builds and quick experiments, across cloud infrastructure and AI.",
 };
 
 export default async function ProjectsPage() {
@@ -23,14 +23,15 @@ export default async function ProjectsPage() {
 		<div>
 			<h1 className="page-title">projects</h1>
 			<p className="mb-7">
-				These are projects I have built and finished. Some are polished,
-				some are quick experiments.
+				Things I&apos;ve built, from production systems to hackathon builds
+				and quick experiments.
 			</p>
 			<hr />
 
 			{featured.length > 0 && (
 				<section>
 					<h2 className="section-title">featured</h2>
+					<p className="post-meta">The ones I&apos;d show first.</p>
 					<ProjectList projects={featured} />
 					<hr />
 				</section>

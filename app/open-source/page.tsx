@@ -4,7 +4,7 @@ import { allOpenSources, type OpenSource } from "contentlayer/generated";
 export const metadata = {
 	title: "Open Source",
 	description:
-		"Contributions to open source projects, bug fixes, documentation, features, and mentorship through programs like LFX.",
+		"I'm a maintainer of PipeCD, a CNCF project, and also contribute to GitLab: features, fixes and docs.",
 };
 
 export default function OpenSourcePage() {
@@ -21,18 +21,16 @@ export default function OpenSourcePage() {
 	return (
 		<div>
 			<h1 className="page-title">open source</h1>
-			<div className="mb-12">
-				<p>
-					I contribute where I can, mostly to PipeCD (a CNCF project) so far and
-					GitLab, across features, fixes and docs.
-				</p>
-			</div>
+			<p className="mb-7">
+				I&apos;m a maintainer of PipeCD, a CNCF project, and also contribute
+				to GitLab: features, fixes and docs.
+			</p>
+			<hr />
 
 			{featured.length > 0 && (
-				<div className="mb-12">
-					<h2 className="section-title">
-						notable
-					</h2>
+				<section>
+					<h2 className="section-title">featured</h2>
+					<p className="post-meta">The ones I&apos;d show first.</p>
 					<div>
 						{featured.map((contrib) => (
 							<div key={contrib.slug}>
@@ -40,14 +38,16 @@ export default function OpenSourcePage() {
 							</div>
 						))}
 					</div>
-				</div>
+					<hr />
+				</section>
 			)}
 
 			{rest.length > 0 && (
-				<div>
-					<h2 className="section-title">
-						all contributions
-					</h2>
+				<section>
+					<h2 className="section-title">archive</h2>
+					<p className="post-meta">
+						Smaller fixes, docs and earlier contributions.
+					</p>
 					<div>
 						{rest.map((contrib) => (
 							<div key={contrib.slug}>
@@ -55,7 +55,7 @@ export default function OpenSourcePage() {
 							</div>
 						))}
 					</div>
-				</div>
+				</section>
 			)}
 		</div>
 	);

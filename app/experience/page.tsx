@@ -5,6 +5,8 @@ import { withBasePath } from "@/app/lib/asset-path";
 
 export const metadata = {
 	title: "Experience",
+	description:
+		"Where I've worked, current roles first: open source maintenance, backend engineering, teaching and contract work.",
 };
 
 export default function ExperiencePage() {
@@ -19,6 +21,10 @@ export default function ExperiencePage() {
 	return (
 		<div>
 			<h1 className="page-title">experience</h1>
+			<p className="mb-7">
+				Where I&apos;ve worked, current roles first.
+			</p>
+			<hr />
 			<div>
 				{experiences.map((exp) => {
 					const start = new Date(exp.startDate).toLocaleDateString("en-us", {

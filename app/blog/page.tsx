@@ -7,7 +7,7 @@ import { postLinks } from "../lib/posts";
 export const metadata = {
 	title: "Blog",
 	description:
-		"Articles and insights on cloud engineering, software development, and working with AWS.",
+		"Writing on cloud infrastructure, AI systems and open source, some cross-posted from dev.to or Medium.",
 };
 
 function isSameYear(a: string, b?: string) {
@@ -25,7 +25,7 @@ export default async function BlogPage() {
 		<div>
 			<h1 className="page-title">blog</h1>
 			<p className="mb-7">
-				Writing on cloud infrastructure, AI systems, and open source. Some
+				Writing on cloud infrastructure, AI systems and open source. Some
 				pieces are cross-posted from dev.to or Medium.
 			</p>
 			{sorted.map((post, index) => {
