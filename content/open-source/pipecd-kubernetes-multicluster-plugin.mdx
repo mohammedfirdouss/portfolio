@@ -46,7 +46,7 @@ I implemented the core deployment stages one at a time:
 - **Baseline:** rollout and clean ([#6606](https://github.com/pipe-cd/pipecd/pull/6606), [#6607](https://github.com/pipe-cd/pipecd/pull/6607))
 - **Traffic routing:** splitting traffic between variants, plus log updates ([#6629](https://github.com/pipe-cd/pipecd/pull/6629), [#6648](https://github.com/pipe-cd/pipecd/pull/6648))
 
-<Figure src="/photos/pipecd-canary-pipeline.png" alt="A PipeCD pipeline: K8S_CANARY_ROLLOUT then K8S_CANARY_CLEAN, both green on cluster-eu and cluster-us" caption="A canary rollout and clean-up, run on both clusters from one pipeline." wide />
+<Figure src="/photos/pipecd-canary-pipeline.png" alt="A PipeCD pipeline: K8S_CANARY_ROLLOUT then K8S_CANARY_CLEAN, both green on cluster-eu and cluster-us" caption="A canary rollout and clean-up, run on both clusters from one pipeline." />
 
 <Figure src="/photos/pipecd-kubectl-both-clusters.png" alt="kubectl output confirming the app is 2/2 updated in both cluster-eu and cluster-us" caption="And the check from outside PipeCD: both clusters updated." />
 
@@ -65,7 +65,7 @@ I implemented the core deployment stages one at a time:
 - Config validation for `KubernetesApplicationSpec` ([#6747](https://github.com/pipe-cd/pipecd/pull/6747))
 - An initializer hook for Helm repo and OCI registry auth ([#6723](https://github.com/pipe-cd/pipecd/pull/6723))
 
-<Figure src="/photos/pipecd-istio-pipeline.png" alt="A PipeCD pipeline with all 7 stages green on cluster-eu and cluster-us" caption="Istio traffic routing: all seven stages green across both clusters." wide />
+<Figure src="/photos/pipecd-istio-pipeline.png" alt="A PipeCD pipeline with all 7 stages green on cluster-eu and cluster-us" caption="Istio traffic routing: all seven stages green across both clusters." />
 
 ## Per-cluster deploy status
 

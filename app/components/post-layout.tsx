@@ -28,7 +28,6 @@ export function PostHeader({
 			{items.length > 0 && (
 				<p className="post-meta">
 					{items.map((item, i) => (
-						// rome-ignore lint/suspicious/noArrayIndexKey: meta items are positional and static
 						<Fragment key={i}>
 							{i > 0 && " │ "}
 							{item}

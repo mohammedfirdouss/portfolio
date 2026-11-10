@@ -21,9 +21,7 @@ export default function ExperiencePage() {
 	return (
 		<div>
 			<h1 className="page-title">experience</h1>
-			<p className="mb-7">
-				Where I&apos;ve worked, current roles first.
-			</p>
+			<p className="mb-7">Where I&apos;ve worked, current roles first.</p>
 			<hr />
 			<div>
 				{experiences.map((exp) => {
@@ -37,18 +35,19 @@ export default function ExperiencePage() {
 								timeZone: "UTC",
 								year: "numeric",
 								month: "short",
-						  })
+							})
 						: "Present";
 
 					return (
 						<section key={exp.slug} className="mb-7">
-							<h2 className="post-title">
-								{exp.role}
-							</h2>
+							<h2 className="post-title">{exp.role}</h2>
 							<p className="post-meta !mb-0">
 								{exp.logo && (
-									// eslint-disable-next-line @next/next/no-img-element
-									<img src={withBasePath(exp.logo)} alt="" className="company-logo" />
+									<img
+										src={withBasePath(exp.logo)}
+										alt=""
+										className="company-logo"
+									/>
 								)}
 								{exp.companyUrl ? (
 									<a

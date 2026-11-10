@@ -1,5 +1,5 @@
 import Link from "next/link";
-import React, { Fragment } from "react";
+import { Fragment } from "react";
 import {
 	allProjects,
 	allBlogs,
@@ -169,10 +169,7 @@ export default function Home() {
 
 	// Other projects live on /projects; selected ones are listed above.
 	const openSource: Entry[] = allOpenSources
-		.filter(
-			(c) =>
-				c.published !== false && !c.highlight,
-		)
+		.filter((c) => c.published !== false && !c.highlight)
 		.sort((a, b) => byDateDesc(a.date, b.date))
 		.slice(0, 3)
 		.map((contrib) => ({
@@ -209,7 +206,12 @@ export default function Home() {
 				</div>
 				<p>
 					Most of my open source work runs through{" "}
-					<a href="https://pipecd.dev" target="_blank" rel="noopener noreferrer" className="prose-link">
+					<a
+						href="https://pipecd.dev"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="prose-link"
+					>
 						PipeCD
 					</a>
 					, a CNCF continuous delivery project. I started with{" "}
@@ -217,12 +219,18 @@ export default function Home() {
 						one bug fix
 					</Link>{" "}
 					in July 2025, then built most of its{" "}
-					<Link href="/open-source/pipecd-kubernetes-multicluster-plugin" className="prose-link">
+					<Link
+						href="/open-source/pipecd-kubernetes-multicluster-plugin"
+						className="prose-link"
+					>
 						Kubernetes multi-cluster plugin
 					</Link>{" "}
 					as an LFX Mentee. I&apos;m now a maintainer and an LFX Mentor there,
 					and in October I turned the plugin into a{" "}
-					<Link href="/projects/PipecdMulticlusterWorkshop" className="prose-link">
+					<Link
+						href="/projects/PipecdMulticlusterWorkshop"
+						className="prose-link"
+					>
 						hands-on workshop
 					</Link>{" "}
 					for Pre-DevFest Ibadan 2026.
@@ -251,18 +259,26 @@ export default function Home() {
 								<Link href={entry.href} className="work-card__link">
 									<CoverArt
 										seed={entry.key}
-										label={entry.date ? new Date(entry.date).getUTCFullYear().toString() : undefined}
+										label={
+											entry.date
+												? new Date(entry.date).getUTCFullYear().toString()
+												: undefined
+										}
 										className="work-card__art"
 									/>
 									<span className="work-card__body">
-										<span className="work-card__kind">{entry.tags?.[0]?.label}</span>
+										<span className="work-card__kind">
+											{entry.tags?.[0]?.label}
+										</span>
 										<span className="work-card__title">{entry.title}</span>
 										{entry.stat ? (
 											<span className="work-card__stat">
 												<strong>{entry.stat.value}</strong> {entry.stat.label}
 											</span>
 										) : (
-											<span className="work-card__summary">{entry.summary}</span>
+											<span className="work-card__summary">
+												{entry.summary}
+											</span>
 										)}
 									</span>
 								</Link>
@@ -285,12 +301,20 @@ export default function Home() {
 							<p className="experience-row">
 								<span className="experience-role">
 									{exp.logo && (
-										// eslint-disable-next-line @next/next/no-img-element
-										<img src={withBasePath(exp.logo)} alt="" className="company-logo" />
+										<img
+											src={withBasePath(exp.logo)}
+											alt=""
+											className="company-logo"
+										/>
 									)}
 									{exp.role},{" "}
 									{exp.companyUrl ? (
-										<a href={exp.companyUrl} target="_blank" rel="noopener noreferrer" className="prose-link">
+										<a
+											href={exp.companyUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="prose-link"
+										>
 											{exp.company}
 										</a>
 									) : (
@@ -313,23 +337,37 @@ export default function Home() {
 				<hr />
 			</section>
 			<Section title="writing" entries={blogs} viewAll="/blog" />
-			<Section title="open source" entries={openSource} viewAll="/open-source" />
+			<Section
+				title="open source"
+				entries={openSource}
+				viewAll="/open-source"
+			/>
 			<Section title="talks" entries={talks} viewAll="/talks" />
 			<section>
 				<h2 className="section-title">connect</h2>
 				<p>
 					I&apos;m always happy to talk about cloud infrastructure, running
-					agents in production, and getting into open source or LFX
-					Mentorship. Email me at{" "}
+					agents in production, and getting into open source or LFX Mentorship.
+					Email me at{" "}
 					<span className="whitespace-nowrap">
 						mohammedfirdous682 [at] gmail [dot] com
 					</span>
 					, or find me on{" "}
-					<a href="https://github.com/mohammedfirdouss" target="_blank" rel="noopener noreferrer" className="prose-link">
+					<a
+						href="https://github.com/mohammedfirdouss"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="prose-link"
+					>
 						GitHub
 					</a>{" "}
 					and{" "}
-					<a href="https://www.linkedin.com/in/mohammedfirdousaraoye/" target="_blank" rel="noopener noreferrer" className="prose-link">
+					<a
+						href="https://www.linkedin.com/in/mohammedfirdousaraoye/"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="prose-link"
+					>
 						LinkedIn
 					</a>
 					.

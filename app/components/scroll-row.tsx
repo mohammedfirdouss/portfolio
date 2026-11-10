@@ -35,7 +35,10 @@ export function ScrollRow({
 		const el = list.current;
 		const card = el?.querySelector("li");
 		if (!el || !card) return;
-		el.scrollBy({ left: direction * (card.clientWidth + 16), behavior: "smooth" });
+		el.scrollBy({
+			left: direction * (card.clientWidth + 16),
+			behavior: "smooth",
+		});
 	}
 
 	return (

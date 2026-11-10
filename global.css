@@ -573,7 +573,7 @@
 
   /*
    * Field notes: homepage hero and work cards, case-study cover bands, stat
-   * callouts, margin notes, wide figures and photo slots.
+   * callouts, margin notes, figures and photo slots.
    * Components live in app/components/{cover-art,field-notes,scroll-row}.tsx.
    */
   /* Portrait beside the first intro paragraph. */
@@ -756,16 +756,6 @@
     color: var(--link);
   }
 
-  /* Breakout: wider than the text column, centred on it. The .post-body
-     selector outranks `.post-body figure { margin: ... }` above. */
-  .post-body .field-figure--wide {
-    clear: both;
-  }
-
-  .field-figure--wide .photo-slot {
-    aspect-ratio: 21 / 9;
-  }
-
   .cover-band {
     margin-bottom: 1.75rem;
     border-radius: 6px;
@@ -861,12 +851,6 @@
     font-size: 0.85rem;
     line-height: 1.5;
     color: var(--muted);
-  }
-
-  .field-figure--wide figcaption {
-    max-width: 47rem;
-    margin-left: auto;
-    margin-right: auto;
   }
 
   .photo-slot {

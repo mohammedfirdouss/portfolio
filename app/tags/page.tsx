@@ -15,16 +15,10 @@ export default function TagsPage() {
 
 	return (
 		<div>
-			<h1 className="page-title">
-				tags
-			</h1>
+			<h1 className="page-title">tags</h1>
 			<div className="flex flex-wrap gap-3">
 				{tags.map(([slug, { label, posts }]) => (
-					<Link
-						key={slug}
-						href={`/tags/${slug}`}
-						className="prose-link"
-					>
+					<Link key={slug} href={`/tags/${slug}`} className="prose-link">
 						{label}{" "}
 						<span className="text-[color:var(--muted)]">({posts.length})</span>
 					</Link>

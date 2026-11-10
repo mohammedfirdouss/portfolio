@@ -58,7 +58,12 @@ export default async function OpenSourceDetailPage({ params }: Props) {
 				meta={[
 					item.date && formatMonth(item.date),
 					item.repository && (
-						<a href={repositoryUrl(item.repository)} target="_blank" rel="noopener noreferrer" className="prose-link">
+						<a
+							href={repositoryUrl(item.repository)}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="prose-link"
+						>
 							source
 						</a>
 					),
@@ -68,7 +73,11 @@ export default async function OpenSourceDetailPage({ params }: Props) {
 			<div className="cover-band">
 				<CoverArt
 					seed={`open-source-${item.slug}`}
-					label={item.date ? new Date(item.date).getUTCFullYear().toString() : undefined}
+					label={
+						item.date
+							? new Date(item.date).getUTCFullYear().toString()
+							: undefined
+					}
 				/>
 			</div>
 			<StatRow stats={item.stats} />

@@ -55,7 +55,7 @@ export default async function PostPage({ params }: Props) {
 	const isLongRead = wordCount > 800;
 	const related = relatedPosts(blog, allBlogs);
 
-	// Only cycle through posts that actually live on this site — cross-posted
+	// Only cycle through posts that actually live on this site. Cross-posted
 	// entries link out, so they don't belong in an on-site reading sequence.
 	const internalPosts = allBlogs
 		.filter((post) => !post.draft && !post.url && !post.externalUrl)
@@ -78,35 +78,30 @@ export default async function PostPage({ params }: Props) {
 				meta={[
 					formatDate(blog.publishedAt),
 					readingTime && `${readingTime} min read`,
-					blog.tags && blog.tags.length > 0 && (
-						<>
-							{blog.tags.map((tag, i) => (
-								<Fragment key={tag}>
-									{i > 0 && ", "}
-									<Link href={`/tags/${slugifyTag(tag)}`} className="prose-link">
-										{tag}
-									</Link>
-								</Fragment>
-							))}
-						</>
-					),
-					postLinks(blog).length > 0 && (
-						<>
-							{postLinks(blog).map((link, i) => (
-								<Fragment key={link.href}>
-									{i > 0 && ", "}
-									<a
-										href={link.href}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="prose-link"
-									>
-										{link.label} ↗
-									</a>
-								</Fragment>
-							))}
-						</>
-					),
+					blog.tags &&
+						blog.tags.length > 0 &&
+						blog.tags.map((tag, i) => (
+							<Fragment key={tag}>
+								{i > 0 && ", "}
+								<Link href={`/tags/${slugifyTag(tag)}`} className="prose-link">
+									{tag}
+								</Link>
+							</Fragment>
+						)),
+					postLinks(blog).length > 0 &&
+						postLinks(blog).map((link, i) => (
+							<Fragment key={link.href}>
+								{i > 0 && ", "}
+								<a
+									href={link.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="prose-link"
+								>
+									{link.label} ↗
+								</a>
+							</Fragment>
+						)),
 				]}
 				actions={<ReadingSettings />}
 			/>
@@ -163,10 +158,16 @@ export default async function PostPage({ params }: Props) {
 			)}
 			<PostFooter
 				previous={
-					olderPost && { href: `/blog/${olderPost.slug}`, label: olderPost.title }
+					olderPost && {
+						href: `/blog/${olderPost.slug}`,
+						label: olderPost.title,
+					}
 				}
 				next={
-					newerPost && { href: `/blog/${newerPost.slug}`, label: newerPost.title }
+					newerPost && {
+						href: `/blog/${newerPost.slug}`,
+						label: newerPost.title,
+					}
 				}
 			/>
 		</div>
