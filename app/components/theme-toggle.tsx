@@ -21,7 +21,7 @@ export function ThemeToggle() {
 	function cycle() {
 		const next = order[(order.indexOf(theme) + 1) % order.length];
 		const root = document.documentElement;
-		if (next === "auto") delete root.dataset.theme;
+		if (next === "auto") root.removeAttribute("data-theme");
 		else root.dataset.theme = next;
 		try {
 			if (next === "auto") localStorage.removeItem(storageKey);

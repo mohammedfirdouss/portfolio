@@ -4,7 +4,7 @@ A personal portfolio site: projects, blog, open source contributions, talks, and
 
 The layout is a single narrow serif column, with a heavy sans-serif name, `│`-separated link rows, and hairline rules between sections.
 
-Dark mode follows the visitor's OS setting (`prefers-color-scheme`). There is no toggle and no JavaScript. Colours are CSS variables on `:root` in `global.css`, redefined for dark mode.
+Dark mode follows the visitor's OS setting (`prefers-color-scheme`) unless they pick light or dark with the theme toggle, which is saved in `localStorage` and applied before first paint. Colours are CSS variables on `:root` in `global.css`, redefined for dark mode.
 
 ## Tech Stack
 
@@ -14,7 +14,7 @@ Dark mode follows the visitor's OS setting (`prefers-color-scheme`). There is no
 - **Content**: [Contentlayer](https://www.contentlayer.dev/) for MDX
 - **Package manager**: [Bun](https://bun.sh/)
 - **Formatter/Linter**: [Rome](https://rome.tools/)
-- **Deployment**: Cloudflare Pages and GitHub Pages, both from the same static export
+- **Deployment**: Cloudflare Pages, from a static export
 
 ## Getting Started
 
@@ -52,7 +52,7 @@ bun run lint   # check
 
 Everything lives in `content/` as MDX, one folder per section: `blog`, `projects`, `open-source`, `talks`, `diagrams` and `experience`. Fields are defined in `contentlayer.config.js`.
 
-- **Featured**: add `featured: true` to a project or blog post to list it in the "featured" section at the top of the home page.
+- **Featured**: `featured: true` puts a project or contribution in the "featured" section of its listing page. A `highlight` line (plus optional `stats`) puts it in the "work" row on the home page.
 - **Project results**: `outcomes`, `roleHighlights` and `proofLinks` in a project's frontmatter render as "What changed", "What I worked on" and "Links".
 - **Cross-posted writing**: a blog post with `url` and `source` links out to where the full article lives (Medium, dev.to, ...).
 - **Discussions**: add `discussions:` (a list of `label` and `href`) to a blog post to link to threads about it, such as Hacker News or LinkedIn.
@@ -73,4 +73,4 @@ The `sync-github.yml` workflow runs this every Monday (or on demand) and opens a
 
 The site is a static export (`next build` → `out/`) deployed to Cloudflare Pages at [mohammedfirdous.fyi](https://mohammedfirdous.fyi) with `bun run deploy` (runs `wrangler pages deploy`).
 
-It deploys automatically on push to `master` via GitHub Actions (`.github/workflows/deploy.yml`). The old GitHub Pages URL only redirects to the new domain (`gh-pages.yml`). `ci.yml` runs the build on other branches and pull requests, and `preview.yml` deploys a preview for each pull request.
+It deploys automatically on push to `master` via GitHub Actions (`.github/workflows/deploy.yml`). The old GitHub Pages URL only redirects to the new domain (`gh-pages.yml`). `ci.yml` runs the build on pull requests, and `preview.yml` deploys a preview for each pull request.

@@ -521,7 +521,7 @@
   [data-rehype-pretty-code-fragment] .line--highlighted {
     @apply bg-zinc-300 bg-opacity-10;
   }
-  [data-rehype-pretty-code-fragment] .line-highlighted span {
+  [data-rehype-pretty-code-fragment] .line--highlighted span {
     @apply relative;
   }
   [data-rehype-pretty-code-fragment] .word--highlighted {
@@ -569,11 +569,6 @@
     .group:hover .post-title.prose-link {
       color: var(--link);
     }
-  }
-
-  .nav-link {
-    color: var(--link);
-    cursor: pointer;
   }
 
   /*
@@ -1084,11 +1079,5 @@
 
   main:focus {
     outline: none;
-  }
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
   }
 }

@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "next start",
     "fmt": "bun rome format . --write",
     "lint": "bun rome check .",
     "preview": "bun run build && bunx wrangler pages dev out",

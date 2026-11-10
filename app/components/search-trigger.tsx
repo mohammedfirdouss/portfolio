@@ -233,6 +233,7 @@ export function SearchTrigger() {
 							) : null}
 							<div id={listboxId} role="listbox" aria-label="Search results">
 								{results.map((item, index) => (
+									// rome-ignore lint/a11y/useKeyWithClickEvents: arrow keys and Enter are handled on the search input (combobox pattern)
 									<div
 										key={`${item.type}-${item.href}`}
 										id={optionId(index)}

@@ -1,6 +1,5 @@
 // @ts-nocheck
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useMDXComponent } from "next-contentlayer/hooks";
 import Zoom from "react-medium-image-zoom";
@@ -23,6 +22,7 @@ const ZoomImage = ({
 		<img
 			className={clsx("cursor-zoom-in", className)}
 			alt={alt || ""}
+			loading="lazy"
 			src={typeof src === "string" ? withBasePath(src) : src}
 			{...props}
 		/>
@@ -56,7 +56,6 @@ const components = {
 		) : (
 			<p {...props}>{children}</p>
 		),
-	Image,
 	Note,
 	Figure,
 };
