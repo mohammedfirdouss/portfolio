@@ -26,8 +26,8 @@
 			"dist",
 			".devcontainer",
 			".vscode",
-			".marscode",
-			".ona"
+			".ona",
+			".agents"
 		]
 	},
 	"formatter": {
@@ -39,8 +39,8 @@
 			"dist",
 			".devcontainer",
 			".vscode",
-			".marscode",
-			".ona"
+			".ona",
+			".agents"
 		]
 	}
 }

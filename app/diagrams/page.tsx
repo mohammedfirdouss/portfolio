@@ -36,6 +36,7 @@ export default function DiagramsPage() {
 							<img
 								src={withBasePath(diagram.screenshot)}
 								alt=""
+								loading="lazy"
 								className="w-full h-40 object-cover object-top hover:opacity-90 transition-opacity"
 							/>
 						</Link>

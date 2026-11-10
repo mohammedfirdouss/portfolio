@@ -1,8 +1,8 @@
 # Learn more from ready-to-use templates: https://www.gitpod.io/docs/introduction/getting-started/quickstart
 
 tasks:
-  - init: bun install && bun run build
-    command: bun run start
+  - init: bun install
+    command: bun dev
 
 ports:
   - port: 3000

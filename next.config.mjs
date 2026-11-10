@@ -9,12 +9,6 @@ const bundleAnalyzer = withBundleAnalyzer({
 const nextConfig = {
 	output: "export",
 	// Static export for Cloudflare Pages - avoids Contentlayer 500s on Workers
-	pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
-	experimental: {
-		// mdxRs: true, // Disabled - causes app-page-turbo.runtime.prod.js ENOENT with OpenNext Cloudflare
-	},
-	compress: true,
-	productionBrowserSourceMaps: false,
 	poweredByHeader: false,
 	webpack(config) {
 		// Contentlayer loads its generated data through a dynamic import that
@@ -26,13 +20,6 @@ const nextConfig = {
 	images: {
 		// Static export has no image optimization server.
 		unoptimized: true,
-		formats: ["image/webp", "image/avif"],
-		remotePatterns: [
-			{
-				protocol: "https",
-				hostname: "**",
-			},
-		],
 	},
 };
 

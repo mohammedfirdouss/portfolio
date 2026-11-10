@@ -28,7 +28,8 @@ function extractToc(raw) {
 			.replace(/`([^`]+)`/g, "$1")
 			.replace(/\*\*([^*]+)\*\*/g, "$1")
 			.replace(/\*([^*]+)\*/g, "$1")
-			.replace(/_([^_]+)_/g, "$1")
+			// Only strip _emphasis_, not underscores inside names like K8S_SYNC.
+			.replace(/(^|[^\w])_([^_]+)_(?![\w])/g, "$1$2")
 			.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
 			.trim();
 
