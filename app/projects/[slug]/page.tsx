@@ -12,7 +12,6 @@ import {
 	repositoryUrl,
 } from "@/app/components/post-layout";
 import { allProjects } from "contentlayer/generated";
-import { withBasePath } from "@/app/lib/asset-path";
 import { CoverArt } from "@/app/components/cover-art";
 import { StatRow } from "@/app/components/field-notes";
 
@@ -78,7 +77,7 @@ export default async function PostPage({ params }: Props) {
 			/>
 			<div className="cover-band">
 				{project.banner ? (
-					<img src={withBasePath(project.banner)} alt={project.title} />
+					<img src={project.banner} alt={project.title} />
 				) : (
 					<CoverArt
 						seed={`project-${project.slug}`}
