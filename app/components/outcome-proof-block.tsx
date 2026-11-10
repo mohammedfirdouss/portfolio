@@ -51,9 +51,7 @@ export function OutcomeProofBlock({
 					(section) =>
 						section.items.length > 0 && (
 							<div key={section.title}>
-								<h2 className="proof-heading">
-									{section.title}
-								</h2>
+								<h2 className="proof-heading">{section.title}</h2>
 								<ul>
 									{section.items.map((item) => (
 										<li key={item}>{item}</li>

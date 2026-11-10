@@ -1,4 +1,3 @@
-import React from "react";
 import { allProjects } from "contentlayer/generated";
 import { ProjectList } from "@/app/components/project-list";
 
@@ -23,8 +22,8 @@ export default async function ProjectsPage() {
 		<div>
 			<h1 className="page-title">projects</h1>
 			<p className="mb-7">
-				Things I&apos;ve built, from production systems to hackathon builds
-				and quick experiments.
+				Things I&apos;ve built, from production systems to hackathon builds and
+				quick experiments.
 			</p>
 			<hr />
 

@@ -15,7 +15,11 @@ type Key = keyof typeof settings;
 type Prefs = { [K in Key]: (typeof settings)[K]["options"][number] };
 
 const keys = Object.keys(settings) as Key[];
-const defaults: Prefs = { font: "default", size: "default", spacing: "default" };
+const defaults: Prefs = {
+	font: "default",
+	size: "default",
+	spacing: "default",
+};
 
 // Must match the key and attribute names in the inline script in app/layout.tsx.
 const storageKey = "reading";
@@ -64,6 +68,7 @@ export function ReadingSettings() {
 			<summary className="link-button">reading settings</summary>
 			<div className="reading-settings__panel">
 				{keys.map((key) => (
+					// biome-ignore lint/a11y/useSemanticElements: a fieldset would bring default borders and legend layout
 					<div
 						key={key}
 						role="group"

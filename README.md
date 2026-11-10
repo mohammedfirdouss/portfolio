@@ -13,7 +13,7 @@ Dark mode follows the visitor's OS setting (`prefers-color-scheme`) unless they 
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) plus theme variables and article styles in `global.css`
 - **Content**: [Contentlayer](https://www.contentlayer.dev/) for MDX
 - **Package manager**: [Bun](https://bun.sh/)
-- **Formatter/Linter**: [Rome](https://rome.tools/)
+- **Formatter/Linter**: [Biome](https://biomejs.dev/)
 - **Deployment**: Cloudflare Pages, from a static export
 
 ## Getting Started
@@ -73,4 +73,4 @@ The `sync-github.yml` workflow runs this every Monday (or on demand) and opens a
 
 The site is a static export (`next build` → `out/`) deployed to Cloudflare Pages at [mohammedfirdous.fyi](https://mohammedfirdous.fyi) with `bun run deploy` (runs `wrangler pages deploy`).
 
-It deploys automatically on push to `master` via GitHub Actions (`.github/workflows/deploy.yml`). The old GitHub Pages URL only redirects to the new domain (`gh-pages.yml`). `ci.yml` runs the build on pull requests, and `preview.yml` deploys a preview for each pull request.
+It deploys automatically on push to `master` via GitHub Actions (`.github/workflows/deploy.yml`). The old GitHub Pages URL only redirects to the new domain (`gh-pages.yml`). `ci.yml` lints and builds pull requests, and `preview.yml` deploys a preview for each pull request.

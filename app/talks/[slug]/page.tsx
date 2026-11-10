@@ -66,7 +66,12 @@ export default async function TalkDetailPage({ params }: Props) {
 					}),
 					talk.event,
 					talk.url && !embedId && (
-						<a href={talk.url} target="_blank" rel="noopener noreferrer" className="prose-link">
+						<a
+							href={talk.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="prose-link"
+						>
 							watch
 						</a>
 					),
@@ -78,7 +83,12 @@ export default async function TalkDetailPage({ params }: Props) {
 				<div className="mb-7">
 					<YoutubeEmbed id={embedId} title={talk.title} start={embedStart} />
 					<p className="post-meta mt-2">
-						<a href={talk.url} target="_blank" rel="noopener noreferrer" className="prose-link">
+						<a
+							href={talk.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="prose-link"
+						>
 							watch on YouTube ↗
 						</a>
 					</p>

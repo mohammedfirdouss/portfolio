@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import { readFileSync } from "fs";
-import { join } from "path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { siteUrl } from "./site";
 
 export const ogSize = { width: 1200, height: 630 };

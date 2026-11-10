@@ -44,23 +44,21 @@ function existsInPublic(src: string) {
 }
 
 /**
- * A captioned image that can break out of the text column (`wide`).
+ * A captioned image.
  * If the file isn't in public/ yet it renders a marked slot in dev, saying
  * which photo goes there, and nothing at all in production.
- * Use in MDX: <Figure src="/photos/x.jpg" alt="..." caption="..." wide />
+ * Use in MDX: <Figure src="/photos/x.jpg" alt="..." caption="..." />
  */
 export function Figure({
 	src,
 	alt,
 	caption,
-	wide = false,
 }: {
 	src: string;
 	alt: string;
 	caption?: string;
-	wide?: boolean;
 }) {
-	const className = `field-figure${wide ? " field-figure--wide" : ""}`;
+	const className = "field-figure";
 
 	if (!existsInPublic(src)) {
 		if (!isDev) return null;
@@ -78,7 +76,6 @@ export function Figure({
 
 	return (
 		<figure className={className}>
-			{/* eslint-disable-next-line @next/next/no-img-element */}
 			<img src={withBasePath(src)} alt={alt} loading="lazy" />
 			{caption && <figcaption>{caption}</figcaption>}
 		</figure>
@@ -105,11 +102,13 @@ export function Portrait({ src, alt }: { src: string; alt: string }) {
 	if (!existsInPublic(src)) {
 		if (!isDev) return null;
 		return (
-			<div className="portrait portrait--missing" title={`Photo needed: public${src}`}>
+			<div
+				className="portrait portrait--missing"
+				title={`Photo needed: public${src}`}
+			>
 				photo
 			</div>
 		);
 	}
-	// eslint-disable-next-line @next/next/no-img-element
 	return <img src={withBasePath(src)} alt={alt} className="portrait" />;
 }

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import { readFileSync } from "fs";
-import { join } from "path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { siteUrl } from "./lib/site";
 
 export const dynamic = "force-static";
@@ -9,9 +9,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function Image() {
-	const profileImg = readFileSync(
-		join(process.cwd(), "assets/profile.png"),
-	);
+	const profileImg = readFileSync(join(process.cwd(), "assets/profile.png"));
 	const profileSrc = `data:image/png;base64,${profileImg.toString("base64")}`;
 
 	return new ImageResponse(

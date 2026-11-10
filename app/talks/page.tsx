@@ -17,9 +17,9 @@ export default function TalksPage() {
 		<div>
 			<h1 className="page-title">talks</h1>
 			<p className="mb-7">
-				I talk about cloud, AWS and serverless, and lately about open source
-				and how mentorship got me contributing to CNCF projects. If you&apos;d
-				like me to speak at your event, reach out on{" "}
+				I talk about cloud, AWS and serverless, and lately about open source and
+				how mentorship got me contributing to CNCF projects. If you&apos;d like
+				me to speak at your event, reach out on{" "}
 				<a
 					href="https://www.linkedin.com/in/mohammedfirdousaraoye/"
 					target="_blank"

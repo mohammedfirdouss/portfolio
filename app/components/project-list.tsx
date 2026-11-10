@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useRef } from "react";
-import { type Project } from "contentlayer/generated";
+import type { Project } from "contentlayer/generated";
 import { withBasePath } from "@/app/lib/asset-path";
 import { formatMonth, repositoryUrl } from "@/app/components/post-layout";
 
@@ -16,6 +16,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 	const preview = hovered ?? lastProjectRef.current;
 
 	return (
+		// biome-ignore lint/a11y/noStaticElementInteractions: only tracks the pointer for the decorative hover preview
 		<div onMouseMove={(e) => setMousePos({ x: e.clientX, y: e.clientY })}>
 			{projects.map((project) => (
 				<article
@@ -64,7 +65,9 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 					/>
 				) : preview ? (
 					<div className="w-64 rounded shadow-xl border border-[color:var(--rule)] bg-[color:var(--bg)] p-4">
-						<p className="text-sm font-semibold text-[color:var(--fg)]">{preview.title}</p>
+						<p className="text-sm font-semibold text-[color:var(--fg)]">
+							{preview.title}
+						</p>
 						<p className="text-xs text-[color:var(--muted)] mt-1 line-clamp-3">
 							{preview.description}
 						</p>

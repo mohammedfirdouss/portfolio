@@ -29,7 +29,7 @@ function useActiveHeading(toc: TocItem[]) {
 			{ rootMargin: "-96px 0px -70% 0px", threshold: 1.0 },
 		);
 
-		headingElements.forEach((el) => observer.observe(el));
+		for (const el of headingElements) observer.observe(el);
 		return () => observer.disconnect();
 	}, [toc]);
 
@@ -53,7 +53,6 @@ function TocList({
 				const isActive = item.slug === activeSlug;
 				return (
 					<li key={item.slug}>
-						{/* rome-ignore lint/a11y/useValidAnchor: real fragment link (in-page section nav) — onClick only closes the mobile TOC after navigating, doesn't replace href */}
 						<a
 							href={`#${item.slug}`}
 							onClick={onNavigate}
@@ -75,7 +74,7 @@ function TocList({
 	);
 }
 
-// Sticky sidebar version — used on wide (xl+) viewports.
+// Sticky sidebar version, used on wide (xl+) viewports.
 export function TableOfContents({ toc }: { toc: TocItem[] }) {
 	const activeSlug = useActiveHeading(toc);
 
@@ -89,7 +88,7 @@ export function TableOfContents({ toc }: { toc: TocItem[] }) {
 	);
 }
 
-// Collapsible version — used below the xl breakpoint, where there's no
+// Collapsible version, used below the xl breakpoint, where there's no
 // room for a fixed sidebar.
 export function MobileTableOfContents({ toc }: { toc: TocItem[] }) {
 	const activeSlug = useActiveHeading(toc);

@@ -37,9 +37,7 @@ export default async function TagPage({ params }: Props) {
 					← tags
 				</Link>
 			</div>
-			<h1 className="page-title">
-				{entry.label}
-			</h1>
+			<h1 className="page-title">{entry.label}</h1>
 			{posts.map((post) => {
 				const isExternal = !!post.url;
 				const href = post.url || `/blog/${post.slug}`;

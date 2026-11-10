@@ -63,7 +63,12 @@ export default async function PostPage({ params }: Props) {
 					project.date && formatMonth(project.date),
 					project.role,
 					project.repository && (
-						<a href={repositoryUrl(project.repository)} target="_blank" rel="noopener noreferrer" className="prose-link">
+						<a
+							href={repositoryUrl(project.repository)}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="prose-link"
+						>
 							source
 						</a>
 					),
@@ -77,7 +82,11 @@ export default async function PostPage({ params }: Props) {
 				) : (
 					<CoverArt
 						seed={`project-${project.slug}`}
-						label={project.date ? new Date(project.date).getUTCFullYear().toString() : undefined}
+						label={
+							project.date
+								? new Date(project.date).getUTCFullYear().toString()
+								: undefined
+						}
 					/>
 				)}
 			</div>

@@ -114,7 +114,12 @@ export function CoverArt({
 			/>
 			<circle cx={mx} cy={my} r="11" className="cover-art__marker" />
 			{label && (
-				<text x={W - 14} y={H - 14} textAnchor="end" className="cover-art__label">
+				<text
+					x={W - 14}
+					y={H - 14}
+					textAnchor="end"
+					className="cover-art__label"
+				>
 					{label}
 				</text>
 			)}

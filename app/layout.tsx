@@ -1,7 +1,7 @@
 import "../global.css";
 import LocalFont from "next/font/local";
 import Script from "next/script";
-import { Metadata, Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { Navigation } from "./components/nav";
 import Footer from "./components/footer";
 import { siteUrl } from "./lib/site";

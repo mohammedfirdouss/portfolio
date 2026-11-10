@@ -51,7 +51,12 @@ export default async function DiagramDetailPage({ params }: Props) {
 				meta={[
 					item.date && formatMonth(item.date),
 					item.repository && (
-						<a href={repositoryUrl(item.repository)} target="_blank" rel="noopener noreferrer" className="prose-link">
+						<a
+							href={repositoryUrl(item.repository)}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="prose-link"
+						>
 							source
 						</a>
 					),

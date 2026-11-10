@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import {
+	useEffect,
+	useId,
+	useRef,
+	useState,
+	type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import { useRouter } from "next/navigation";
 
 type SearchItem = {
@@ -49,7 +55,10 @@ export function SearchTrigger() {
 				setActiveIndex(0);
 				return;
 			}
-			if ((e.key === "/" && !isTyping) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
+			if (
+				(e.key === "/" && !isTyping) ||
+				((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")
+			) {
 				e.preventDefault();
 				setOpen(true);
 				inputRef.current?.focus();
@@ -98,7 +107,8 @@ export function SearchTrigger() {
 			.slice(0, 20);
 	})();
 
-	const active = results.length === 0 ? -1 : Math.min(activeIndex, results.length - 1);
+	const active =
+		results.length === 0 ? -1 : Math.min(activeIndex, results.length - 1);
 
 	useEffect(() => {
 		if (!open || active < 0) return;
@@ -160,10 +170,16 @@ export function SearchTrigger() {
 		const first = focusable[0];
 		const last = focusable[focusable.length - 1];
 		const current = document.activeElement;
-		if (e.shiftKey && (current === first || !dialogRef.current.contains(current))) {
+		if (
+			e.shiftKey &&
+			(current === first || !dialogRef.current.contains(current))
+		) {
 			e.preventDefault();
 			last.focus();
-		} else if (!e.shiftKey && (current === last || !dialogRef.current.contains(current))) {
+		} else if (
+			!e.shiftKey &&
+			(current === last || !dialogRef.current.contains(current))
+		) {
 			e.preventDefault();
 			first.focus();
 		}
@@ -212,7 +228,9 @@ export function SearchTrigger() {
 								aria-autocomplete="list"
 								aria-expanded={results.length > 0}
 								aria-controls={listboxId}
-								aria-activedescendant={active >= 0 ? optionId(active) : undefined}
+								aria-activedescendant={
+									active >= 0 ? optionId(active) : undefined
+								}
 								autoComplete="off"
 								spellCheck={false}
 								className="flex-1 outline-none bg-transparent text-[color:var(--fg)] text-base"
@@ -223,17 +241,24 @@ export function SearchTrigger() {
 						</div>
 						<div className="max-h-96 overflow-y-auto">
 							{items === null ? (
-								<div className="px-4 py-6 text-sm text-[color:var(--muted)]" role="status">
+								<div
+									className="px-4 py-6 text-sm text-[color:var(--muted)]"
+									role="status"
+								>
 									Loading…
 								</div>
 							) : results.length === 0 ? (
-								<div className="px-4 py-6 text-sm text-[color:var(--muted)]" role="status">
+								<div
+									className="px-4 py-6 text-sm text-[color:var(--muted)]"
+									role="status"
+								>
 									No matches.
 								</div>
 							) : null}
 							<div id={listboxId} role="listbox" aria-label="Search results">
 								{results.map((item, index) => (
-									// rome-ignore lint/a11y/useKeyWithClickEvents: arrow keys and Enter are handled on the search input (combobox pattern)
+									// biome-ignore lint/a11y/useKeyWithClickEvents: arrow keys and Enter are handled on the search input (combobox pattern)
+									// biome-ignore lint/a11y/useFocusableInteractive: options are reached with aria-activedescendant, focus stays on the input
 									<div
 										key={`${item.type}-${item.href}`}
 										id={optionId(index)}
@@ -256,7 +281,8 @@ export function SearchTrigger() {
 											</span>
 											{item.external && (
 												<span className="text-[color:var(--muted)] text-xs">
-													↗<span className="sr-only"> (opens in a new tab)</span>
+													↗
+													<span className="sr-only"> (opens in a new tab)</span>
 												</span>
 											)}
 										</div>

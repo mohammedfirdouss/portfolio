@@ -9,8 +9,8 @@
  * Set GITHUB_TOKEN env var to avoid rate limits (60 req/hr unauthenticated).
  */
 
-import { readdir, readFile, writeFile } from "fs/promises";
-import { join } from "path";
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 
 const GITHUB_USER = "mohammedfirdouss";
 const PROJECTS_DIR = join(process.cwd(), "content/projects");
@@ -31,6 +31,7 @@ const IGNORED_REPOS = new Set([
 	"open-source-contributions",
 	"github-docs-example",
 	"free-genai-bootcamp-2025",
+	"orderbook",
 ]);
 const CHECK_DATES = process.argv.includes("--check-dates");
 
@@ -51,7 +52,7 @@ async function fetchAllRepos(): Promise<GithubRepo[]> {
 		"User-Agent": "portfolio-sync-script",
 	};
 	if (process.env.GITHUB_TOKEN) {
-		headers["Authorization"] = `Bearer ${process.env.GITHUB_TOKEN}`;
+		headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 	}
 
 	const repos: GithubRepo[] = [];
@@ -62,7 +63,8 @@ async function fetchAllRepos(): Promise<GithubRepo[]> {
 			`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&page=${page}&sort=pushed`,
 			{ headers },
 		);
-		if (!res.ok) throw new Error(`GitHub API error: ${res.status} ${await res.text()}`);
+		if (!res.ok)
+			throw new Error(`GitHub API error: ${res.status} ${await res.text()}`);
 		const data = (await res.json()) as GithubRepo[];
 		if (data.length === 0) break;
 		repos.push(...data);
@@ -78,7 +80,10 @@ async function fetchAllRepos(): Promise<GithubRepo[]> {
 async function getExistingRepos(): Promise<
 	Map<string, { file: string; date: string; published: boolean }>
 > {
-	const map = new Map<string, { file: string; date: string; published: boolean }>();
+	const map = new Map<
+		string,
+		{ file: string; date: string; published: boolean }
+	>();
 
 	for (const dir of CONTENT_DIRS) {
 		for (const file of await readdir(dir)) {
@@ -158,7 +163,9 @@ async function main() {
 			if (repo.description) console.log(`    "${repo.description}"`);
 			console.log(`    pushed: ${repo.pushed_at.split("T")[0]}`);
 		}
-		console.log("\n  These are drafts (published: false). Edit and set published: true when ready.");
+		console.log(
+			"\n  These are drafts (published: false). Edit and set published: true when ready.",
+		);
 	}
 
 	// ── Stale dates ────────────────────────────────────────────────────────────
@@ -168,7 +175,7 @@ async function main() {
 
 		for (const repo of repos) {
 			const entry = existing.get(repo.full_name.toLowerCase());
-			if (!entry || !entry.published) continue;
+			if (!entry?.published) continue;
 
 			const githubDate = repo.pushed_at.split("T")[0];
 			if (entry.date && githubDate > entry.date) {
@@ -182,11 +189,17 @@ async function main() {
 		if (staleCount === 0) {
 			console.log("✓ All project dates are up to date.");
 		} else {
-			console.log(`\n  ${staleCount} project(s) with a newer GitHub push date.`);
-			console.log("  Update the date: field in each file if the change is worth surfacing.");
+			console.log(
+				`\n  ${staleCount} project(s) with a newer GitHub push date.`,
+			);
+			console.log(
+				"  Update the date: field in each file if the change is worth surfacing.",
+			);
 		}
 	} else {
-		console.log("Tip: run with --check-dates to see projects with stale push dates.");
+		console.log(
+			"Tip: run with --check-dates to see projects with stale push dates.",
+		);
 	}
 
 	console.log();

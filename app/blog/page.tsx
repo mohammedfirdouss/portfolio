@@ -25,8 +25,8 @@ export default async function BlogPage() {
 		<div>
 			<h1 className="page-title">blog</h1>
 			<p className="mb-7">
-				Writing on cloud infrastructure, AI systems and open source. Some
-				pieces are cross-posted from dev.to or Medium.
+				Writing on cloud infrastructure, AI systems and open source. Some pieces
+				are cross-posted from dev.to or Medium.
 			</p>
 			{sorted.map((post, index) => {
 				const showYear = !isSameYear(
@@ -78,7 +78,10 @@ export default async function BlogPage() {
 								{post.tags?.map((tag, i) => (
 									<Fragment key={tag}>
 										{i > 0 && ", "}
-										<Link href={`/tags/${slugifyTag(tag)}`} className="prose-link">
+										<Link
+											href={`/tags/${slugifyTag(tag)}`}
+											className="prose-link"
+										>
 											{tag}
 										</Link>
 									</Fragment>

@@ -2,10 +2,7 @@ const defaultTheme = require("tailwindcss/defaultTheme");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-	content: [
-		"./app/**/*.{js,ts,jsx,tsx,css}",
-		"content/**/*.mdx",
-	],
+	content: ["./app/**/*.{js,ts,jsx,tsx,css}", "content/**/*.mdx"],
 
 	theme: {
 		extend: {

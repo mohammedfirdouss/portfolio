@@ -54,7 +54,7 @@ It loads manifests from Git, creates copies of all workloads with a `-canary` su
 
 ![Canary rollout stage log applying manifests to cluster-eu and cluster-us](/blog/pipecd-multicluster-part-1/swcu1ppt38ltw87wwbol.webp)
 
-![Canary rollout success — deploy targets: cluster-eu + cluster-us](/blog/pipecd-multicluster-part-1/0lfhrddbu6r3mt01tlrs.webp)
+![Canary rollout success, deploy targets: cluster-eu + cluster-us](/blog/pipecd-multicluster-part-1/0lfhrddbu6r3mt01tlrs.webp)
 
 ---
 
@@ -68,7 +68,7 @@ One thing worth noting: the query is scoped strictly to canary-labelled resource
 
 ![K8S_CANARY_CLEAN stage log deleting simple-canary resources from both clusters](/blog/pipecd-multicluster-part-1/6vzb1fikt47ax3z53bjy.webp)
 
-![K8S_CANARY_ROLLOUT → K8S_CANARY_CLEAN pipeline — both stages green on cluster-eu and cluster-us](/blog/pipecd-multicluster-part-1/5980a6b46dtiqv9oetz7.webp)
+![K8S_CANARY_ROLLOUT → K8S_CANARY_CLEAN pipeline, both stages green on cluster-eu and cluster-us](/blog/pipecd-multicluster-part-1/5980a6b46dtiqv9oetz7.webp)
 
 ---
 
@@ -103,10 +103,10 @@ You compare canary vs baseline, same number of pods, same traffic conditions. If
 The key difference from every other rollout stage is one line of code. Canary and primary load manifests from the new Git commit (`TargetDeploymentSource`). Baseline loads from what's currently running (`RunningDeploymentSource`):
 
 ```go
-// canary.go — new version
+// canary.go: new version
 manifests, err := p.loadManifests(ctx, ..., &input.Request.TargetDeploymentSource, ...)
 
-// baseline.go — current version
+// baseline.go: current version
 manifests, err := p.loadManifests(ctx, ..., &input.Request.RunningDeploymentSource, ...)
 ```
 

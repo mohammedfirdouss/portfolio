@@ -17,8 +17,6 @@ const ZoomImage = ({
 	...props
 }: React.ImgHTMLAttributes<HTMLImageElement>) => (
 	<Zoom>
-		{/* eslint-disable-next-line @next/next/no-img-element */}
-		{/* rome-ignore lint/a11y/useAltText: alt is author-provided per-image via MDX ![alt](src) syntax, not a static value Rome can verify */}
 		<img
 			className={clsx("cursor-zoom-in", className)}
 			alt={alt || ""}
