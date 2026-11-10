@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { Fragment } from "react";
 import { navigationLinks as navLinks } from "./navigation-links";
 import { newsletterUrl } from "../lib/site";
-import { withBasePath } from "../lib/asset-path";
 
 export const Navigation: React.FC = () => {
 	const pathname = usePathname();
@@ -27,7 +26,7 @@ export const Navigation: React.FC = () => {
 						subscribe
 					</a>
 				) : (
-					<a href={withBasePath("/rss.xml")}>subscribe</a>
+					<a href="/rss.xml">subscribe</a>
 				)}
 				{navLinks.map((link) => (
 					<Fragment key={link.href}>

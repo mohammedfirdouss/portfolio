@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { allDiagrams } from "contentlayer/generated";
-import { withBasePath } from "@/app/lib/asset-path";
 import { formatMonth } from "@/app/components/post-layout";
 
 export const metadata = {
@@ -34,7 +33,7 @@ export default function DiagramsPage() {
 							aria-hidden="true"
 						>
 							<img
-								src={withBasePath(diagram.screenshot)}
+								src={diagram.screenshot}
 								alt=""
 								loading="lazy"
 								className="w-full h-40 object-cover object-top hover:opacity-90 transition-opacity"

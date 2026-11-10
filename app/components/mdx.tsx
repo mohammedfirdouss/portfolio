@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useMDXComponent } from "next-contentlayer/hooks";
 import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
-import { withBasePath } from "@/app/lib/asset-path";
 import { Figure, Note } from "@/app/components/field-notes";
 
 function clsx(...args: (string | undefined | null | false)[]): string {
@@ -21,7 +20,7 @@ const ZoomImage = ({
 			className={clsx("cursor-zoom-in", className)}
 			alt={alt || ""}
 			loading="lazy"
-			src={typeof src === "string" ? withBasePath(src) : src}
+			src={src}
 			{...props}
 		/>
 	</Zoom>

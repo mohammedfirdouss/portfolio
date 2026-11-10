@@ -2,7 +2,6 @@
 // components: they render at build time and ship no JS.
 import fs from "node:fs";
 import path from "node:path";
-import { withBasePath } from "@/app/lib/asset-path";
 
 type Stat = { value: string; label: string };
 
@@ -76,7 +75,7 @@ export function Figure({
 
 	return (
 		<figure className={className}>
-			<img src={withBasePath(src)} alt={alt} loading="lazy" />
+			<img src={src} alt={alt} loading="lazy" />
 			{caption && <figcaption>{caption}</figcaption>}
 		</figure>
 	);
@@ -110,5 +109,5 @@ export function Portrait({ src, alt }: { src: string; alt: string }) {
 			</div>
 		);
 	}
-	return <img src={withBasePath(src)} alt={alt} className="portrait" />;
+	return <img src={src} alt={alt} className="portrait" />;
 }

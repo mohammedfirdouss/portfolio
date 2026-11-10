@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState, useRef } from "react";
 import type { Project } from "contentlayer/generated";
-import { withBasePath } from "@/app/lib/asset-path";
 import { formatMonth, repositoryUrl } from "@/app/components/post-layout";
 
 export function ProjectList({ projects }: { projects: Project[] }) {
@@ -59,7 +58,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 			>
 				{preview?.banner ? (
 					<img
-						src={withBasePath(preview.banner)}
+						src={preview.banner}
 						alt={preview.title}
 						className="w-72 h-44 object-cover rounded-xl shadow-xl border border-[color:var(--rule)]"
 					/>

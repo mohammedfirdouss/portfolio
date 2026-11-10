@@ -18,8 +18,6 @@ type SearchItem = {
 	external?: boolean;
 };
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 const FOCUSABLE =
 	'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -70,7 +68,7 @@ export function SearchTrigger() {
 
 	useEffect(() => {
 		if (open && items === null) {
-			fetch(`${basePath}/search-index.json`)
+			fetch("/search-index.json")
 				.then((res) => res.json())
 				.then(setItems)
 				.catch(() => setItems([]));

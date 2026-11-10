@@ -1,7 +1,6 @@
 import { allExperiences } from "contentlayer/generated";
 import { Mdx } from "@/app/components/mdx";
 import { PhotoStrip } from "@/app/components/field-notes";
-import { withBasePath } from "@/app/lib/asset-path";
 
 export const metadata = {
 	title: "Experience",
@@ -43,11 +42,7 @@ export default function ExperiencePage() {
 							<h2 className="post-title">{exp.role}</h2>
 							<p className="post-meta !mb-0">
 								{exp.logo && (
-									<img
-										src={withBasePath(exp.logo)}
-										alt=""
-										className="company-logo"
-									/>
+									<img src={exp.logo} alt="" className="company-logo" />
 								)}
 								{exp.companyUrl ? (
 									<a

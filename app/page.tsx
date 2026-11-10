@@ -13,7 +13,6 @@ import { postLinks, type ExternalLink } from "./lib/posts";
 import { CoverArt } from "./components/cover-art";
 import { Portrait } from "./components/field-notes";
 import { ScrollRow } from "./components/scroll-row";
-import { withBasePath } from "./lib/asset-path";
 
 type Entry = {
 	key: string;
@@ -301,11 +300,7 @@ export default function Home() {
 							<p className="experience-row">
 								<span className="experience-role">
 									{exp.logo && (
-										<img
-											src={withBasePath(exp.logo)}
-											alt=""
-											className="company-logo"
-										/>
+										<img src={exp.logo} alt="" className="company-logo" />
 									)}
 									{exp.role},{" "}
 									{exp.companyUrl ? (
