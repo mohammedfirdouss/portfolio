@@ -1,0 +1,57 @@
+---
+title: Kafka Failure Drills
+description: A 3-broker Kafka cluster on Kubernetes, broken on purpose in three ways, with what actually happened and a runbook for each.
+stats:
+  - value: "~25s"
+    label: "to get back in sync after losing 1 of 3 brokers, with no errors"
+  - value: "2,403"
+    label: "messages of consumer lag, cleared in under 18s"
+  - value: "1,079"
+    label: "writes rejected rather than stored on a single broker"
+date: "2026-11-16"
+highlight: "Kafka on Kubernetes, broken on purpose three ways. Each drill has the real output and a runbook."
+role: "Solo, end to end"
+problem: "Kafka's failure behaviour is easy to read about and hard to trust until you've watched it. What does a producer actually see when a broker dies, and when does Kafka refuse writes instead of risking them?"
+featured: true
+repository: mohammedfirdouss/kafka-failure-drills
+published: true
+outcomes:
+  - Showed that losing one broker of three is a non-event with replication factor 3 and min.insync.replicas=2. Every partition was under-replicated, one leader failed over, and there was one 503 ms latency spike and no errors.
+  - Measured consumer lag growing at about 50 messages a second to 2,403 while the consumer was stopped for about 70 seconds. The producer was unaffected, and the consumer caught up in under 18 seconds.
+  - Showed Kafka choosing safety over availability. With two brokers gone it returned NOT_ENOUGH_REPLICAS 1,079 times and rejected writes for about 3.5 minutes, then recovered fully when the brokers returned.
+roleHighlights:
+  - I set up the cluster on kind with the Strimzi operator, running Kafka in KRaft mode with the controller and the brokers in separate pools, so killing brokers never breaks the metadata quorum.
+  - I wrote each drill as a script that breaks the cluster, records the real output and restores it, with a runbook beside it.
+  - I ran a steady 50 messages a second with acks=all and a 10-second delivery timeout, so failures show up quickly.
+proofLinks:
+  - label: Repository
+    href: https://github.com/mohammedfirdouss/kafka-failure-drills
+  - label: "Runbook: not enough replicas"
+    href: https://github.com/mohammedfirdouss/kafka-failure-drills/blob/main/drills/03-not-enough-replicas/runbook.md
+---
+
+The cluster has one KRaft controller and three brokers. The `orders` topic has 3 partitions, replication factor 3 and `min.insync.replicas=2`. A producer writes 50 messages a second and one consumer reads them.
+
+## The three drills
+
+| Drill | What I broke | What happened |
+| --- | --- | --- |
+| Broker down | Killed 1 of 3 brokers | All partitions under-replicated, one leader failed over, one 503 ms latency spike, no errors. Back in sync in about 25 s. |
+| Consumer lag | Stopped the consumer for about 70 s | Lag grew to 2,403. The producer was unaffected. Caught up in under 18 s. |
+| Not enough replicas | Killed 2 of 3 brokers | `NOT_ENOUGH_REPLICAS` 1,079 times. Writes rejected for about 3.5 min, then full recovery. |
+
+## What I learned
+
+<Note>`acks=all` means the producer waits for every in-sync replica. `min.insync.replicas=2` means Kafka refuses the write if fewer than two replicas are in sync.</Note>
+
+One broker down is a non-event at this replication setting. The alert to watch is `UnderReplicatedPartitions`, not producer errors.
+
+Lag is a consumer problem, not a broker problem. Kafka holds the data, so the question is whether consumers catch up before retention deletes it.
+
+`acks=all` with `min.insync.replicas` trades availability for safety. With two brokers gone, Kafka refused writes instead of keeping a single copy, so the producer has to handle that failure.
+
+After recovery, leadership is uneven. Returning brokers come back as followers, and Kafka moves leaders back on its own every five minutes, or you can force it with a preferred leader election.
+
+## Running it
+
+It needs Docker with about 6 GB of RAM, kind and kubectl. One script brings up the cluster, Strimzi, Kafka and the traffic. Each drill folder has `break.sh`, the `output.txt` from a real run and `runbook.md`.
