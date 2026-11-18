@@ -7,7 +7,7 @@ stats:
   - value: "2,403"
     label: "messages of consumer lag, cleared in under 18s"
   - value: "1,079"
-    label: "writes rejected rather than stored on a single broker"
+    label: "NOT_ENOUGH_REPLICAS errors returned, rather than storing writes on one broker"
 date: "2026-11-16"
 highlight: "Kafka on Kubernetes, broken on purpose three ways. Each drill has the real output and a runbook."
 role: "Solo, end to end"
@@ -21,7 +21,7 @@ outcomes:
   - Showed Kafka choosing safety over availability. With two brokers gone it returned NOT_ENOUGH_REPLICAS 1,079 times and rejected writes for about 3.5 minutes, then recovered fully when the brokers returned.
 roleHighlights:
   - I set up the cluster on kind with the Strimzi operator, running Kafka in KRaft mode with the controller and the brokers in separate pools, so killing brokers never breaks the metadata quorum.
-  - I wrote each drill as a script that breaks the cluster, records the real output and restores it, with a runbook beside it.
+  - I wrote each drill as a script that breaks the cluster, and kept the output of a real run and a runbook beside it.
   - I ran a steady 50 messages a second with acks=all and a 10-second delivery timeout, so failures show up quickly.
 proofLinks:
   - label: Repository
