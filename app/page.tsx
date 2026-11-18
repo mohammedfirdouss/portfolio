@@ -244,8 +244,8 @@ export default function Home() {
 					<Link href="/projects/Eto" className="prose-link">
 						tenancy-rights tool
 					</Link>{" "}
-					that refuses to answer without citing the law. I&apos;ve also won
-					three hackathons.
+					that refuses to answer without citing the law. I&apos;ve also placed
+					in three hackathons, winning two.
 				</p>
 			</div>
 			<hr />
