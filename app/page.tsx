@@ -240,12 +240,16 @@ export default function Home() {
 					<Link href="/projects/Netpulse" className="prose-link">
 						network prober
 					</Link>{" "}
-					tested against real injected faults, and a{" "}
-					<Link href="/projects/Eto" className="prose-link">
-						tenancy-rights tool
+					tested against real injected faults, a{" "}
+					<Link href="/projects/KafkaFailureDrills" className="prose-link">
+						Kafka cluster
 					</Link>{" "}
-					that refuses to answer without citing the law. I&apos;ve also placed
-					in three hackathons, winning two.
+					broken on purpose three ways, and a{" "}
+					<Link href="/projects/DeployWindowOperator" className="prose-link">
+						Kubernetes operator
+					</Link>{" "}
+					that holds deploys outside agreed hours. I&apos;ve also placed in
+					three hackathons, winning two.
 				</p>
 			</div>
 			<hr />
