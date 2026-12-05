@@ -15,12 +15,12 @@ project: PipeCD
 repository: pipe-cd/pipecd
 featured: true
 outcomes:
-  - Shipped progressive delivery (canary, primary, baseline and traffic routing) across multiple Kubernetes clusters.
+  - Shipped progressive delivery (canary, primary, baseline and traffic routing) across several Kubernetes clusters.
   - Added per-target deploy statuses to the plugin SDK, so operators can see which cluster failed.
   - Brought the plugin to release standard with docs and a README.
 roleHighlights:
   - I was the LFX Mentee for the multi-cluster plugin (LFX Mentorship Term 1, 2026).
-  - I designed and implemented the stages, fixes and SDK changes in more than 30 merged PRs.
+  - I designed and built the stages, fixes and SDK changes in more than 30 merged PRs.
   - I wrote the plugin's announcement post on the PipeCD blog.
 proofLinks:
   - label: LFX Mentorship issue #6446
@@ -39,7 +39,7 @@ I built out the `kubernetes_multicluster` plugin for PipeCD as my LFX Mentorship
 
 <Note>Canary is the new version on a small slice of traffic. Baseline is the old version at the same small scale, so the two can be compared fairly before the primary rollout.</Note>
 
-I implemented the core deployment stages one at a time:
+I built the core deployment stages one at a time:
 
 - **Canary:** rollout and clean ([#6583](https://github.com/pipe-cd/pipecd/pull/6583), [#6589](https://github.com/pipe-cd/pipecd/pull/6589))
 - **Primary:** rollout ([#6591](https://github.com/pipe-cd/pipecd/pull/6591))
@@ -55,7 +55,7 @@ I implemented the core deployment stages one at a time:
 - Fixed rollback variant cleanup and added pruning of orphaned resources on rollback ([#6660](https://github.com/pipe-cd/pipecd/pull/6660), [#6748](https://github.com/pipe-cd/pipecd/pull/6748))
 - Made strategy selection multi-target aware ([#6672](https://github.com/pipe-cd/pipecd/pull/6672))
 - Fixed livestate drift detection and resource filtering ([#6673](https://github.com/pipe-cd/pipecd/pull/6673), [#6783](https://github.com/pipe-cd/pipecd/pull/6783))
-- Implemented plan preview, and later applied per-target kustomize settings to it ([#6685](https://github.com/pipe-cd/pipecd/pull/6685), [#7437](https://github.com/pipe-cd/pipecd/pull/7437))
+- Built plan preview, and later applied per-target kustomize settings to it ([#6685](https://github.com/pipe-cd/pipecd/pull/6685), [#7437](https://github.com/pipe-cd/pipecd/pull/7437))
 - Added config hashing for StatefulSets and DaemonSets, and health status for DaemonSets, ReplicaSets and Pods ([#6697](https://github.com/pipe-cd/pipecd/pull/6697), [#6807](https://github.com/pipe-cd/pipecd/pull/6807))
 
 ## Configuration

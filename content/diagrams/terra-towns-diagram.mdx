@@ -5,7 +5,7 @@ summary: "Static site with CloudFront, S3, and Terraform."
 screenshot: "/terratowns.webp"
 ---
 
-This diagram explains the cloud architecture for the Terra Towns project.
+The cloud architecture behind Terra Towns.
 
 ![Terra Towns cloud architecture](/terratowns.webp)
 
@@ -13,7 +13,7 @@ This diagram explains the cloud architecture for the Terra Towns project.
 
 ## Architectural Overview
 
-The Terra Towns architecture is built to be simple and scalable. It uses AWS services plus Terraform to manage the infrastructure.
+Terra Towns is kept simple: a few AWS services, managed with Terraform.
 
 -   **Content Delivery:** Amazon CloudFront works as the content delivery network (CDN). It caches the website content at locations around the world, so users get fast access wherever they are.
 -   **Website Hosting:** The website is a static site stored in an Amazon S3 bucket. This is a reliable, low-cost way to host a website that does not need a traditional server.
@@ -21,7 +21,7 @@ The Terra Towns architecture is built to be simple and scalable. It uses AWS ser
 
 ## Why This Architecture?
 
-This design was chosen because it is efficient and reliable:
+Why this design:
 
 -   **High Availability:** S3 and CloudFront are both highly available services, so the website stays reachable.
 -   **Global Scale:** CloudFront runs a global network, so the platform can serve users worldwide with low latency.

@@ -1,6 +1,6 @@
 ---
 title: SmartKey
-description: A key-management platform that replaced the paper logbook at the University of Lagos Senate Building with real-time tracking, an immutable audit trail, and AI-assisted security.
+description: A key-management platform that replaced the paper logbook at the University of Lagos Senate Building with real-time tracking, an audit trail that can't be altered, and AI security checks.
 date: "2026-08-01"
 highlight: "Replaced the paper key logbook at the University of Lagos Senate Building with real-time tracking, an audit trail nobody can alter, and AI that flags a mismatched signature."
 stats:
@@ -19,12 +19,12 @@ banner: /smartkey-landing.webp
 screenshot: /smartkey-cso-dashboard.webp
 outcomes:
   - Cut key processing time by up to 50% by building a backend of 40+ Next.js API routes and 25+ Postgres RPCs on Supabase.
-  - Automated risk detection and reporting for security staff by integrating 3 AI features - rule-based risk scoring, Gemini shift reports, and signature verification.
-  - Achieved zero missing or altered records by writing every state change and its audit entry in one atomic database transaction.
+  - "Automated risk detection and reporting for security staff by adding 3 AI features: rule-based risk scoring, Gemini shift reports and signature verification."
+  - Achieved zero missing or altered records by writing every state change and its audit entry in one database transaction.
 roleHighlights:
-  - I designed and built the backend - API routes, transactional Postgres RPCs, and Row-Level Security across all database tables.
-  - I built the AI security layer, including pixel-level signature verification and Gemini-generated shift reports with a deterministic fallback.
-  - I implemented four role-specific dashboards for security officers, deans, verifiers, and staff requesters.
+  - "I designed and built the backend: API routes, transactional Postgres RPCs, and Row-Level Security on every database table."
+  - I built the AI security layer, including pixel-level signature verification and Gemini-written shift reports with a plain-code fallback.
+  - I built four dashboards, one each for security officers, deans, verifiers and staff requesters.
 proofLinks:
   - label: Repository
     href: https://github.com/ayobami11/smartkey

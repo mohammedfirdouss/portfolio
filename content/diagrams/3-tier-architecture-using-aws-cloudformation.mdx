@@ -5,7 +5,7 @@ summary: "Web, app, and database tiers on AWS, automated with CloudFormation."
 screenshot: "/3-tier.webp"
 ---
 
-This diagram explains a classic 3-tier web architecture. It is a common pattern for building solid, scalable applications. This version runs on AWS and is automated with CloudFormation.
+A classic 3-tier web architecture, running on AWS and built with CloudFormation.
 
 ![Diagram of a 3-tier AWS architecture: public ALB and web tier, private app tier on EC2, and private RDS database across subnets](/3-tier.webp)
 
@@ -21,9 +21,9 @@ The 3-tier architecture splits the application into three separate layers:
 
 ## Why This Architecture?
 
-This design is a standard for enterprise applications for several reasons:
+Why this design is so common:
 
--   **Security:** The app and database layers sit in private subnets, so the internet cannot reach them directly. This greatly reduces the attack surface.
+-   **Security:** The app and database layers sit in private subnets, so the internet cannot reach them directly. That leaves far less open to attack.
 -   **Scalability:** Each layer scales on its own. If the app logic becomes a bottleneck, you can add more app servers without touching the other layers.
 -   **Maintainability:** Keeping the layers separate makes the application easier to build, update, and maintain. Different teams can work on different layers at the same time.
 -   **Automation:** AWS CloudFormation defines the infrastructure as code. Deployments become fast, reliable, and repeatable, and manual configuration errors go away.

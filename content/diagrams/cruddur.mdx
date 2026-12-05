@@ -5,7 +5,7 @@ summary: "Microblogging platform using VPC, Lambda, DynamoDB, and serverless des
 screenshot: "/cruddur-mohammed-firdous.webp"
 ---
 
-This section looks closely at the architecture of the Cruddur microblogging platform. The diagrams below show how the system uses modern cloud services to stay scalable, reliable, and low-cost.
+How Cruddur, a microblogging platform, is built on AWS. The diagrams show how it stays reliable and low-cost as it grows.
 
 ![Cruddur architecture overview](/cruddur-mohammed-firdous.webp)
 
@@ -37,7 +37,7 @@ This section looks closely at the architecture of the Cruddur microblogging plat
 
 ## Architectural Overview
 
-Cruddur is built as a modern, scalable, and low-cost web application. The user interface (frontend) is separate from the business logic (backend).
+Cruddur keeps the user interface (frontend) separate from the business logic (backend).
 
 -   The **frontend** is a React application that users open in their browser.
 -   The **backend** is a Python Flask application. It handles tasks like creating posts, managing user data, and sending messages. It runs in Docker containers on AWS Fargate, which manages the server infrastructure for you.
@@ -48,9 +48,9 @@ Cruddur is built as a modern, scalable, and low-cost web application. The user i
 
 ## Why This Architecture?
 
-This design was chosen for several key reasons:
+Why this design:
 
 -   **Scalability:** AWS Fargate and serverless parts let the application scale on its own to handle more users and traffic, with no manual work.
--   **Reliability:** Services run across multiple AWS Availability Zones and use managed services like RDS and DynamoDB. This keeps the application available even when parts fail.
+-   **Reliability:** Services run across several AWS Availability Zones and use managed services like RDS and DynamoDB. This keeps the application available even when parts fail.
 -   **Cost-Effectiveness:** With a serverless-first approach, you pay only for the resources you use. That costs less than running servers 24/7.
 -   **Maintainability:** With the frontend and backend separate, different teams can work on each one on its own. Containers keep the environment the same from development to production.

@@ -28,6 +28,6 @@ On a test cluster with three broken apps, it found each problem separately: a mi
 
 ## How it's built
 
-Five inspectors talk to the Kubernetes API and gather their findings into one evidence report. A prompt builder passes the report to an LLM through OpenRouter (Claude, GPT or DeepSeek), and the agent returns the root cause, a fix such as a kubectl command or a YAML change, and a confidence score. InsForge handles auth, investigation history and the live progress updates in the dashboard.
+Five inspectors talk to the Kubernetes API and gather their findings into one evidence report. A prompt builder passes the report to an LLM through OpenRouter (Claude, GPT or DeepSeek). The agent returns the root cause, a fix such as a kubectl command or a YAML change, and a confidence score. InsForge handles auth, investigation history and the live progress updates in the dashboard.
 
 ![Past investigations are saved with their root cause and confidence](/k8s-agent-history.webp)

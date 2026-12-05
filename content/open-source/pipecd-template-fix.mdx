@@ -20,7 +20,6 @@ PipeCD's analysis stage supports different strategies for monitoring deployments
 This mismatch meant:
 - Users saw confusing template variables in logs instead of real application names
 - Monitoring queries still contained raw template text like `{{ .App.Name }}`
-- The strategies behaved differently from each other, which broke user expectations
 - Debugging deployments was much harder because the template text carried no meaning
 
 ## My Solution
@@ -34,11 +33,9 @@ The fix was small and focused:
 - Updated the `THRESHOLD` strategy to call `renderQuery` before running queries
 - Updated the `PREVIOUS` strategy to call `renderQuery` before running queries
 - Made all analysis stage strategies behave the same way
-- No breaking changes - purely a bug fix that made things work as users expected
+- No breaking changes
 
 ## Review Process
-
-The review:
 
 **Warashi** (PipeCD maintainer) gave great guidance:
 - Filed the original issue describing the bug
@@ -53,9 +50,7 @@ The review:
 
 The fix makes all analysis strategies behave the same way:
 - Users now see real application names instead of `{{ .App.Name }}`
-- Monitoring queries run with real values (e.g., actual service names, namespaces)
-- All analysis strategies fill in templates in the same way
-- Debugging is easier for PipeCD users across all deployment strategies
+- Monitoring queries run with real values, such as service names and namespaces
 
 ## Community Recognition
 
