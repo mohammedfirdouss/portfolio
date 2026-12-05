@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Fragment } from "react";
 import { footerLinks } from "./navigation-links";
 import { SearchTrigger } from "./search-trigger";
 import { ThemeToggle } from "./theme-toggle";
@@ -29,31 +28,29 @@ const socialLinks = [
 	},
 ];
 
-const sep = <span aria-hidden="true"> │ </span>;
-
 export default function Footer() {
 	return (
 		<footer className="site-footer">
 			<hr />
-			<p>
-				{socialLinks.map((link, i) => (
-					<Fragment key={link.text}>
-						{i > 0 && sep}
-						<a href={link.href} target="_blank" rel="noopener noreferrer">
-							{link.text}
-						</a>
-					</Fragment>
+			<p className="site-footer__links">
+				{socialLinks.map((link) => (
+					<a
+						key={link.text}
+						href={link.href}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{link.text}
+					</a>
 				))}
 			</p>
-			<p>
+			<p className="site-footer__links">
 				{footerLinks.map((link) => (
-					<Fragment key={link.href}>
-						<Link href={link.href}>{link.name}</Link>
-						{sep}
-					</Fragment>
+					<Link key={link.href} href={link.href}>
+						{link.name}
+					</Link>
 				))}
 				<SearchTrigger />
-				{sep}
 				<ThemeToggle />
 			</p>
 			<p className="site-footer__meta">

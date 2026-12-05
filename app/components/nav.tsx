@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment } from "react";
 import { navigationLinks as navLinks } from "./navigation-links";
 import { newsletterUrl } from "../lib/site";
 
@@ -29,17 +28,13 @@ export const Navigation: React.FC = () => {
 					<a href="/rss.xml">subscribe</a>
 				)}
 				{navLinks.map((link) => (
-					<Fragment key={link.href}>
-						<span aria-hidden="true"> │ </span>
-						<Link
-							href={link.href}
-							aria-current={
-								pathname?.startsWith(link.href) ? "page" : undefined
-							}
-						>
-							{link.name}
-						</Link>
-					</Fragment>
+					<Link
+						key={link.href}
+						href={link.href}
+						aria-current={pathname?.startsWith(link.href) ? "page" : undefined}
+					>
+						{link.name}
+					</Link>
 				))}
 			</nav>
 			<hr />

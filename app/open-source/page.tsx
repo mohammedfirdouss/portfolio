@@ -1,5 +1,9 @@
-import Link from "next/link";
 import { allOpenSources, type OpenSource } from "contentlayer/generated";
+import {
+	EntryList,
+	formatShortMonth,
+	type RowEntry,
+} from "@/app/components/entry-list";
 
 export const metadata = {
 	title: "Open Source",
@@ -31,13 +35,7 @@ export default function OpenSourcePage() {
 				<section>
 					<h2 className="section-title">featured</h2>
 					<p className="post-meta">The ones I&apos;d show first.</p>
-					<div>
-						{featured.map((contrib) => (
-							<div key={contrib.slug}>
-								<ContributionRow contrib={contrib} />
-							</div>
-						))}
-					</div>
+					<EntryList entries={featured.map(toRow)} />
 					<hr />
 				</section>
 			)}
@@ -48,38 +46,19 @@ export default function OpenSourcePage() {
 					<p className="post-meta">
 						Smaller fixes, docs and earlier contributions.
 					</p>
-					<div>
-						{rest.map((contrib) => (
-							<div key={contrib.slug}>
-								<ContributionRow contrib={contrib} />
-							</div>
-						))}
-					</div>
+					<EntryList entries={rest.map(toRow)} />
 				</section>
 			)}
 		</div>
 	);
 }
 
-function ContributionRow({ contrib }: { contrib: OpenSource }) {
-	const meta = [
-		contrib.project,
-		contrib.date &&
-			new Date(contrib.date).toLocaleDateString("en-us", {
-				timeZone: "UTC",
-				year: "numeric",
-				month: "long",
-			}),
-	].filter(Boolean);
-
-	return (
-		<article>
-			<h3 className="post-title">
-				<Link href={`/open-source/${contrib.slug}`} className="prose-link">
-					{contrib.title}
-				</Link>
-			</h3>
-			<p className="post-meta">{meta.join(" │ ")}</p>
-		</article>
-	);
+function toRow(contrib: OpenSource): RowEntry {
+	return {
+		key: contrib.slug,
+		title: contrib.title,
+		href: `/open-source/${contrib.slug}`,
+		date: contrib.date && formatShortMonth(contrib.date),
+		note: contrib.project,
+	};
 }

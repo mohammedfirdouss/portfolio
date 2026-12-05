@@ -1,41 +1,23 @@
 import Link from "next/link";
-import { Fragment } from "react";
 import {
 	allProjects,
 	allBlogs,
 	allTalks,
 	allOpenSources,
 	allExperiences,
-	type Blog,
 } from "contentlayer/generated";
-import { slugifyTag } from "./lib/tags";
-import { postLinks, type ExternalLink } from "./lib/posts";
-import { CoverArt } from "./components/cover-art";
+import {
+	type CardEntry,
+	CompanyLogo,
+	EntryList,
+	formatShortDay,
+	formatShortMonth,
+	formatSpan,
+	type RowEntry,
+	WorkCard,
+} from "./components/entry-list";
 import { Portrait } from "./components/field-notes";
 import { ScrollRow } from "./components/scroll-row";
-
-type Entry = {
-	key: string;
-	title: string;
-	href: string;
-	date?: string;
-	dateStyle: "day" | "month";
-	// One-line result shown under the title (selected work only).
-	summary?: string;
-	// Headline number for the work card, e.g. { value: "1.9s", label: "..." }.
-	stat?: { value: string; label: string };
-	tags?: { label: string; href?: string }[];
-	links?: ExternalLink[];
-};
-
-function formatDate(date: string, style: Entry["dateStyle"]) {
-	return new Date(date).toLocaleDateString("en-us", {
-		timeZone: "UTC",
-		year: "numeric",
-		month: "long",
-		day: style === "day" ? "numeric" : undefined,
-	});
-}
 
 function Section({
 	title,
@@ -43,51 +25,13 @@ function Section({
 	viewAll,
 }: {
 	title: string;
-	entries: Entry[];
+	entries: RowEntry[];
 	viewAll?: string;
 }) {
 	return (
 		<section>
 			<h2 className="section-title">{title}</h2>
-			{entries.map((entry) => (
-				<article key={entry.key}>
-					<h3 className="post-title">
-						<Link href={entry.href} className="prose-link">
-							{entry.title}
-						</Link>
-					</h3>
-					{entry.summary && <p className="entry-summary">{entry.summary}</p>}
-					<p className="post-meta">
-						{entry.date && formatDate(entry.date, entry.dateStyle)}
-						{entry.date && entry.tags && entry.tags.length > 0 && " │ "}
-						{entry.tags?.map((tag, i) => (
-							<Fragment key={tag.label}>
-								{i > 0 && ", "}
-								{tag.href ? (
-									<Link href={tag.href} className="prose-link">
-										{tag.label}
-									</Link>
-								) : (
-									tag.label
-								)}
-							</Fragment>
-						))}
-						{entry.links?.map((link, i) => (
-							<Fragment key={link.href}>
-								{i === 0 ? " │ " : ", "}
-								<a
-									href={link.href}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="prose-link"
-								>
-									{link.label} ↗
-								</a>
-							</Fragment>
-						))}
-					</p>
-				</article>
-			))}
+			<EntryList entries={entries} />
 			{viewAll && (
 				<p className="view-all">
 					<Link href={viewAll} className="prose-link">
@@ -104,56 +48,49 @@ const byDateDesc = (a?: string, b?: string) =>
 	new Date(b ?? 0).getTime() - new Date(a ?? 0).getTime();
 
 export default function Home() {
-	const toBlogEntry = (post: Blog): Entry => ({
-		key: post.slug,
-		title: post.title,
-		href: `/blog/${post.slug}`,
-		date: post.publishedAt,
-		dateStyle: "day",
-		tags: post.tags?.map((t) => ({
-			label: t,
-			href: `/tags/${slugifyTag(t)}`,
-		})),
-		links: postLinks(post),
-	});
-
-	const blogs: Entry[] = allBlogs
+	// Title and date only; tags live on /blog.
+	const blogs: RowEntry[] = allBlogs
 		.filter((p) => !p.draft)
 		.sort((a, b) => byDateDesc(a.publishedAt, b.publishedAt))
-		.slice(0, 8)
-		.map(toBlogEntry);
+		.slice(0, 5)
+		.map((post) => ({
+			key: post.slug,
+			title: post.title,
+			href: `/blog/${post.slug}`,
+			date: post.publishedAt && formatShortDay(post.publishedAt),
+		}));
 
 	// Selected work: anything with a one-line `highlight` in its frontmatter.
 	// Open source first, then projects, newest first.
-	const selected: Entry[] = [
+	const year = (date?: string) =>
+		date ? new Date(date).getUTCFullYear().toString() : undefined;
+	const selected: CardEntry[] = [
 		...allOpenSources
 			.filter((c) => c.published !== false && c.highlight)
 			.sort((a, b) => byDateDesc(a.date, b.date))
 			.map(
-				(contrib): Entry => ({
+				(contrib): CardEntry => ({
 					key: `open-source-${contrib.slug}`,
 					title: contrib.title,
 					href: `/open-source/${contrib.slug}`,
-					date: contrib.date,
-					dateStyle: "month",
+					kind: "open source",
+					year: year(contrib.date),
 					summary: contrib.highlight,
 					stat: contrib.stats?.[0],
-					tags: [{ label: "open source", href: "/open-source" }],
 				}),
 			),
 		...allProjects
 			.filter((p) => p.published && p.highlight)
 			.sort((a, b) => byDateDesc(a.date, b.date))
 			.map(
-				(project): Entry => ({
+				(project): CardEntry => ({
 					key: `project-${project.slug}`,
 					title: project.title,
 					href: `/projects/${project.slug}`,
-					date: project.date,
-					dateStyle: "month",
+					kind: "project",
+					year: year(project.date),
 					summary: project.highlight,
 					stat: project.stats?.[0],
-					tags: [{ label: "project", href: "/projects" }],
 				}),
 			),
 	];
@@ -167,7 +104,7 @@ export default function Home() {
 	);
 
 	// Other projects live on /projects; selected ones are listed above.
-	const openSource: Entry[] = allOpenSources
+	const openSource: RowEntry[] = allOpenSources
 		.filter((c) => c.published !== false && !c.highlight)
 		.sort((a, b) => byDateDesc(a.date, b.date))
 		.slice(0, 3)
@@ -175,11 +112,10 @@ export default function Home() {
 			key: contrib.slug,
 			title: contrib.title,
 			href: `/open-source/${contrib.slug}`,
-			date: contrib.date,
-			dateStyle: "month",
+			date: contrib.date && formatShortMonth(contrib.date),
 		}));
 
-	const talks: Entry[] = allTalks
+	const talks: RowEntry[] = allTalks
 		.filter((t) => t.published !== false)
 		.sort((a, b) => byDateDesc(a.date, b.date))
 		.slice(0, 3)
@@ -187,9 +123,8 @@ export default function Home() {
 			key: talk.slug,
 			title: talk.title,
 			href: `/talks/${talk.slug}`,
-			date: talk.date,
-			dateStyle: "month",
-			tags: [{ label: talk.event }],
+			date: talk.date && formatShortMonth(talk.date),
+			note: talk.event,
 		}));
 
 	return (
@@ -258,34 +193,7 @@ export default function Home() {
 					<h2 className="section-title">work</h2>
 					<ScrollRow label="work">
 						{selected.map((entry) => (
-							<li key={entry.key} className="work-card">
-								<Link href={entry.href} className="work-card__link">
-									<CoverArt
-										seed={entry.key}
-										label={
-											entry.date
-												? new Date(entry.date).getUTCFullYear().toString()
-												: undefined
-										}
-										className="work-card__art"
-									/>
-									<span className="work-card__body">
-										<span className="work-card__kind">
-											{entry.tags?.[0]?.label}
-										</span>
-										<span className="work-card__title">{entry.title}</span>
-										{entry.stat ? (
-											<span className="work-card__stat">
-												<strong>{entry.stat.value}</strong> {entry.stat.label}
-											</span>
-										) : (
-											<span className="work-card__summary">
-												{entry.summary}
-											</span>
-										)}
-									</span>
-								</Link>
-							</li>
+							<WorkCard key={entry.key} entry={entry} />
 						))}
 					</ScrollRow>
 					<p className="view-all">
@@ -303,9 +211,7 @@ export default function Home() {
 						<li key={exp.slug}>
 							<p className="experience-row">
 								<span className="experience-role">
-									{exp.logo && (
-										<img src={exp.logo} alt="" className="company-logo" />
-									)}
+									<CompanyLogo src={exp.logo} />
 									{exp.role},{" "}
 									{exp.companyUrl ? (
 										<a
@@ -320,8 +226,8 @@ export default function Home() {
 										exp.company
 									)}
 								</span>
-								<span className="experience-dates">
-									{formatYearSpan(exp.startDate, exp.endDate)}
+								<span className="meta-date">
+									{formatSpan(exp.startDate, exp.endDate)}
 								</span>
 							</p>
 							<p className="experience-summary">{exp.description}</p>
@@ -374,14 +280,4 @@ export default function Home() {
 			</section>
 		</div>
 	);
-}
-
-function formatYearSpan(start: string, end?: string) {
-	const fmt = (d: string) =>
-		new Date(d).toLocaleDateString("en-us", {
-			timeZone: "UTC",
-			year: "numeric",
-			month: "short",
-		});
-	return `${fmt(start)} – ${end ? fmt(end) : "now"}`;
 }

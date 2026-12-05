@@ -21,7 +21,7 @@
 
 /*
  * Layout and typography modelled on seangoedecke.com: one narrow serif
- * column, a heavy sans name, "│"-separated link rows and hairline rules.
+ * column, a heavy sans name, "│"-separated meta lines and hairline rules.
  */
 :root {
   color-scheme: light;
@@ -153,8 +153,25 @@
     margin: 0 0 0.875rem;
   }
 
+  /* Nav and footer links are quiet sans text: amber is kept for links
+     inside prose. */
+  .site-nav,
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 1.25rem;
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.92rem;
+  }
+
   .site-nav a,
   .site-footer a,
+  .site-footer .link-button {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
   .link-button {
     color: var(--link);
     text-decoration: underline;
@@ -164,21 +181,22 @@
   }
 
   /* Hover rules sit behind (hover: hover) so a tap on a phone doesn't
-     leave the underline stuck off. */
+     leave the hover state stuck on. */
   @media (hover: hover) {
     .site-nav a:hover,
     .site-footer a:hover,
+    .site-footer .link-button:hover {
+      color: var(--fg);
+    }
+
     .link-button:hover {
       text-decoration: none;
     }
   }
 
   .site-nav a[aria-current="page"] {
-    text-decoration: none;
-  }
-
-  .site-nav a[aria-current="page"] {
     color: var(--fg);
+    font-weight: 600;
   }
 
   .site-header hr {
@@ -232,14 +250,131 @@
     margin: 0 0 1.75rem;
   }
 
+  /* Links in a meta line (tags, source, company) stay muted with a faint
+     underline, and turn amber on hover. */
+  .post-meta a {
+    color: inherit;
+    text-decoration-color: var(--rule);
+  }
+
+  @media (hover: hover) {
+    .post-meta a:hover {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+    }
+  }
+
+  /* Dates in rows: small sans with fixed-width digits so a column of them
+     lines up. */
+  .meta-date {
+    flex: none;
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+
+  /* Entry rows: title (and a muted note) left, date right. The whole row
+     is one link and tints on hover. Used on the homepage, /projects and
+     /open-source. Component: app/components/entry-list.tsx. */
+  .entry-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.875rem;
+  }
+
+  .entry-row__link {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin: 0 -0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    color: var(--fg);
+    text-decoration: none;
+    transition: background-color 0.15s;
+  }
+
+  .entry-row__main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .entry-row__title {
+    font-weight: 900;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    text-wrap: balance;
+    transition: color 0.15s;
+  }
+
+  .entry-row__note {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  @media (min-width: 640px) {
+    .entry-row__note {
+      -webkit-line-clamp: 1;
+    }
+  }
+
+  .entry-row__link:focus-visible .entry-row__title {
+    color: var(--link);
+  }
+
+  @media (hover: hover) {
+    .entry-row__link:hover {
+      background: var(--code-bg);
+    }
+
+    .entry-row__link:hover .entry-row__title {
+      color: var(--link);
+    }
+  }
+
+  /* Featured cards on /projects: the homepage work cards in a grid. */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.75rem;
+  }
+
+  .card-grid .work-card {
+    width: auto;
+  }
+
+  /* Phones: art becomes a thumbnail beside the text, so six cards don't
+     take six screens. */
+  @media (max-width: 639px) {
+    .card-grid .work-card__link {
+      flex-direction: row;
+    }
+
+    .card-grid .work-card__art {
+      flex: none;
+      width: 6.5rem;
+      height: auto;
+    }
+  }
+
   /* Homepage: intro, selected-work summaries and the experience list. */
   .home-intro p {
     margin: 0 0 1.75rem;
     text-wrap: pretty;
-  }
-
-  .entry-summary {
-    margin: 0 0 0.4375rem;
   }
 
   .experience-list {
@@ -255,6 +390,7 @@
   .experience-row {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     justify-content: space-between;
     column-gap: 1rem;
     margin: 0;
@@ -262,6 +398,14 @@
 
   .experience-role {
     font-weight: 700;
+  }
+
+  /* Phones: the date always sits on its own line under the role, whether
+     or not it would have fitted beside it. */
+  @media (max-width: 639px) {
+    .experience-row .meta-date {
+      flex-basis: 100%;
+    }
   }
 
   /* Company logo before a role (experience.logo). Each file carries its own
@@ -277,13 +421,14 @@
     box-shadow: 0 0 0 1px var(--rule);
   }
 
-  .experience-dates,
-  .experience-summary {
-    color: var(--muted);
-    font-size: 0.9rem;
+  /* Stand-in tile for a role with no logo, so its row lines up. */
+  .company-logo--blank {
+    background: var(--code-bg);
   }
 
   .experience-summary {
+    color: var(--muted);
+    font-size: 0.9rem;
     line-height: 1.6;
     margin: 0.2rem 0 0;
   }
@@ -786,9 +931,12 @@
     border-bottom: 1px solid var(--rule);
   }
 
+  /* column-reverse packs towards the bottom by default; flex-end keeps
+     every value on the top line when labels wrap to different heights. */
   .stat {
     display: flex;
     flex-direction: column-reverse;
+    justify-content: flex-end;
     gap: 0.35rem;
   }
 

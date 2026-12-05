@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useRef } from "react";
 import type { Project } from "contentlayer/generated";
-import { formatMonth, repositoryUrl } from "@/app/components/post-layout";
+import { formatShortMonth } from "@/app/components/entry-list";
 
 export function ProjectList({ projects }: { projects: Project[] }) {
 	const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
@@ -17,38 +17,33 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 	return (
 		// biome-ignore lint/a11y/noStaticElementInteractions: only tracks the pointer for the decorative hover preview
 		<div onMouseMove={(e) => setMousePos({ x: e.clientX, y: e.clientY })}>
-			{projects.map((project) => (
-				<article
-					key={project.slug}
-					onMouseEnter={() => setHoveredSlug(project.slug)}
-					onMouseLeave={() => setHoveredSlug(null)}
-				>
-					<h3 className="post-title">
-						<Link href={`/projects/${project.slug}`} className="prose-link">
-							{project.title}
+			<ul className="entry-list">
+				{projects.map((project) => (
+					<li
+						key={project.slug}
+						className="entry-row"
+						onMouseEnter={() => setHoveredSlug(project.slug)}
+						onMouseLeave={() => setHoveredSlug(null)}
+					>
+						<Link
+							href={`/projects/${project.slug}`}
+							className="entry-row__link"
+						>
+							<span className="entry-row__main">
+								<span className="entry-row__title">{project.title}</span>
+								{project.description && (
+									<span className="entry-row__note">{project.description}</span>
+								)}
+							</span>
+							{project.date && (
+								<span className="meta-date">
+									{formatShortMonth(project.date)}
+								</span>
+							)}
 						</Link>
-					</h3>
-					{project.description && (
-						<p className="mb-[0.4375rem]">{project.description}</p>
-					)}
-					<p className="post-meta">
-						{project.date && formatMonth(project.date)}
-						{project.repository && (
-							<>
-								{project.date && " │ "}
-								<a
-									href={repositoryUrl(project.repository)}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="prose-link"
-								>
-									source ↗
-								</a>
-							</>
-						)}
-					</p>
-				</article>
-			))}
+					</li>
+				))}
+			</ul>
 
 			<div
 				className={`fixed z-50 pointer-events-none transition-all duration-200 ${
