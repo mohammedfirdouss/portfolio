@@ -12,7 +12,7 @@ export type RowEntry = {
 };
 
 /** One clickable row: title (and note) on the left, date on the right. */
-export function EntryRow({ entry }: { entry: RowEntry }) {
+function EntryRow({ entry }: { entry: RowEntry }) {
 	return (
 		<li className="entry-row">
 			<Link href={entry.href} className="entry-row__link">
@@ -28,6 +28,7 @@ export function EntryRow({ entry }: { entry: RowEntry }) {
 
 export function EntryList({ entries }: { entries: RowEntry[] }) {
 	return (
+		//: Safari drops list semantics when list-style is none.
 		<ul className="entry-list">
 			{entries.map((entry) => (
 				<EntryRow key={entry.key} entry={entry} />
