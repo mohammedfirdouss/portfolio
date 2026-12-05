@@ -1,4 +1,5 @@
 import { allProjects } from "contentlayer/generated";
+import { WorkCard } from "@/app/components/entry-list";
 import { ProjectList } from "@/app/components/project-list";
 
 export const metadata = {
@@ -31,7 +32,24 @@ export default async function ProjectsPage() {
 				<section>
 					<h2 className="section-title">featured</h2>
 					<p className="post-meta">The ones I&apos;d show first.</p>
-					<ProjectList projects={featured} />
+					<ul className="card-grid">
+						{featured.map((project) => (
+							<WorkCard
+								key={project.slug}
+								entry={{
+									// Same seed as the homepage card, so the art matches.
+									key: `project-${project.slug}`,
+									title: project.title,
+									href: `/projects/${project.slug}`,
+									year: project.date
+										? new Date(project.date).getUTCFullYear().toString()
+										: undefined,
+									stat: project.stats?.[0],
+									summary: project.description,
+								}}
+							/>
+						))}
+					</ul>
 					<hr />
 				</section>
 			)}

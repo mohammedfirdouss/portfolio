@@ -1,5 +1,6 @@
 import { allExperiences } from "contentlayer/generated";
 import { Mdx } from "@/app/components/mdx";
+import { CompanyLogo, formatSpan } from "@/app/components/entry-list";
 import { PhotoStrip } from "@/app/components/field-notes";
 
 export const metadata = {
@@ -24,26 +25,16 @@ export default function ExperiencePage() {
 			<hr />
 			<div>
 				{experiences.map((exp) => {
-					const start = new Date(exp.startDate).toLocaleDateString("en-us", {
-						timeZone: "UTC",
-						year: "numeric",
-						month: "short",
-					});
-					const end = exp.endDate
-						? new Date(exp.endDate).toLocaleDateString("en-us", {
-								timeZone: "UTC",
-								year: "numeric",
-								month: "short",
-							})
-						: "Present";
-
 					return (
 						<section key={exp.slug} className="mb-7">
-							<h2 className="post-title">{exp.role}</h2>
-							<p className="post-meta !mb-0">
-								{exp.logo && (
-									<img src={exp.logo} alt="" className="company-logo" />
-								)}
+							<div className="experience-row">
+								<h2 className="post-title">{exp.role}</h2>
+								<span className="meta-date">
+									{formatSpan(exp.startDate, exp.endDate)}
+								</span>
+							</div>
+							<p className="post-meta">
+								<CompanyLogo src={exp.logo} />
 								{exp.companyUrl ? (
 									<a
 										href={exp.companyUrl}
@@ -57,9 +48,6 @@ export default function ExperiencePage() {
 									exp.company
 								)}
 								{exp.location && <span> · {exp.location}</span>}
-							</p>
-							<p className="post-meta">
-								{start} – {end}
 							</p>
 							<p className="mb-4">{exp.description}</p>
 							<PhotoStrip photos={exp.photos} />
