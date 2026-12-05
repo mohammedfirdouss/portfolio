@@ -1,15 +1,15 @@
 ---
 title: "GitLab CLI: Schedule Command Help Formatting"
-summary: Standardized CLI help display formatting for all schedule commands to follow the project's style guide.
+summary: Made the help examples for all schedule commands follow the project's style guide.
 date: 2025-04-23
 published: true
 project: GitLab
 featured: false
 ---
 
-I standardized help examples for GitLab CLI schedule commands so they follow the same style as the rest of the tool.
+I made the help examples for GitLab CLI schedule commands follow the same style as the rest of the tool.
 
-The issue was simple but user-facing: examples were inconsistent across subcommands. I aligned them to the shared convention (`$` for commands, `>` for output, `#` for comments).
+The examples differed between subcommands, so I moved them all to the shared convention (`$` for commands, `>` for output, `#` for comments).
 
 Files updated:
 - `commands/schedule/create/create.go`

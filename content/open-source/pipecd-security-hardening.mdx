@@ -1,6 +1,6 @@
 ---
 title: PipeCD - Slimming the Codegen Image
-summary: "Fixed a reverted attempt to move PipeCD's codegen Docker image to debian:bookworm-slim, clearing Snyk-flagged curl CVEs from the base image and cutting it from ~800MB to ~500MB without breaking protoc or mockgen."
+summary: "Moved PipeCD's codegen Docker image to debian:bookworm-slim after an earlier attempt was reverted. It clears curl CVEs flagged by Snyk and cuts the image from about 800MB to about 500MB, with protoc and mockgen still working."
 date: 2026-03-11
 published: true
 project: PipeCD

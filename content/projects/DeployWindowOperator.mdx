@@ -59,7 +59,13 @@ The controller also watches Deployments, so a new or relabelled one is handled a
 
 ## The demo
 
-A script runs the whole story on a kind cluster: a closed window pauses a `tier=prod` Deployment, an image change creates no new ReplicaSet, `suspend: true` lets the rollout finish, `suspend: false` pauses it again, and deleting the window resumes it.
+A script runs the whole story on a kind cluster:
+
+1. A closed window pauses a `tier=prod` Deployment.
+2. An image change creates no new ReplicaSet.
+3. `suspend: true` lets the rollout finish.
+4. `suspend: false` pauses it again.
+5. Deleting the window resumes it.
 
 ## Limits
 

@@ -33,7 +33,7 @@ const hackathonWins = [
 	{
 		title:
 			"Solana Students Africa Hackathon 2025: 1st place, Campus Tools track",
-		note: "My team won the Campus Tools with Solana Pay track ($1,500) with Konnect, a campus marketplace where students pay each other for goods and services through Solana Pay. The three-week Solana x AI Students Hack ran five tracks with a $10,000 prize pool, drew students from UNILAG, LASU, Babcock, Unilorin and Caleb, and ended at the Solana Students Africa Summit at the University of Lagos in October 2025.",
+		note: "My team won the Campus Tools with Solana Pay track ($1,500) with Konnect, a campus marketplace where students pay each other through Solana Pay. The three-week Solana x AI Students Hack had five tracks and a $10,000 prize pool, with students from UNILAG, LASU, Babcock, Unilorin and Caleb. It ended at the Solana Students Africa Summit at the University of Lagos in October 2025.",
 	},
 	{
 		title: "Festival of Change 2025 Ed-Tech Hackathon: 1st place",
@@ -41,7 +41,7 @@ const hackathonWins = [
 	},
 	{
 		title: "ECX 5.0 HackX: 2nd place",
-		note: "Placed 2nd out of more than 40 teams with Insurely, an insurance claims app for small businesses, at HackX, the hackathon of the 5th Engineering Career Expo at the University of Lagos, after pitching as one of five finalist teams at the Grand Finale in August 2025.",
+		note: "Placed 2nd out of more than 40 teams with Insurely, an insurance claims app for small businesses. HackX is the hackathon of the 5th Engineering Career Expo at the University of Lagos. We pitched as one of five finalist teams at the Grand Finale in August 2025.",
 	},
 ];
 
@@ -53,11 +53,10 @@ export default function AboutPage() {
 			<div className="text-[color:var(--fg)] space-y-4 text-pretty">
 				<p>
 					I&apos;m a software engineer working on cloud infrastructure and AI. I
-					like working on new problems, especially building software, pipelines,
-					deployments and the systems around them. Lately my focus has been on
-					agents: how they&apos;re built, deployed and run in production, and
-					the infrastructure that keeps them reliable and observable. I write
-					when I have the time, and my full work history is on the{" "}
+					like new problems, mostly building software, pipelines and
+					deployments. Lately I&apos;ve focused on agents: how they&apos;re
+					built, deployed and kept reliable in production. I write when I have
+					time, and my full work history is on the{" "}
 					<Link href="/experience" className="prose-link">
 						experience
 					</Link>{" "}
@@ -88,8 +87,8 @@ export default function AboutPage() {
 					also contribute to GitLab&apos;s AI Gateway and CLI.
 				</p>
 				<p>
-					I like talking a lot, be it at workshops, conferences or meetups, and
-					I&apos;ve given{" "}
+					I like speaking at workshops, conferences and meetups, and I&apos;ve
+					given{" "}
 					<Link href="/talks" className="prose-link">
 						talks
 					</Link>{" "}
