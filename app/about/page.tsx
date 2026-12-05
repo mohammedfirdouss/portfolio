@@ -98,7 +98,7 @@ export default function AboutPage() {
 			</div>
 
 			<div className="border-t border-[color:var(--rule)] pt-12 mt-12">
-				<h2 className="section-title">hackathon wins</h2>
+				<h2 className="section-title">hackathons</h2>
 				<ul className="mt-8">
 					{hackathonWins.map((item) => (
 						<li key={item.title} className="mb-6">
