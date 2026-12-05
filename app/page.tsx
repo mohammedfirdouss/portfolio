@@ -159,15 +159,7 @@ export default function Home() {
 					>
 						Kubernetes multi-cluster plugin
 					</Link>{" "}
-					as an LFX Mentee. I&apos;m now a maintainer and an LFX Mentor there,
-					and in October I turned the plugin into a{" "}
-					<Link
-						href="/projects/PipecdMulticlusterWorkshop"
-						className="prose-link"
-					>
-						hands-on workshop
-					</Link>{" "}
-					for Pre-DevFest Ibadan 2026.
+					as an LFX Mentee. I&apos;m now a maintainer and an LFX Mentor there.
 				</p>
 				<p>
 					Outside PipeCD I build things to see how they behave when something
