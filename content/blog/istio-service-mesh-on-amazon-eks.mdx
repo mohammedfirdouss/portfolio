@@ -1,0 +1,172 @@
+---
+title: "Deploying Istio Service Mesh on Amazon EKS"
+description: "Set up Istio on an EKS cluster step by step: install the control plane, deploy Bookinfo, turn on Kiali, Prometheus, Grafana and Jaeger, and enforce mTLS. Test it all for free on kind first."
+publishedAt: "2026-12-09"
+tags: ["kubernetes", "istio", "aws", "eks", "service-mesh"]
+---
+A service mesh moves networking concerns out of your app code and into the platform. Istio does this by putting an Envoy proxy (a "sidecar") next to every pod. The sidecars handle encryption, retries, traffic routing and metrics, and `istiod` (the control plane) tells them what to do.
+
+This post walks through running Istio on Amazon EKS: create the cluster, install Istio, deploy a sample app, turn on observability, and lock traffic down with mutual TLS (mTLS). Every step is a small script in [mohammedfirdouss/istio-eks](https://github.com/mohammedfirdouss/istio-eks).
+
+Versions used: **Istio 1.32.1** on **Kubernetes 1.35**. Istio 1.32 supports Kubernetes 1.33–1.37, and 1.35 is in EKS standard support until March 2027.
+
+## Prerequisites
+
+- An AWS account with credentials set up (`aws configure` or `aws login`)
+- `awscli`, `kubectl`, `eksctl` and `istioctl`
+- (Optional) `helm`
+
+On macOS:
+
+```bash
+brew install awscli kubectl eksctl istioctl helm
+aws sts get-caller-identity
+```
+
+## Test locally first
+
+EKS costs money from the minute the cluster exists, so I wanted to catch mistakes before paying for them.
+
+My first idea was LocalStack. It can emulate EKS, but only on its Ultimate, Enterprise or Student plans, not the free one. And under the hood it starts a local k3d cluster anyway.
+
+Everything after cluster creation is plain Kubernetes and Istio. So a free local [kind](https://kind.sigs.k8s.io/) cluster tests the same thing. The repo has a script for it:
+
+```bash
+./scripts/local-test.sh
+```
+
+It creates a kind cluster on Kubernetes 1.35, runs steps 2–6 below, and checks three things:
+
+1. Bookinfo loads through the Istio gateway.
+2. Kiali answers.
+3. A plain-text request from a pod outside the mesh is refused.
+
+A full run takes about 15 minutes, mostly pulling images. The end of the output:
+
+```text
+--- Bookinfo through the gateway (mTLS on)
+<title>Simple Bookstore App</title>
+--- Kiali
+HTTP 200
+--- Plain-text call from outside the mesh (should be refused)
+OK: refused (curl: (56) Recv failure: Connection reset by peer)
+All checks passed.
+```
+
+The local runs caught three problems before I spent anything on AWS:
+
+- **Timeouts.** My 5-minute waits for Bookinfo and Kiali were too short while images downloaded. I raised them to 10 minutes.
+- **A test that passed for the wrong reason.** My first mTLS check reported "refused" because the curl pod never started, not because mTLS blocked it. The check now waits for the pod and only passes on a real `Connection reset by peer`. To be sure, I removed the policy and ran the same call again: it got `HTTP 200`.
+- **No load balancer address.** kind never gets an external address, so the deploy script printed a broken URL. It now tells you how to check again.
+
+
+What kind can't test: `eksctl` and the AWS load balancers. For those you need the real thing.
+
+## Step 1: Create the EKS cluster
+
+```bash
+eksctl create cluster \
+  --name istio-eks-demo \
+  --region ap-south-1 \
+  --version 1.35 \
+  --nodes 3 \
+  --node-type t3.medium
+
+kubectl get nodes
+```
+
+This takes about 15–20 minutes and updates your kubeconfig. I pin `--version` so the cluster stays on a Kubernetes version Istio 1.32 supports, instead of whatever eksctl picks by default.
+
+## Step 2: Download Istio
+
+```bash
+curl -L https://istio.io/downloadIstio | ISTIO_VERSION=1.32.1 sh -
+export PATH=$PWD/istio-1.32.1/bin:$PATH
+istioctl version
+```
+
+The download also includes the `samples/` folder used in the next steps.
+
+## Step 3: Install the control plane
+
+```bash
+istioctl install --set profile=demo -y
+kubectl label namespace default istio-injection=enabled
+kubectl get pods -n istio-system
+```
+
+The `demo` profile installs `istiod` plus an ingress and an egress gateway. The namespace label tells Istio to add a sidecar to every new pod in `default`.
+
+## Step 4: Deploy Bookinfo
+
+Bookinfo is Istio's sample app: four small services (productpage, details, reviews, ratings), with three versions of reviews.
+
+```bash
+kubectl apply -f istio-1.32.1/samples/bookinfo/platform/kube/bookinfo.yaml
+kubectl apply -f istio-1.32.1/samples/bookinfo/networking/bookinfo-gateway.yaml
+kubectl get svc istio-ingressgateway -n istio-system
+```
+
+Each pod should show `2/2` containers: the app and its sidecar. On EKS the gateway's `EXTERNAL-IP` is an AWS load balancer DNS name. Open `http://<EXTERNAL-IP>/productpage`, and refresh a few times to see the reviews switch between no stars, black stars and red stars.
+
+## Step 5: Turn on observability
+
+| Tool | What it does |
+| --- | --- |
+| Kiali | Shows service-to-service traffic and mTLS status |
+| Prometheus | Collects request, latency and error metrics from the sidecars |
+| Grafana | Dashboards on top of those metrics |
+| Jaeger | Traces a request across services |
+
+```bash
+kubectl apply -f istio-1.32.1/samples/addons
+kubectl patch svc kiali -n istio-system -p '{"spec":{"type":"LoadBalancer"}}'
+kubectl get svc kiali -n istio-system
+```
+
+Kiali is then at `http://<EXTERNAL-IP>:20001`. I use `kubectl patch` instead of `kubectl edit` so the step can run in a script. If you don't want Kiali on the public internet, skip the patch and run `istioctl dashboard kiali`.
+
+## Step 6: Enforce mTLS
+
+```yaml
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+spec:
+  mtls:
+    mode: STRICT
+```
+
+```bash
+kubectl apply -n default -f manifests/peer-authentication.yaml
+```
+
+With `STRICT`, workloads in `default` only accept encrypted, mutually authenticated traffic from other sidecars. Bookinfo still works through the gateway, because the gateway has its own certificate. A pod outside the mesh gets its connection reset.
+
+Many older guides use `security.istio.io/v1beta1` here. `v1` is the current API version.
+
+## Cleanup
+
+```bash
+kubectl delete svc kiali istio-ingressgateway -n istio-system
+eksctl delete cluster --name istio-eks-demo --region ap-south-1 --wait
+```
+
+I delete the LoadBalancer services first so AWS removes their load balancers cleanly. Then check the EC2 → Load Balancers page to make sure nothing is left.
+
+## Production tips
+
+- Set CPU and memory requests and limits for sidecars.
+- Use managed node groups. Fargate only suits some stateless workloads.
+- Upgrade Istio with revisions (canary upgrades), not in place.
+- Use the `default` or `minimal` profile, not `demo`.
+- Apply `PeerAuthentication` and `AuthorizationPolicy` per namespace.
+- Watch `istiod` health and `istioctl proxy-status`.
+- Run failure drills regularly.
+
+## What's next
+
+From here I want to try traffic shifting and canary releases with `VirtualService` weights, fine-grained `AuthorizationPolicy` rules, and installing the whole setup with Helm or Terraform instead of `istioctl`.
+
+The full code is at [github.com/mohammedfirdouss/istio-eks](https://github.com/mohammedfirdouss/istio-eks).
