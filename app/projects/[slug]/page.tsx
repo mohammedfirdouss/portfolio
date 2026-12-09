@@ -14,6 +14,12 @@ import {
 import { allProjects } from "contentlayer/generated";
 import { CoverArt } from "@/app/components/cover-art";
 import { StatRow } from "@/app/components/field-notes";
+import { DeployWindowToy } from "@/app/components/deploy-window-toy";
+
+// Projects with a small interactive demo, shown under the headline numbers.
+const demos: Record<string, React.ComponentType> = {
+	DeployWindowOperator: DeployWindowToy,
+};
 
 type Props = {
 	params: Promise<{ slug: string }>;
@@ -47,6 +53,8 @@ export default async function PostPage({ params }: Props) {
 	if (!project) {
 		notFound();
 	}
+
+	const Demo = demos[slug];
 
 	const { previous, next } = neighbours(
 		allProjects.filter((p) => p.published),
@@ -90,6 +98,7 @@ export default async function PostPage({ params }: Props) {
 				)}
 			</div>
 			<StatRow stats={project.stats} />
+			{Demo && <Demo />}
 			{project.problem && (
 				<section className="post-body">
 					<h2 className="proof-heading">The problem</h2>

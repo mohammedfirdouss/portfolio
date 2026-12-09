@@ -16,6 +16,7 @@ import {
 	type RowEntry,
 	WorkCard,
 } from "./components/entry-list";
+import { DeployWindowToy } from "./components/deploy-window-toy";
 import { Portrait } from "./components/field-notes";
 import { ScrollRow } from "./components/scroll-row";
 
@@ -188,6 +189,7 @@ export default function Home() {
 							<WorkCard key={entry.key} entry={entry} />
 						))}
 					</ScrollRow>
+					<DeployWindowToy compact />
 					<p className="view-all">
 						<Link href="/projects" className="prose-link">
 							All projects →
