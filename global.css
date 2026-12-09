@@ -738,6 +738,13 @@
     margin: 0;
   }
 
+  .home-intro .home-hero .home-location {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
   .portrait {
     flex: none;
     width: 4.5rem;

@@ -17,6 +17,7 @@ import {
 	WorkCard,
 } from "./components/entry-list";
 import { Portrait } from "./components/field-notes";
+import { CopyEmail, TimeGap } from "./components/live-details";
 import { ScrollRow } from "./components/scroll-row";
 
 function Section({
@@ -132,11 +133,14 @@ export default function Home() {
 			<div className="home-intro">
 				<div className="home-hero">
 					<Portrait src="/photos/me.jpg" alt="Mohammed Firdous" />
-					<p>
-						I&apos;m Mohammed Firdous, a software engineer working on cloud
-						infrastructure and lately AI agents: how they&apos;re built,
-						deployed and kept reliable in production.
-					</p>
+					<div>
+						<p className="home-location">Lagos, Nigeria · WAT · UTC+1</p>
+						<p>
+							I&apos;m Mohammed Firdous, a software engineer working on cloud
+							infrastructure and lately AI agents: how they&apos;re built,
+							deployed and kept reliable in production.
+						</p>
+					</div>
 				</div>
 				<p>
 					Most of my open source work runs through{" "}
@@ -241,6 +245,13 @@ export default function Home() {
 			/>
 			<Section title="talks" entries={talks} viewAll="/talks" />
 			<section>
+				<h2 className="section-title">off the clock</h2>
+				<p className="mb-7">
+					Away from work I play football and watch documentaries.
+				</p>
+				<hr />
+			</section>
+			<section>
 				<h2 className="section-title">connect</h2>
 				<p>
 					I&apos;m always happy to talk about cloud infrastructure, running
@@ -248,6 +259,9 @@ export default function Home() {
 					Email me at{" "}
 					<span className="whitespace-nowrap">
 						mohammedfirdous682 [at] gmail [dot] com
+					</span>{" "}
+					<span className="whitespace-nowrap">
+						(<CopyEmail />)
 					</span>
 					, or find me on{" "}
 					<a
@@ -269,6 +283,7 @@ export default function Home() {
 					</a>
 					.
 				</p>
+				<TimeGap />
 			</section>
 		</div>
 	);
