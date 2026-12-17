@@ -28,7 +28,6 @@ function EntryRow({ entry }: { entry: RowEntry }) {
 
 export function EntryList({ entries }: { entries: RowEntry[] }) {
 	return (
-		//: Safari drops list semantics when list-style is none.
 		<ul className="entry-list">
 			{entries.map((entry) => (
 				<EntryRow key={entry.key} entry={entry} />

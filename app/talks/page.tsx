@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { allTalks } from "contentlayer/generated";
 import { formatMonth } from "@/app/components/post-layout";
+import { pageMetadata, siteShareImage } from "@/app/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
 	title: "Talks",
 	description:
 		"Talks on cloud, AWS, serverless, and open source, including LFX Mentorship and contributing to CNCF projects.",
-};
+	path: "/talks",
+	image: siteShareImage,
+});
 
 export default function TalksPage() {
 	const talks = allTalks

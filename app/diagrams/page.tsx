@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { allDiagrams } from "contentlayer/generated";
 import { formatMonth } from "@/app/components/post-layout";
+import { pageMetadata, siteShareImage } from "@/app/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
 	title: "Diagrams",
 	description:
 		"Architecture diagrams for cloud infrastructure projects, AWS, Kubernetes, and serverless systems.",
-};
+	path: "/diagrams",
+	image: siteShareImage,
+});
 
 export default function DiagramsPage() {
 	const diagrams = allDiagrams

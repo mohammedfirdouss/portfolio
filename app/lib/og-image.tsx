@@ -10,7 +10,7 @@ const profileSrc = `data:image/png;base64,${profileImg.toString("base64")}`;
 
 /**
  * Renders a per-page Open Graph image in the same visual style as the root
- * `app/opengraph-image.tsx`: off-white background, black title, blue
+ * `app/opengraph-image.tsx`: cream background, dark title, amber
  * accent chip, and the profile photo on the right.
  */
 export function renderPageOgImage({

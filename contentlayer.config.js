@@ -175,19 +175,6 @@ export const Experience = defineDocumentType(() => ({
 	computedFields,
 }));
 
-export const Changelog = defineDocumentType(() => ({
-	name: "Changelog",
-	filePathPattern: "./changelog/**/*.mdx",
-	contentType: "mdx",
-	fields: {
-		title: { type: "string", required: true },
-		date: { type: "date", required: true },
-		summary: { type: "string", required: true },
-		image: { type: "string" },
-	},
-	computedFields,
-}));
-
 export const Talk = defineDocumentType(() => ({
 	name: "Talk",
 	filePathPattern: "./talks/**/*.mdx",
@@ -206,21 +193,6 @@ export const Talk = defineDocumentType(() => ({
 			type: "list",
 			of: ProofLink,
 		},
-	},
-	computedFields,
-}));
-
-export const Certification = defineDocumentType(() => ({
-	name: "Certification",
-	filePathPattern: "./certifications/**/*.mdx",
-	contentType: "mdx",
-	fields: {
-		title: { type: "string", required: true },
-		organization: { type: "string", required: true },
-		date: { type: "date", required: true },
-		credentialId: { type: "string" },
-		credentialUrl: { type: "string" },
-		image: { type: "string" },
 	},
 	computedFields,
 }));
@@ -262,16 +234,7 @@ export default makeSource({
 	// The "contentlayer/generated" path alias resolves without a tsconfig
 	// baseUrl under "moduleResolution": "bundler", so the warning is noise.
 	disableImportAliasWarning: true,
-	documentTypes: [
-		Project,
-		OpenSource,
-		Diagram,
-		Talk,
-		Blog,
-		Experience,
-		Changelog,
-		Certification,
-	],
+	documentTypes: [Project, OpenSource, Diagram, Talk, Blog, Experience],
 	mdx: {
 		// Always emit production JSX. Dev-mode output calls jsxDEV, which
 		// crashes under React 19 when next-contentlayer renders it, and the

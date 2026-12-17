@@ -21,6 +21,15 @@ import { Portrait } from "./components/field-notes";
 import { CopyEmail, TimeGap } from "./components/live-details";
 import { ScrollRow } from "./components/scroll-row";
 
+// The canonical URL for "/". Setting `alternates` replaces the root layout's,
+// so the feed link is repeated here.
+export const metadata = {
+	alternates: {
+		canonical: "/",
+		types: { "application/rss+xml": "/rss.xml" },
+	},
+};
+
 function Section({
 	title,
 	entries,

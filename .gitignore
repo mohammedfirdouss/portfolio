@@ -38,7 +38,7 @@ yarn-error.log*
 .env
 
 # cloudflare
-/.open-next/
+/.wrangler/
 
 # agent skills installed with `npx skills add`
 /.agents/skills/

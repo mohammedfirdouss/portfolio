@@ -2,12 +2,15 @@ import { allExperiences } from "contentlayer/generated";
 import { Mdx } from "@/app/components/mdx";
 import { CompanyLogo, formatSpan } from "@/app/components/entry-list";
 import { PhotoStrip } from "@/app/components/field-notes";
+import { pageMetadata, siteShareImage } from "@/app/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
 	title: "Experience",
 	description:
 		"Where I've worked, current roles first: open source maintenance, backend engineering, teaching and contract work.",
-};
+	path: "/experience",
+	image: siteShareImage,
+});
 
 export default function ExperiencePage() {
 	// Current roles first, then by when they ended, then by when they started.

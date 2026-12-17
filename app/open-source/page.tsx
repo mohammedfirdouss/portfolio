@@ -4,12 +4,15 @@ import {
 	formatShortMonth,
 	type RowEntry,
 } from "@/app/components/entry-list";
+import { pageMetadata, siteShareImage } from "@/app/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
 	title: "Open Source",
 	description:
 		"I'm a maintainer of PipeCD, a CNCF project, and also contribute to GitLab: features, fixes and docs.",
-};
+	path: "/open-source",
+	image: siteShareImage,
+});
 
 export default function OpenSourcePage() {
 	const contributions = allOpenSources

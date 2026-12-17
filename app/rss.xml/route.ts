@@ -40,7 +40,7 @@ export async function GET() {
 	<channel>
 		<title>Mohammed Firdous</title>
 		<link>${siteUrl}</link>
-		<description>Articles and insights on cloud engineering, software development, and working with AWS.</description>
+		<description>Writing on cloud infrastructure, AI systems and open source.</description>
 		<language>en-us</language>${items}
 	</channel>
 </rss>`;

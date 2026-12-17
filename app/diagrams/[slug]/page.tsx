@@ -42,7 +42,11 @@ export default async function DiagramDetailPage({ params }: Props) {
 		notFound();
 	}
 
-	const { previous, next } = neighbours(allDiagrams, slug, "/diagrams");
+	const { previous, next } = neighbours(
+		allDiagrams.filter((d) => d.published !== false),
+		slug,
+		"/diagrams",
+	);
 
 	return (
 		<div>

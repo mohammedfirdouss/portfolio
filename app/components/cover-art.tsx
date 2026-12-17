@@ -24,7 +24,7 @@ function random(seed: string) {
 	};
 }
 
-export function accentFor(seed: string) {
+function accentFor(seed: string) {
 	return accents[hash(seed) % accents.length];
 }
 

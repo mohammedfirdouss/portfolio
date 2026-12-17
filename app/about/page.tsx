@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { pageMetadata, siteShareImage } from "@/app/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
 	title: "About",
 	description:
 		"Software engineer focused on cloud infrastructure and AI, building open source software.",
-};
+	path: "/about",
+	image: siteShareImage,
+});
 
 const startHere = [
 	{
