@@ -70,21 +70,21 @@ export default function AboutPage() {
 					Kubernetes, AWS, GCP and Terraform.
 				</p>
 				<p>
-					Earlier this year I was a CNCF LFX Mentee, where I{" "}
+					From March to May 2026 I was a CNCF LFX Mentee, where I{" "}
 					<Link
 						href="/blog/pipecd-kubernetes-multi-cluster-plugin-lfx"
 						className="prose-link"
 					>
 						built most of PipeCD&apos;s Kubernetes multi-cluster plugin
 					</Link>
-					. I&apos;m now a maintainer of PipeCD and an{" "}
+					. I&apos;m now a maintainer of PipeCD, and was an{" "}
 					<a
 						href="https://mentorship.lfx.linuxfoundation.org/project/a92ac5b3-b28c-4927-8e88-df0a6a8fa817"
 						target="_blank"
 						rel="noopener noreferrer"
 						className="prose-link"
 					>
-						LFX Mentor for Term 3
+						LFX Mentor for Term 3 of 2026
 					</a>
 					, guiding work on a PipeCD plugin for Headlamp, the Kubernetes UI. I
 					also contribute to GitLab&apos;s AI Gateway and CLI.

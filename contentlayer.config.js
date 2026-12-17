@@ -96,7 +96,6 @@ export const Project = defineDocumentType(() => ({
 		externalUrl: { type: "string" },
 		repository: { type: "string" },
 		banner: { type: "string" },
-		screenshot: { type: "string" },
 		// One line with a concrete result, shown under the title in the
 		// homepage's "selected work" list.
 		highlight: { type: "string" },
