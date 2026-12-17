@@ -2,7 +2,7 @@ import {
 	defineDocumentType,
 	defineNestedType,
 	makeSource,
-} from "contentlayer/source-files";
+} from "contentlayer2/source-files";
 import remarkGfm from "remark-gfm";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
@@ -43,7 +43,7 @@ function extractToc(raw) {
 	return headings;
 }
 
-/** @type {import('contentlayer/source-files').ComputedFields} */
+/** @type {import('contentlayer2/source-files').ComputedFields} */
 const computedFields = {
 	path: {
 		type: "string",
@@ -236,7 +236,7 @@ export default makeSource({
 	documentTypes: [Project, OpenSource, Diagram, Talk, Blog, Experience],
 	mdx: {
 		// Always emit production JSX. Dev-mode output calls jsxDEV, which
-		// crashes under React 19 when next-contentlayer renders it, and the
+		// crashes under React 19 when next-contentlayer2 renders it, and the
 		// cached result then breaks `next build` too.
 		mdxOptions: (options) => ({ ...options, development: false }),
 		remarkPlugins: [remarkGfm],
@@ -252,12 +252,6 @@ export default makeSource({
 						if (node.children.length === 0) {
 							node.children = [{ type: "text", value: " " }];
 						}
-					},
-					onVisitHighlightedLine(node) {
-						node.properties.className.push("line--highlighted");
-					},
-					onVisitHighlightedWord(node) {
-						node.properties.className = ["word--highlighted"];
 					},
 				},
 			],
