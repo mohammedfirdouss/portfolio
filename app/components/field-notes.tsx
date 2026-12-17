@@ -2,6 +2,7 @@
 // components: they render at build time and ship no JS.
 import fs from "node:fs";
 import path from "node:path";
+import { publicImageSize } from "@/app/lib/image-size";
 
 type Stat = { value: string; label: string };
 
@@ -75,7 +76,7 @@ export function Figure({
 
 	return (
 		<figure className={className}>
-			<img src={src} alt={alt} loading="lazy" />
+			<img src={src} alt={alt} loading="lazy" {...publicImageSize(src)} />
 			{caption && <figcaption>{caption}</figcaption>}
 		</figure>
 	);
