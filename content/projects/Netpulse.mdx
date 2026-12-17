@@ -17,7 +17,7 @@ repository: mohammedfirdouss/netpulse
 published: true
 banner: /netpulse-grafana-fault.webp
 outcomes:
-  - Proved the alerts work by injecting real faults with `tc netem` (100ms delay, 10% loss). The first alert fired within 136–161s across two runs, and ICMP measured the added delay to within 3ms.
+  - Proved the alerts work by injecting real faults with tc netem (100ms delay, 10% loss). The first alert fired within 136–161s across two runs, and ICMP measured the added delay to within 3ms.
   - Showed that a TCP-only monitor hides packet loss. Dropped SYNs are resent after 1s, so the probes reported 0% loss while their p95 latency jumped from 16ms to 1.35s.
   - Measured BGP failover after a silent link failure, cutting the outage from 170s with default timers to 1.9s with BFD and a strict hold time.
 roleHighlights:

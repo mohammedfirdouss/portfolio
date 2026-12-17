@@ -45,11 +45,19 @@ export default function Footer() {
 				))}
 			</p>
 			<p className="site-footer__links">
-				{footerLinks.map((link) => (
-					<Link key={link.href} href={link.href}>
-						{link.name}
-					</Link>
-				))}
+				{footerLinks.map((link) =>
+					// The feed is a file, not a page: a plain link stops Next from
+					// trying (and failing) to prefetch it as a route.
+					link.href.endsWith(".xml") ? (
+						<a key={link.href} href={link.href}>
+							{link.name}
+						</a>
+					) : (
+						<Link key={link.href} href={link.href}>
+							{link.name}
+						</Link>
+					),
+				)}
 				<SearchTrigger />
 				<ThemeToggle />
 			</p>

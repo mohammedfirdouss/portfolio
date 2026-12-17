@@ -3,23 +3,28 @@ import { Fragment } from "react";
 import { allBlogs } from "contentlayer/generated";
 import { slugifyTag } from "../lib/tags";
 import { postLinks } from "../lib/posts";
+import { pageMetadata, siteShareImage } from "@/app/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
 	title: "Blog",
 	description:
 		"Writing on cloud infrastructure, AI systems and open source, some cross-posted from dev.to or Medium.",
-};
+	path: "/blog",
+	image: siteShareImage,
+});
 
 function isSameYear(a: string, b?: string) {
 	if (!a || !b) return false;
-	return new Date(a).getFullYear() === new Date(b).getFullYear();
+	return new Date(a).getUTCFullYear() === new Date(b).getUTCFullYear();
 }
 
 export default async function BlogPage() {
-	const sorted = allBlogs.sort(
-		(a, b) =>
-			new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
-	);
+	const sorted = allBlogs
+		.filter((post) => !post.draft)
+		.sort(
+			(a, b) =>
+				new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+		);
 
 	return (
 		<div>
@@ -45,7 +50,7 @@ export default async function BlogPage() {
 							<>
 								{index > 0 && <hr />}
 								<h2 className="section-title">
-									{new Date(post.publishedAt).getFullYear()}
+									{new Date(post.publishedAt).getUTCFullYear()}
 								</h2>
 							</>
 						)}

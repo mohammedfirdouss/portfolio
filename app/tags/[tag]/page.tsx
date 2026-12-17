@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { getTagIndex, slugifyTag } from "@/app/lib/tags";
 import { postLinks } from "@/app/lib/posts";
+import { pageMetadata, siteShareImage } from "@/app/lib/metadata";
+import type { Metadata } from "next";
 
 type Props = {
 	params: Promise<{ tag: string }>;
@@ -12,6 +14,18 @@ export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<{ tag: string }[]> {
 	return [...getTagIndex().keys()].map((tag) => ({ tag }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const { tag } = await params;
+	const entry = getTagIndex().get(tag);
+	if (!entry) return {};
+	return pageMetadata({
+		title: `Posts tagged ${entry.label}`,
+		description: `Blog posts about ${entry.label}.`,
+		path: `/tags/${tag}`,
+		image: siteShareImage,
+	});
 }
 
 export default async function TagPage({ params }: Props) {

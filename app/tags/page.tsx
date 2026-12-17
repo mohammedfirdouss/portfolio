@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { getTagIndex } from "@/app/lib/tags";
+import { pageMetadata, siteShareImage } from "@/app/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
 	title: "Tags",
 	description: "Browse blog posts by topic.",
-};
+	path: "/tags",
+	image: siteShareImage,
+});
 
 export default function TagsPage() {
 	const tags = [...getTagIndex().entries()].sort(

@@ -1,12 +1,15 @@
 import { allProjects } from "contentlayer/generated";
 import { WorkCard } from "@/app/components/entry-list";
 import { ProjectList } from "@/app/components/project-list";
+import { pageMetadata, siteShareImage } from "@/app/lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
 	title: "Projects",
 	description:
 		"Things I've built, from production systems to hackathon builds and quick experiments, across cloud infrastructure and AI.",
-};
+	path: "/projects",
+	image: siteShareImage,
+});
 
 export default async function ProjectsPage() {
 	const projects = allProjects
