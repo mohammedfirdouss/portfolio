@@ -173,7 +173,8 @@ export default function Home() {
 					>
 						Kubernetes multi-cluster plugin
 					</Link>{" "}
-					as an LFX Mentee. I&apos;m now a maintainer and an LFX Mentor there.
+					as an LFX Mentee. I&apos;m now a maintainer there, and was an LFX
+					Mentor for Term 3 of 2026.
 				</p>
 				<p>
 					Outside PipeCD I build things to see how they behave when something
