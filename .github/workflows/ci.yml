@@ -1,12 +1,25 @@
 name: CI
 
-# Pull requests only: a push to a PR branch used to build twice (push + PR).
+# One job per pull request: lint, build once, then deploy that build as a
+# preview.
 on:
   pull_request:
+
+# A new push makes the previous run's result useless.
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      # Pull requests from forks and Dependabot can't read the Cloudflare
+      # secrets, so they are linted and built but not deployed.
+      CAN_DEPLOY: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -17,3 +30,51 @@ jobs:
 
       - name: Build
         run: bun run build
+
+      - name: Deploy preview
+        if: env.CAN_DEPLOY == 'true'
+        id: deploy
+        run: |
+          OUTPUT=$(bunx wrangler pages deploy out \
+            --project-name=portfolio \
+            --branch=pr-${{ github.event.pull_request.number }} 2>&1)
+          echo "$OUTPUT"
+          URL=$(echo "$OUTPUT" | grep -oE 'https://[a-zA-Z0-9-]+\.portfolio[^\.]*\.pages\.dev' | tail -1)
+          echo "url=$URL" >> $GITHUB_OUTPUT
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Comment preview URL on PR
+        if: env.CAN_DEPLOY == 'true'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const url = '${{ steps.deploy.outputs.url }}';
+            const body = url
+              ? `### Preview\n\n${url}`
+              : '### Preview\n\nDeployed — check Actions logs for the URL.';
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+
+            const existing = comments.find(c => c.body.startsWith('### Preview'));
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
