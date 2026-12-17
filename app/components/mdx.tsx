@@ -5,6 +5,7 @@ import { useMDXComponent } from "next-contentlayer2/hooks";
 import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
 import { Figure, Note } from "@/app/components/field-notes";
+import { publicImageSize } from "@/app/lib/image-size";
 
 function clsx(...args: (string | undefined | null | false)[]): string {
 	return args.filter(Boolean).join(" ");
@@ -21,6 +22,7 @@ const ZoomImage = ({
 			alt={alt || ""}
 			loading="lazy"
 			src={src}
+			{...publicImageSize(src)}
 			{...props}
 		/>
 	</Zoom>

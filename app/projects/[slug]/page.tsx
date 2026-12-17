@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/app/lib/metadata";
+import { publicImageSize } from "@/app/lib/image-size";
 import { Mdx } from "@/app/components/mdx";
 import { ReadingSettings } from "@/app/components/reading-settings";
 import { OutcomeProofBlock } from "@/app/components/outcome-proof-block";
@@ -85,7 +86,11 @@ export default async function PostPage({ params }: Props) {
 			/>
 			<div className="cover-band">
 				{project.banner ? (
-					<img src={project.banner} alt={project.title} />
+					<img
+						src={project.banner}
+						alt={project.title}
+						{...publicImageSize(project.banner)}
+					/>
 				) : (
 					<CoverArt
 						seed={`project-${project.slug}`}
