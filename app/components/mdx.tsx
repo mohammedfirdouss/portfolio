@@ -1,7 +1,7 @@
 // @ts-nocheck
 import * as React from "react";
 import Link from "next/link";
-import { useMDXComponent } from "next-contentlayer/hooks";
+import { useMDXComponent } from "next-contentlayer2/hooks";
 import Zoom from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
 import { Figure, Note } from "@/app/components/field-notes";

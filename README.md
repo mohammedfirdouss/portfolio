@@ -11,7 +11,7 @@ Dark mode follows the visitor's OS setting (`prefers-color-scheme`) unless they 
 - **Framework**: [Next.js 16](https://nextjs.org/) App Router, static export
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) plus theme variables and article styles in `global.css`
-- **Content**: [Contentlayer](https://www.contentlayer.dev/) for MDX
+- **Content**: [Contentlayer2](https://github.com/timlrx/contentlayer2) for MDX, a maintained fork of Contentlayer
 - **Package manager**: [Bun](https://bun.sh/)
 - **Formatter/Linter**: [Biome](https://biomejs.dev/)
 - **Deployment**: Cloudflare Pages, from a static export
