@@ -74,7 +74,7 @@ export default async function TagPage({ params }: Props) {
 							)}
 						</h2>
 						{post.description && (
-							<p className="mb-[0.4375rem]">{post.description}</p>
+							<p className="measure mb-[0.4375rem]">{post.description}</p>
 						)}
 						<p className="post-meta">
 							{new Date(post.publishedAt).toLocaleDateString("en-us", {

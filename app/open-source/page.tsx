@@ -28,7 +28,7 @@ export default function OpenSourcePage() {
 	return (
 		<div>
 			<h1 className="page-title">open source</h1>
-			<p className="mb-7">
+			<p className="measure mb-7">
 				I&apos;m a maintainer of PipeCD, a CNCF project, and also contribute to
 				GitLab: features, fixes and docs.
 			</p>

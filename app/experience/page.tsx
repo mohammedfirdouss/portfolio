@@ -24,7 +24,9 @@ export default function ExperiencePage() {
 	return (
 		<div>
 			<h1 className="page-title">experience</h1>
-			<p className="mb-7">Where I&apos;ve worked, current roles first.</p>
+			<p className="measure mb-7">
+				Where I&apos;ve worked, current roles first.
+			</p>
 			<div>
 				{experiences.map((exp) => {
 					return (

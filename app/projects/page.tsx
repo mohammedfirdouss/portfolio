@@ -25,7 +25,7 @@ export default async function ProjectsPage() {
 	return (
 		<div>
 			<h1 className="page-title">projects</h1>
-			<p className="mb-7">
+			<p className="measure mb-7">
 				Things I&apos;ve built, from production systems to hackathon builds and
 				quick experiments.
 			</p>
