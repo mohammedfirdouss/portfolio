@@ -32,14 +32,12 @@ export default function OpenSourcePage() {
 				I&apos;m a maintainer of PipeCD, a CNCF project, and also contribute to
 				GitLab: features, fixes and docs.
 			</p>
-			<hr />
 
 			{featured.length > 0 && (
 				<section>
 					<h2 className="section-title">featured</h2>
 					<p className="post-meta">The ones I&apos;d show first.</p>
 					<EntryList entries={featured.map(toRow)} />
-					<hr />
 				</section>
 			)}
 

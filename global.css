@@ -223,15 +223,15 @@
     margin: 0 0 1.75rem;
   }
 
-  /* Sans and amber, like the site title, so sections stand apart from the
-     serif entry titles listed under them. */
+  /* Sans, like the site title, so sections stand apart from the serif entry
+     titles listed under them. Amber is kept for links. Space above, not a
+     rule, separates one section from the next. */
   .section-title {
     font-family: var(--font-inter), "Montserrat", sans-serif;
-    color: var(--link);
     font-weight: 900;
     font-size: 1.35rem;
     line-height: 1.1;
-    margin: 0 0 1.3125rem;
+    margin: 1.75rem 0 1.3125rem;
   }
 
   .post-title {
@@ -294,6 +294,7 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 1.5rem;
+    min-height: 2.75rem;
     margin: 0 -0.75rem;
     padding: 0.6rem 0.75rem;
     border-radius: 6px;
@@ -428,6 +429,8 @@
 
   /* Stand-in tile for a role with no logo, so its row lines up. */
   .company-logo--blank {
+    padding: 0.2rem;
+    color: var(--muted);
     background: var(--code-bg);
   }
 
@@ -467,6 +470,16 @@
 
   .post-body {
     overflow-wrap: break-word;
+  }
+
+  /* Running text stops at about 75 characters a line. Images, code and
+     tables keep the full column. */
+  .measure,
+  .home-intro p,
+  .post-summary,
+  .experience-summary,
+  .post-body :is(p, ul, ol, blockquote) {
+    max-width: 38rem;
   }
 
   .post-body > * + * {
@@ -616,9 +629,7 @@
   }
 
   .post-body .proof-heading {
-    font-size: 1rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 1.2em;
     margin: 0 0 0.875rem;
   }
 
@@ -954,6 +965,7 @@
   }
 
   .toy__button {
+    min-height: 2.75rem;
     padding: 0.55rem 0.95rem;
     border: 1px solid var(--fg);
     border-radius: 999px;
@@ -1350,6 +1362,73 @@
   }
 
   /* Hidden until keyboard focus, then pinned top-left. */
+  .toc-link {
+    padding-block: 0.25rem;
+  }
+
+  /* Touch screens: every control is at least 44px tall. Mouse layouts keep
+     their tighter spacing. */
+  @media (pointer: coarse) {
+    .site-nav,
+    .site-footer__links {
+      margin-top: -0.5625rem;
+      margin-bottom: 0.3125rem;
+    }
+
+    .site-nav > a,
+    .site-footer__links > a,
+    .site-footer__links > .link-button {
+      padding-block: 0.5625rem;
+    }
+
+    .scroll-row__controls {
+      top: -3.775rem;
+    }
+
+    .scroll-row__button {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    .reading-settings {
+      margin-top: 0;
+    }
+
+    .reading-settings summary {
+      display: inline-block;
+      padding-block: 0.8125rem;
+    }
+
+    .reading-settings__panel {
+      gap: 0;
+      margin-top: 0;
+    }
+
+    .reading-settings__panel .link-button {
+      display: inline-block;
+      padding-block: 0.75rem;
+    }
+
+    .toc-summary {
+      padding-block: 0.75rem;
+    }
+
+    .toc-link {
+      padding-block: 0.75rem;
+    }
+
+    /* A link-button inside a sentence grows its tap area, not its line. */
+    p .link-button {
+      position: relative;
+    }
+
+    p .link-button::after {
+      content: "";
+      position: absolute;
+      inset: -0.5rem 0;
+    }
+  }
+
   .skip-link {
     position: absolute;
     left: 1rem;

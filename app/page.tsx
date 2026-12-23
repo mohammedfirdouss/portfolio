@@ -50,7 +50,6 @@ function Section({
 					</Link>
 				</p>
 			)}
-			<hr />
 		</section>
 	);
 }
@@ -194,7 +193,6 @@ export default function Home() {
 					three hackathons, winning two.
 				</p>
 			</div>
-			<hr />
 			{selected.length > 0 && (
 				<section>
 					<h2 className="section-title">work</h2>
@@ -209,7 +207,6 @@ export default function Home() {
 							All projects →
 						</Link>
 					</p>
-					<hr />
 				</section>
 			)}
 			<section>
@@ -247,7 +244,6 @@ export default function Home() {
 						Full history →
 					</Link>
 				</p>
-				<hr />
 			</section>
 			<Section title="writing" entries={blogs} viewAll="/blog" />
 			<Section
@@ -261,7 +257,6 @@ export default function Home() {
 				<p className="mb-7">
 					Away from work I play football and watch documentaries.
 				</p>
-				<hr />
 			</section>
 			<section>
 				<h2 className="section-title">connect</h2>
