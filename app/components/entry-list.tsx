@@ -89,11 +89,23 @@ export function formatSpan(start: string, end?: string) {
 	return `${formatShortMonth(start)} – ${end ? formatShortMonth(end) : "Present"}`;
 }
 
-/** Company logo tile, or a blank tile so rows without a logo still line up. */
+/** Company logo tile, or a briefcase tile so rows without a logo still line up. */
 export function CompanyLogo({ src }: { src?: string }) {
 	return src ? (
 		<img src={src} alt="" className="company-logo" />
 	) : (
-		<span className="company-logo company-logo--blank" aria-hidden="true" />
+		<svg
+			className="company-logo company-logo--blank"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.5"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+		>
+			<rect x="3" y="7" width="18" height="13" rx="2" />
+			<path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
+		</svg>
 	);
 }

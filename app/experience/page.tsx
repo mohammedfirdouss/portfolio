@@ -25,11 +25,10 @@ export default function ExperiencePage() {
 		<div>
 			<h1 className="page-title">experience</h1>
 			<p className="mb-7">Where I&apos;ve worked, current roles first.</p>
-			<hr />
 			<div>
 				{experiences.map((exp) => {
 					return (
-						<section key={exp.slug} className="mb-7">
+						<section key={exp.slug} className="mb-14 last:mb-0">
 							<div className="experience-row">
 								<h2 className="post-title">{exp.role}</h2>
 								<span className="meta-date">
@@ -52,14 +51,13 @@ export default function ExperiencePage() {
 								)}
 								{exp.location && <span> · {exp.location}</span>}
 							</p>
-							<p className="mb-4">{exp.description}</p>
+							<p className="measure mb-4">{exp.description}</p>
 							<PhotoStrip photos={exp.photos} />
 							{exp.body?.code && (
 								<div>
 									<Mdx code={exp.body.code} />
 								</div>
 							)}
-							<hr />
 						</section>
 					);
 				})}

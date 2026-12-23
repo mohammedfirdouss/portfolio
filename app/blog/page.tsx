@@ -47,12 +47,9 @@ export default async function BlogPage() {
 				return (
 					<Fragment key={post.slug}>
 						{showYear && (
-							<>
-								{index > 0 && <hr />}
-								<h2 className="section-title">
-									{new Date(post.publishedAt).getUTCFullYear()}
-								</h2>
-							</>
+							<h2 className="section-title">
+								{new Date(post.publishedAt).getUTCFullYear()}
+							</h2>
 						)}
 						<article>
 							<h3 className="post-title">

@@ -57,7 +57,7 @@ function TocList({
 							href={`#${item.slug}`}
 							onClick={onNavigate}
 							title={truncateLabels ? item.value : undefined}
-							className={`block -ml-px border-l-2 py-1 transition-colors ${
+							className={`toc-link block -ml-px border-l-2 transition-colors ${
 								truncateLabels ? "truncate" : ""
 							} ${item.depth === 3 ? "pl-6" : "pl-3"} ${
 								isActive
@@ -102,7 +102,7 @@ export function MobileTableOfContents({ toc }: { toc: TocItem[] }) {
 			open={open}
 			onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}
 		>
-			<summary className="cursor-pointer select-none text-sm font-bold">
+			<summary className="toc-summary cursor-pointer select-none text-sm font-bold">
 				contents
 			</summary>
 			<nav aria-label="Table of contents" className="pt-3 text-sm">

@@ -29,7 +29,6 @@ export default async function ProjectsPage() {
 				Things I&apos;ve built, from production systems to hackathon builds and
 				quick experiments.
 			</p>
-			<hr />
 
 			{featured.length > 0 && (
 				<section>
@@ -53,7 +52,6 @@ export default async function ProjectsPage() {
 							/>
 						))}
 					</ul>
-					<hr />
 				</section>
 			)}
 
