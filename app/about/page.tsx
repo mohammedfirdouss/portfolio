@@ -53,7 +53,7 @@ export default function AboutPage() {
 		<div>
 			<h1 className="page-title">about</h1>
 
-			<div className="text-[color:var(--fg)] space-y-4 text-pretty">
+			<div className="measure-children text-[color:var(--fg)] space-y-4 text-pretty">
 				<p>
 					I&apos;m a software engineer working on cloud infrastructure and AI. I
 					like new problems, mostly building software, pipelines and
@@ -100,34 +100,38 @@ export default function AboutPage() {
 			</div>
 
 			<div className="border-t border-[color:var(--rule)] pt-12 mt-12">
-				<h2 className="section-title">hackathons</h2>
+				<h2 className="section-title section-title--flush">hackathons</h2>
 				<ul className="mt-8">
 					{hackathonWins.map((item) => (
 						<li key={item.title} className="mb-6">
 							<span className="text-lg text-[color:var(--fg)]">
 								{item.title}
 							</span>
-							<p className="text-[color:var(--muted)] mt-1">{item.note}</p>
+							<p className="measure text-[color:var(--muted)] mt-1">
+								{item.note}
+							</p>
 						</li>
 					))}
 				</ul>
 			</div>
 
 			<div className="border-t border-[color:var(--rule)] pt-12 mt-12">
-				<h2 className="section-title">start here</h2>
+				<h2 className="section-title section-title--flush">start here</h2>
 				<ul className="mt-8">
 					{startHere.map((item) => (
 						<li key={item.href} className="mb-6">
 							<Link href={item.href} className="prose-link text-lg">
 								{item.title}
 							</Link>
-							<p className="text-[color:var(--muted)] mt-1">{item.note}</p>
+							<p className="measure text-[color:var(--muted)] mt-1">
+								{item.note}
+							</p>
 						</li>
 					))}
 				</ul>
 			</div>
 
-			<div className="border-t border-[color:var(--rule)] pt-8 mt-8 text-[color:var(--fg)]">
+			<div className="measure-children border-t border-[color:var(--rule)] pt-8 mt-8 text-[color:var(--fg)]">
 				<p>
 					If you want to get in touch, I&apos;m easiest to reach on{" "}
 					<a

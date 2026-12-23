@@ -29,7 +29,7 @@ export default async function BlogPage() {
 	return (
 		<div>
 			<h1 className="page-title">blog</h1>
-			<p className="mb-7">
+			<p className="measure mb-7">
 				Writing on cloud infrastructure, AI systems and open source. Some pieces
 				are cross-posted from dev.to or Medium.
 			</p>

@@ -254,13 +254,13 @@ export default function Home() {
 			<Section title="talks" entries={talks} viewAll="/talks" />
 			<section>
 				<h2 className="section-title">off the clock</h2>
-				<p className="mb-7">
+				<p className="measure mb-7">
 					Away from work I play football and watch documentaries.
 				</p>
 			</section>
 			<section>
 				<h2 className="section-title">connect</h2>
-				<p>
+				<p className="measure">
 					I&apos;m always happy to talk about cloud infrastructure, running
 					agents in production, and getting into open source or LFX Mentorship.
 					Email me at{" "}

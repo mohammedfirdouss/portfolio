@@ -225,13 +225,14 @@
 
   /* Sans, like the site title, so sections stand apart from the serif entry
      titles listed under them. Amber is kept for links. Space above, not a
-     rule, separates one section from the next. */
+     rule, separates one section from the next: the margin collapses with
+     the block before it, so it has to hold the whole gap. */
   .section-title {
     font-family: var(--font-inter), "Montserrat", sans-serif;
     font-weight: 900;
     font-size: 1.35rem;
     line-height: 1.1;
-    margin: 1.75rem 0 1.3125rem;
+    margin: 3.5rem 0 1.3125rem;
   }
 
   .post-title {
@@ -294,7 +295,6 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 1.5rem;
-    min-height: 2.75rem;
     margin: 0 -0.75rem;
     padding: 0.6rem 0.75rem;
     border-radius: 6px;
@@ -378,6 +378,11 @@
   }
 
   /* Homepage: intro and the experience list. */
+  /* For a section that already has a rule and padding above it. */
+  .section-title--flush {
+    margin-top: 0;
+  }
+
   .home-intro p {
     margin: 0 0 1.75rem;
     text-wrap: pretty;
@@ -475,6 +480,8 @@
   /* Running text stops at about 75 characters a line. Images, code and
      tables keep the full column. */
   .measure,
+  .measure-children > p,
+  .margin-note,
   .home-intro p,
   .post-summary,
   .experience-summary,
@@ -965,7 +972,6 @@
   }
 
   .toy__button {
-    min-height: 2.75rem;
     padding: 0.55rem 0.95rem;
     border: 1px solid var(--fg);
     border-radius: 999px;
@@ -1145,6 +1151,7 @@
       float: right;
       clear: right;
       width: 13.5rem;
+      max-width: none;
       margin: 0.3rem -16rem 1rem 0;
       padding: 0 0 0 0.875rem;
       font-size: 0.82rem;
@@ -1371,14 +1378,19 @@
   @media (pointer: coarse) {
     .site-nav,
     .site-footer__links {
-      margin-top: -0.5625rem;
-      margin-bottom: 0.3125rem;
+      margin-top: -0.6rem;
+      margin-bottom: 0.275rem;
     }
 
     .site-nav > a,
     .site-footer__links > a,
     .site-footer__links > .link-button {
-      padding-block: 0.5625rem;
+      padding-block: 0.6rem;
+    }
+
+    .entry-row__link,
+    .toy__button {
+      min-height: 2.75rem;
     }
 
     .scroll-row__controls {
@@ -1415,17 +1427,6 @@
 
     .toc-link {
       padding-block: 0.75rem;
-    }
-
-    /* A link-button inside a sentence grows its tap area, not its line. */
-    p .link-button {
-      position: relative;
-    }
-
-    p .link-button::after {
-      content: "";
-      position: absolute;
-      inset: -0.5rem 0;
     }
   }
 

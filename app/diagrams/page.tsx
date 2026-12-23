@@ -22,7 +22,7 @@ export default function DiagramsPage() {
 	return (
 		<div>
 			<h1 className="page-title">diagrams</h1>
-			<p className="mb-7">
+			<p className="measure mb-7">
 				Architecture diagrams for projects I have built. They show how the
 				pieces fit together.
 			</p>
