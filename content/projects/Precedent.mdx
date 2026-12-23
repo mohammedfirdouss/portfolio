@@ -1,0 +1,63 @@
+---
+title: Precedent
+description: A Jira app that tells you what your team already decided before you start building.
+stats:
+  - value: "4"
+    label: "fixed conflict rules, each with a stated reason"
+  - value: "131"
+    label: "tests on matching, conflict rules and permissions"
+  - value: "0"
+    label: "paid AI calls, with no data sent outside Atlassian"
+date: "2026-12-21"
+problem: "Teams make decisions all the time, such as using OIDC for single sign-on and not SAML. Those decisions end up in old comments and in people's heads. Months later someone opens a ticket that goes against one, and nobody notices until the work is half done."
+featured: false
+repository: mohammedfirdouss/precedent
+published: true
+banner: /precedent-decision-log.webp
+outcomes:
+  - Flagged conflicts with 4 fixed rules instead of a model's guess, so the panel can say exactly why a ticket goes against an earlier decision.
+  - Covered matching, conflict rules, Jira permissions and comment detection with 131 tests.
+  - Kept all matching in the app's own code with no paid AI calls, so no data leaves Atlassian.
+roleHighlights:
+  - I built it on Atlassian Forge for Codegeist 2026, in the Apps for Software Teams category.
+  - I wrote the search that ranks earlier decisions against a ticket with BM25, counting a match in a title more than one in the rationale.
+  - I exposed the same checks to Rovo Chat, a Jira automation rule and AI coding tools through an MCP server.
+proofLinks:
+  - label: Demo video
+    href: https://youtu.be/0XRcFLCb6YU
+  - label: Repository
+    href: https://github.com/mohammedfirdouss/precedent
+---
+
+Precedent keeps a list of a team's decisions inside Jira. Each one records what was decided, why, who owns it and which ticket it came from.
+
+## What it tells you
+
+When you open a work item, Precedent compares it with that list and shows:
+
+- whether the work **goes against** an earlier decision, and which rule it breaks
+- which earlier decisions are **related**, best match first
+- **who to talk to**: the owners of those decisions and the people on linked tickets
+
+<Figure src="/precedent-panel-conflicts.webp" alt="The Precedent panel on a Jira work item, flagging conflicts with two earlier decisions about SAML and OIDC" caption="A ticket asking for SAML, flagged against two earlier decisions. The data is sample data." />
+
+## How it spots a conflict
+
+<Note>The four rules are fixed code, not a model's guess, so every flag comes with its reason.</Note>
+
+1. The ticket asks for something the team rejected.
+2. It picks an alternative to something the team chose.
+3. It does something a decision forbids.
+4. It removes something a decision requires.
+
+## Where it shows up
+
+- **A panel on each work item**, with buttons to record a new decision or ask the Precedent agent.
+- **A Decision Log page** with search, filters and charts, plus an inbox of decisions spotted in Jira comments. A person confirms each one before it counts.
+- **Rovo Chat**, Atlassian's built-in assistant, which answers "has anything been decided about this?" and cites each decision by number.
+- **An automatic comment** when a work item moves to In Progress.
+- **AI coding tools** such as Claude Code and Cursor, through an MCP server.
+
+![A comment posted by the Precedent agent on a work item: the conflict, related decisions, who to talk to and a next step](/precedent-automation-comment.webp)
+
+Built with TypeScript on Atlassian Forge, with decisions stored in Forge SQL.
