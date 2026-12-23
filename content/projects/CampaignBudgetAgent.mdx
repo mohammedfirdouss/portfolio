@@ -1,16 +1,50 @@
 ---
-title: campaign-budget-agent
-description: "Agent that allocates ad budgets from campaign evidence: code does the maths, Claude does the words. HackerRank Orchestrate Dec 2026."
+title: Campaign Budget Agent
+description: An agent that decides which ads to fund, where to run them and how much to spend. Code works out every number, and Claude reads the media and writes the explanation.
+stats:
+  - value: "500 / 500"
+    label: "requests passed my own evaluator"
+  - value: "460"
+    label: "allocations reproduce exactly with no AI call"
+  - value: "7 / 7"
+    label: "planted bugs caught by the stress tests"
 date: "2026-12-13"
+problem: "A marketing team wants to know which ads to fund, where to run them and how much to spend, inside budgets, caps and limits that change by date. A language model can write a convincing answer to that, but it cannot be trusted with the arithmetic."
+featured: false
 repository: mohammedfirdouss/campaign-budget-agent
-published: false
+published: true
 outcomes:
-  - TODO
+  - Passed 500 of 500 requests on my own evaluator, which recomputes every figure straight from the database and shares no code with the agent.
+  - "Kept Claude away from the money: its creative check removed an ad in 40 of the 500 cases, and the other 460 allocations reproduce exactly with no AI call."
+  - Caught all 7 planted bugs with a stress suite that covers determinism, record order, date-cutoff leaks and budget fuzzing.
 roleHighlights:
-  - TODO
+  - I built it for "Are the Campaigns Working?", a HackerRank Orchestrate challenge from December 2026.
+  - I wrote the allocation engine, which funds ads by objective score inside the ad limit, shared cap and budget, and searches fixed booking menus exhaustively.
+  - I wrote a separate evaluator that checks the evidence, the reasoning and the decision for each case, and writes one verdict per case.
 proofLinks:
   - label: Repository
     href: https://github.com/mohammedfirdouss/campaign-budget-agent
 ---
 
-TODO: write a summary of this project.
+For each marketing request, the agent decides which client ads to fund, where, and how much. It reports the metrics behind the decision, reads any finished A/B tests and, when asked, proposes a creative edit and a new test.
+
+## Who does what
+
+<Note>Code owns every number. Claude handles only what needs reading or judgment.</Note>
+
+- **Code** reads the campaign data as it stood on the request's date, parses the limits, pools the metrics, allocates the budget and works out test costs and dates.
+- **Claude** describes what the images and videos show, checks each ad against placement requirements, and writes the recommendation.
+
+The one place Claude can affect money is the creative check, and it can only remove an ad, never add one. Every removal is saved with its evidence.
+
+## How I checked it
+
+The evaluator imports nothing from the agent. It runs its own queries and checks three things for each case:
+
+1. **Evidence.** Every cited record exists, is dated on or before the cutoff, and belongs to the case.
+2. **Reasoning.** Metrics, rates and limit flags are recomputed and compared.
+3. **Decision.** The budget adds up, and every cap and limit is respected.
+
+A second suite stress-tests the agent without calling Claude. It checks that the same input gives the same output, that record order does not matter, and that nothing dated after the cutoff leaks in.
+
+Built with Python and SQLite, with ffmpeg for sampling video frames.

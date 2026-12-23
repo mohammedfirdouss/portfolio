@@ -1,16 +1,50 @@
 ---
-title: istio-eks
-description: "Deploying Istio service mesh on Amazon EKS: cluster, Bookinfo, observability and mTLS"
+title: Istio on Amazon EKS
+description: Scripts that create an EKS cluster, install Istio, deploy a sample app, turn on observability and enforce mTLS, with a free local test to run first.
+stats:
+  - value: "6"
+    label: "scripts from an empty AWS account to enforced mTLS"
+  - value: "3"
+    label: "mistakes caught on a free local cluster before paying for EKS"
+  - value: "4"
+    label: "observability tools wired in"
 date: "2026-12-09"
+problem: "An EKS cluster costs money from the minute it exists, so every mistake in a service mesh setup is paid for. Most walkthroughs are also a page of commands to copy, which are hard to repeat and easy to get wrong."
+featured: false
 repository: mohammedfirdouss/istio-eks
-published: false
+published: true
 outcomes:
-  - TODO
+  - Turned the whole setup into 6 small scripts, from creating the cluster to enforcing mTLS, plus one that deletes everything.
+  - Caught 3 mistakes for free by running steps 2 to 6 on a local kind cluster before creating anything on AWS.
+  - Proved mTLS is enforced by calling a service from a pod outside the mesh and getting a connection reset.
 roleHighlights:
-  - TODO
+  - I wrote the scripts with pinned versions (Istio 1.32.1 on Kubernetes 1.35), so a run today matches a run next month.
+  - I wrote the local test, which checks that the sample app loads through the gateway, Kiali answers, and a plain-text call is refused.
+  - I wrote up each step and the mistakes the local test caught in a blog post.
 proofLinks:
+  - label: Write-up
+    href: /blog/istio-service-mesh-on-amazon-eks
   - label: Repository
     href: https://github.com/mohammedfirdouss/istio-eks
 ---
 
-TODO: write a summary of this project.
+A service mesh moves encryption, retries, traffic routing and metrics out of app code and into the platform. This repo sets one up on Amazon EKS with Istio, one script per step.
+
+## The steps
+
+1. Create an EKS cluster with three nodes.
+2. Download Istio.
+3. Install the control plane and turn on sidecar injection.
+4. Deploy Bookinfo, Istio's sample app, behind the ingress gateway.
+5. Turn on Kiali, Prometheus, Grafana and Jaeger.
+6. Enforce mutual TLS, so workloads only accept encrypted traffic from other sidecars.
+
+A cleanup script removes the load balancers first and then the cluster, so nothing is left running up a bill.
+
+## Test locally first
+
+<Note>Steps 2 to 6 are plain Kubernetes and Istio, so they run on a free local kind cluster.</Note>
+
+The local test creates a kind cluster, runs those five steps and checks three things: the sample app loads through the gateway, Kiali answers, and a plain-text request from outside the mesh is refused. It cannot test the AWS side, which is `eksctl` and the load balancers.
+
+The [blog post](/blog/istio-service-mesh-on-amazon-eks) walks through every step and the three mistakes the local test caught.

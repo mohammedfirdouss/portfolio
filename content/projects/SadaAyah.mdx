@@ -1,16 +1,50 @@
 ---
-title: sada-ayah
-description: "TODO: add a description."
+title: Sada Ayah
+description: Local scholars' tafsir, verse by verse, in Hausa, Yorùbá and English. A moderator approves every explanation before it is public.
+stats:
+  - value: "107"
+    label: "real lectures, played from YouTube"
+  - value: "18"
+    label: "scholars"
+  - value: "3"
+    label: "reader languages"
 date: "2026-12-14"
+problem: "Local scholars explain the Quran in Hausa and Yorùbá in lectures that run for one to two hours. If you want to know what they said about one verse, you have to know which recording to open and where in it to listen."
+featured: false
 repository: mohammedfirdouss/sada-ayah
-published: false
+published: true
 outcomes:
-  - TODO
+  - Published 107 real lectures from 18 scholars, so a reader can open a verse and hear what local scholars said about it.
+  - Kept anything unreviewed off the public pages, because AI text stays a draft until a moderator approves it.
+  - Took every verse and translation from the Quran Foundation API, so no Quran text is typed, generated or paraphrased.
 roleHighlights:
-  - TODO
+  - I built the upload and review flow, where a moderator marks each section, writes or edits its summary and approves it.
+  - I wrote the matcher that finds the recited verses in a transcript and drops any match it is unsure of.
+  - I set up offline transcription on Apple silicon, with a second pass for Hausa lectures.
 proofLinks:
+  - label: Live app
+    href: https://sada-ayah.replit.app
+  - label: Demo video
+    href: https://youtu.be/LVdMMCiNhPk
   - label: Repository
     href: https://github.com/mohammedfirdouss/sada-ayah
 ---
 
-TODO: write a summary of this project.
+Sada Ayah turns recorded tafsir lectures into verse-by-verse pages. Open a verse and you find the Arabic, its translations, and every approved local explanation of that verse with its audio clip.
+
+## How a lecture becomes a page
+
+1. A mosque media volunteer uploads a recording, with a transcript if there is one.
+2. The app finds the verses the scholar recited and cuts the lecture into one section per verse range.
+3. AI drafts a summary of each section.
+4. A moderator checks each section, edits the summary and approves it. Only then is it public.
+
+## The rules it keeps
+
+<Note>When the matcher is unsure, it drops the match. A wrong verse attached to a scholar's words is worse than a missed one.</Note>
+
+- **Nothing unreviewed is public.** The moderator can also unpublish a section or reject it with a reason.
+- **Quran text comes from the Quran Foundation API**, never from a model.
+- **Sample data is labelled.** Lectures marked "Sample" are fictional and exist for trying the features.
+
+Built with Next.js, TypeScript and Postgres. The Hausa transcription uses N-ATLaS Hausa-ASR, powered by Awarri.
